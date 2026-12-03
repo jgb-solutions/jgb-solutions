@@ -79,6 +79,7 @@
     "vite-tsconfig-paths": "^6.1.1"
   },
   "overrides": {
-    "toml": "^5.0.1"
+    "toml": "^5.0.1",
+    "ws": "^8.23.0"
   }
 }
