@@ -146,8 +146,8 @@ const titleSize = (title: string, wide: boolean) => {
 
 async function render(card: Card) {
   const shot = card.image
-    ? `data:image/jpeg;base64,${(
-        await sharp(join(root, 'public', card.image))
+    ? `data:image/jpeg;base64,${Buffer.from(
+        await new Bun.Image(readFileSync(join(root, 'public', card.image)))
           .resize(900)
           .jpeg({ quality: 85 })
           .toBuffer()
@@ -246,6 +246,7 @@ async function render(card: Card) {
     { width: 1200, height: 630, fonts: FONTS }
   )
   const png = new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng()
+  // sharp (not Bun.Image): mozjpeg encoder; Bun.Image's JPEGs are 12-31% larger at the same quality
   return sharp(png).jpeg({ quality: 82, mozjpeg: true }).toBuffer()
 }
 

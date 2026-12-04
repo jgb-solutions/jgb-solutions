@@ -38,9 +38,7 @@ const sources = (await readdir(join(root, SOURCE), { recursive: true }))
 for (const file of sources) {
   const bytes = await readFile(join(root, file))
   const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 10)
-  const meta = await sharp(bytes).metadata()
-  const width = meta.width ?? 0
-  const height = meta.height ?? 0
+  const { width, height } = await new Bun.Image(bytes).metadata()
   const rel = relative(SOURCE, file).replace(/\.jpg$/, '')
   const base = `${OUT}/${rel}-${hash}`
   const widths = WIDTHS.filter(w => w <= width)
@@ -50,9 +48,12 @@ for (const file of sources) {
       const target = `${base}-${w}.${ext}`
       keep.add(target)
       if (existsSync(join(root, target))) continue
-      const image = sharp(bytes).resize({ width: w })
-      const out = ext === 'avif' ? image.avif(options) : image.webp(options)
-      await writeFile(join(root, target), await out.toBuffer())
+      // sharp (not Bun.Image): AVIF encoding only works on macOS/Windows in Bun.Image; CI runs on Linux
+      const out =
+        ext === 'avif'
+          ? await sharp(bytes).resize({ width: w }).avif(options).toBuffer()
+          : await new Bun.Image(bytes).resize(w).webp(options).toBuffer()
+      await writeFile(join(root, target), out)
     }
   }
   manifest[`/${file.replace(/^public\//, '')}`] = {
