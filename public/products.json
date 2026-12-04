@@ -17,7 +17,7 @@
   "products": [
     {
       "id": "jgb-tools",
-      "name": "JGB Tools",
+      "name": "Tools",
       "tagline": "Free tools for everyday tasks",
       "url": "https://tools.jgb.solutions/",
       "kind": "web-app",
