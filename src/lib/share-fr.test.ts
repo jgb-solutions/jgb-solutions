@@ -41,7 +41,7 @@ describe('French share links', () => {
   it('share the French page and its French card', () => {
     const links = shareLinks('/projects/musivo', 'Musivo', 'fr')
     for (const { href } of links) {
-      expect(href).toContain(encodeURIComponent('https://jgb.solutions/fr/projects/musivo'))
+      expect(href).toContain(encodeURIComponent('https://jgb.solutions/fr/realisations/musivo'))
     }
     expect(links.find(link => link.network === 'pinterest')?.href).toContain(
       encodeURIComponent('https://jgb.solutions/og/fr/projects-musivo.jpg')

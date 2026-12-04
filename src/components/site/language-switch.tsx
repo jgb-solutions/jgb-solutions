@@ -28,7 +28,7 @@ const NAMES: Record<Locale, { short: string; long: string }> = {
   fr: { short: 'FR', long: 'Français' },
 }
 
-/** The current page's path without its language (`/fr/about#team` → `/about#team`). */
+/** The current page's path without its language (`/fr/a-propos#team` → `/about#team`). */
 function useCurrentPage() {
   return useRouterState({
     select: state => `${state.location.pathname}${state.location.searchStr}`,

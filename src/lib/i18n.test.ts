@@ -2,7 +2,16 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'bun:test'
-import { DICTIONARIES, frenchTypography, localeOfPath, localizePath, stripLocale } from '@/lib/i18n'
+import {
+  DICTIONARIES,
+  FRENCH_SECTIONS,
+  FRENCH_SERVICE_SLUGS,
+  frenchTypography,
+  localeOfPath,
+  localizePath,
+  routePath,
+} from '@/lib/i18n'
+import { frenchRedirect } from '@/lib/locale-paths'
 import { OFFERED_SERVICES, offeredServices } from '@/lib/services'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
@@ -58,15 +67,84 @@ function typographyProblems(text: string): Array<string> {
 }
 
 describe('language paths', () => {
-  it('maps pages to their French addresses and back', () => {
+  it('give every page its French address and back', () => {
     expect(localizePath('/', 'fr')).toBe('/fr')
-    expect(localizePath('/about', 'fr')).toBe('/fr/about')
-    expect(localizePath('/fr/about', 'en')).toBe('/about')
-    expect(localizePath('/projects?show=products', 'fr')).toBe('/fr/projects?show=products')
-    expect(stripLocale('/fr')).toBe('/')
-    expect(localeOfPath('/fr/services/shopify')).toBe('fr')
+    expect(localizePath('/about', 'fr')).toBe('/fr/a-propos')
+    expect(localizePath('/projects/musivo', 'fr')).toBe('/fr/realisations/musivo')
+    expect(localizePath('/services/websites', 'fr')).toBe('/fr/services/sites-web')
+    expect(localizePath('/projects?show=products', 'fr')).toBe('/fr/realisations?show=products')
+    expect(localizePath('/fr/a-propos', 'en')).toBe('/about')
+    expect(routePath('/fr')).toBe('/')
+    expect(routePath('/fr/services/boutiques-shopify')).toBe('/services/shopify')
+    expect(localeOfPath('/fr/services/sites-web')).toBe('fr')
     expect(localeOfPath('/french-page')).toBe('en')
     expect(localeOfPath('/')).toBe('en')
+  })
+
+  it('understand English slugs under /fr, so they can move to the French address', () => {
+    expect(routePath('/fr/about')).toBe('/about')
+    expect(localizePath(routePath('/fr/projects/musivo'), 'fr')).toBe('/fr/realisations/musivo')
+  })
+
+  it('never point to another site', () => {
+    for (const path of ['//evil.example/x', '/\\evil.example', '/fr//evil.example']) {
+      for (const locale of ['en', 'fr'] as const) {
+        const out = localizePath(path, locale)
+        expect(out.startsWith('/')).toBe(true)
+        expect(out.startsWith('//')).toBe(false)
+        expect(new URL(out, 'https://jgb.solutions').origin).toBe('https://jgb.solutions')
+      }
+    }
+  })
+
+  it('send old French addresses to the French one with a 301, and only on this site', () => {
+    expect(frenchRedirect('/fr/about')).toBe('/fr/a-propos')
+    expect(frenchRedirect('/fr/projects/musivo')).toBe('/fr/realisations/musivo')
+    expect(frenchRedirect('/fr/services/shopify')).toBe('/fr/services/boutiques-shopify')
+    expect(frenchRedirect('/fr/a-propos/')).toBe('/fr/a-propos')
+    expect(frenchRedirect('/fr/')).toBe('/fr')
+    // Already right, English, or not a French address: no redirect (and so no loop)
+    for (const path of [
+      '/fr',
+      '/fr/a-propos',
+      '/fr/realisations/musivo',
+      '/about',
+      '/fresh',
+      '/fr/%5Cevil.example',
+      '/fr/%E0%A4%A',
+    ]) {
+      expect(frenchRedirect(path)).toBeUndefined()
+    }
+    for (const path of ['/fr//evil.example', '/fr///evil.example/x', '/fr/\\evil.example']) {
+      const target = frenchRedirect(path) ?? path
+      expect(target.startsWith('/fr')).toBe(true)
+      expect(new URL(target, 'https://jgb.solutions').origin).toBe('https://jgb.solutions')
+    }
+  })
+
+  it('have a French slug for every route and service, lowercase without accents', () => {
+    // Every route's path, from the generated route tree's list (routeTree.gen.ts)
+    const generated = readFileSync(join(root, 'src/routeTree.gen.ts'), 'utf8')
+    const list = /fullPaths:((?:\s*\|\s*'[^']*')+)/.exec(generated)?.[1] ?? ''
+    const paths = [...list.matchAll(/'([^']*)'/g)].map(match => match[1])
+    // The switched-off blog is English only; the sitemap is a file
+    const pages = paths.filter(path => path !== '/' && !/^\/(posts|sitemap)/.test(path))
+    expect(pages.length).toBeGreaterThan(4)
+    for (const path of pages) {
+      const section = path.split('/')[1]
+      expect(`${path}: ${section in FRENCH_SECTIONS}`).toBe(`${path}: true`)
+    }
+    for (const service of OFFERED_SERVICES) {
+      expect(`${service.slug}: ${service.slug in FRENCH_SERVICE_SLUGS}`).toBe(
+        `${service.slug}: true`
+      )
+    }
+    for (const slug of [
+      ...Object.values(FRENCH_SECTIONS),
+      ...Object.values(FRENCH_SERVICE_SLUGS),
+    ]) {
+      expect(slug).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+    }
   })
 })
 

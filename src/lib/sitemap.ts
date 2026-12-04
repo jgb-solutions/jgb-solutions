@@ -8,7 +8,7 @@ import { publishedProjects } from '@/lib/projects'
 import { OFFERED_SERVICES } from '@/lib/services'
 
 export interface SitemapEntry {
-  /** The public path, with its language prefix (`/fr/about`). */
+  /** The public path, with its language prefix (`/fr/a-propos`). */
   path: string
   /** YYYY-MM-DD */
   lastmod: string

@@ -53,7 +53,11 @@ const copy = defineCopy({
 export const Route = createRootRoute({
   // The page's language, from its address (/fr/… is French): pages read it in head() from
   // match.context.locale, components with useLocale().
-  beforeLoad: ({ location }) => ({ locale: localeOfPath(location.publicHref) }),
+  // Old English slugs under /fr get their 301 before the router, in src/start.ts.
+  beforeLoad: ({ location }) => {
+    const locale = localeOfPath(location.publicHref)
+    return { locale }
+  },
   // Site-wide defaults; each page's own head() overrides the title, description, image and URL.
   head: ({ matches, match }) => ({
     meta: [

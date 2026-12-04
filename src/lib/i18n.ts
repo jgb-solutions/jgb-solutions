@@ -1,10 +1,10 @@
 /**
- * The site in two languages (owner's request, 2026-12-04): English at /, French under /fr.
+ * The site in two languages (owner's request, 2026-12-04): English at /, French under /fr with
+ * French slugs (src/lib/locale-paths.ts has the addresses and the router's URL rewrite).
  *
- * Routes are defined once, without the language. The router's URL rewrite (src/router.tsx) strips
- * /fr from the address on the way in and adds it back to every link on the way out, so pages and
- * links never mention the language; they read it with `useLocale()` (components) or
- * `match.context.locale` (head functions), set by the root route from the address.
+ * Routes are defined once, with their English paths, so pages and links never mention the
+ * language; they read it with `useLocale()` (components) or `match.context.locale` (head
+ * functions), set by the root route from the address.
  *
  * Text lives next to what uses it, written with `defineCopy({ en, fr })`: TypeScript refuses a
  * French block with a key missing or extra, and src/lib/i18n.test.ts checks every dictionary again
@@ -12,53 +12,24 @@
  */
 import { useRouterState } from '@tanstack/react-router'
 import { createContext, useContext } from 'react'
+import type { Locale } from '@/lib/locale-paths'
 import { frenchTypography } from '@/lib/i18n-typography'
+import { DEFAULT_LOCALE, localeOfPath } from '@/lib/locale-paths'
 
-export const LOCALES = ['en', 'fr'] as const
-export type Locale = (typeof LOCALES)[number]
-export const DEFAULT_LOCALE: Locale = 'en'
+export {
+  DEFAULT_LOCALE,
+  FRENCH_SECTIONS,
+  FRENCH_SERVICE_SLUGS,
+  LOCALES,
+  localeOfPath,
+  localeRewrite,
+  localizePath,
+  routePath,
+} from '@/lib/locale-paths'
+export type { Locale } from '@/lib/locale-paths'
 
 /** Open Graph locales: Canadian French, the business being in Québec. */
 export const OG_LOCALE: Record<Locale, string> = { en: 'en_US', fr: 'fr_CA' }
-
-/** The language a public path is in: /fr and /fr/… are French, everything else English. */
-export function localeOfPath(path: string): Locale {
-  return /^\/fr(?:[/?#]|$)/.test(path) ? 'fr' : 'en'
-}
-
-/** A public path without its language prefix (`/fr/about` → `/about`, `/fr` → `/`). */
-export function stripLocale(path: string): string {
-  if (localeOfPath(path) === 'en') return path
-  const rest = path.slice(3)
-  return rest.startsWith('/') ? rest : `/${rest}`
-}
-
-/** A page's public path in a language (`/about`, 'fr' → `/fr/about`; `/`, 'fr' → `/fr`). */
-export function localizePath(path: string, locale: Locale): string {
-  const bare = stripLocale(path)
-  if (locale === 'en') return bare
-  return bare === '/' ? '/fr' : `/fr${bare}`
-}
-
-/**
- * The router's URL rewrite (see the top of this file). The language seen on the way in is kept so
- * links on the page come out in the same language; each router (one per request on the server,
- * one per tab in the browser) has its own.
- */
-export function localeRewrite() {
-  let locale: Locale = DEFAULT_LOCALE
-  return {
-    input: ({ url }: { url: URL }) => {
-      locale = localeOfPath(url.pathname)
-      url.pathname = stripLocale(url.pathname)
-      return url
-    },
-    output: ({ url }: { url: URL }) => {
-      url.pathname = localizePath(url.pathname, locale)
-      return url
-    },
-  }
-}
 
 /** The language of the address being shown, read from the router (the root route uses it). */
 export function useRouteLocale(): Locale {
