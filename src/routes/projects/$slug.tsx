@@ -1,5 +1,6 @@
 import { Link, createFileRoute, notFound, redirect } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
+import { staticFunctionMiddleware } from '@tanstack/start-static-server-functions'
 import { allFrenchProjectPages, allProjectPages } from 'content-collections'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import type { Locale } from '@/lib/i18n'
@@ -56,7 +57,11 @@ const copy = defineCopy({
   },
 })
 
+// Static server function: run while prerendering and saved as JSON next to the pages, so moving
+// between pages in the browser reads a file from the CDN instead of calling a server (the site
+// is fully static). staticFunctionMiddleware must be the last middleware.
 const getProject = createServerFn({ method: 'GET' })
+  .middleware([staticFunctionMiddleware])
   .validator((input: { slug: string; locale: Locale }) => ({
     slug: input.slug,
     locale: LOCALES.includes(input.locale) ? input.locale : 'en',

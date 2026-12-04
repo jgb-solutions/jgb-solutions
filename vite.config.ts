@@ -69,8 +69,8 @@ export default defineConfig({
 		tanstackStart({
 			// Every page is prerendered to static HTML at build time and served from Vercel's CDN
 			// (the owner's choice, 2026-11-11). Pages are found by crawling links from the home
-			// page; the switched-off blog and ?query variants are skipped. Server functions stay on
-			// Vercel for client-side navigation, and unknown URLs still get the 404 page from it.
+			// page; the switched-off blog and ?query variants are skipped. Server functions are static
+			// (staticFunctionMiddleware): saved as JSON while prerendering; only unknown URLs (404) reach Vercel's function.
 			prerender: {
 				enabled: true,
 				crawlLinks: true,

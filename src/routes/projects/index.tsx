@@ -1,5 +1,6 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
+import { staticFunctionMiddleware } from '@tanstack/start-static-server-functions'
 import type { Locale } from '@/lib/i18n'
 import { ProjectCard } from '@/components/project-card'
 import { Container, SectionLabel } from '@/components/site/section'
@@ -49,7 +50,11 @@ function validateProjectsSearch(search: Record<string, unknown>): { show?: Show 
   return { show }
 }
 
+// Static server function: run while prerendering and saved as JSON next to the pages, so moving
+// between pages in the browser reads a file from the CDN instead of calling a server (the site
+// is fully static). staticFunctionMiddleware must be the last middleware.
 const getProjects = createServerFn({ method: 'GET' })
+  .middleware([staticFunctionMiddleware])
   .validator((locale: Locale): Locale => (LOCALES.includes(locale) ? locale : 'en'))
   .handler(({ data: locale }) => {
     const projects = [...projectsFor(locale)]

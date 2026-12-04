@@ -35,6 +35,10 @@ type ServerFnHandler = (ctx: { data: unknown }) => unknown
 function createServerFn() {
   let validate = (input: unknown) => input
   const builder = {
+    // Middleware (staticFunctionMiddleware) only matters in a production build: skipped here
+    middleware(_middleware: ReadonlyArray<unknown>) {
+      return builder
+    },
     validator(fn: (input: unknown) => unknown) {
       validate = fn
       return builder
