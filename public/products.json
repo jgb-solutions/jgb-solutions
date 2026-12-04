@@ -14,6 +14,15 @@
       "height": 40
     }
   },
+  "categories": {
+    "Entertainment": {
+      "names": { "fr": "Divertissement", "es": "Entretenimiento", "ht": "Divètisman" }
+    },
+    "Games": { "names": { "fr": "Jeux", "es": "Juegos", "ht": "Jwèt" } },
+    "Podcasts": { "names": { "fr": "Podcasts", "es": "Pódcasts", "ht": "Podkas" } },
+    "Reference": { "names": { "fr": "Référence", "es": "Referencia", "ht": "Referans" } },
+    "Tools": { "names": { "fr": "Outils", "es": "Herramientas", "ht": "Zouti" } }
+  },
   "products": [
     {
       "id": "jgb-tools",
