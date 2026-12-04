@@ -30,6 +30,7 @@ export default [
 				__dirname: "readonly",
 				__filename: "readonly",
 				React: "readonly",
+				Bun: "readonly",
 			},
 		},
 		settings: {

@@ -5,6 +5,6 @@
  * Web Analytics → add site); without it, and outside production builds, nothing loads and the
  * Privacy page says there are no analytics.
  */
-export const CF_ANALYTICS_TOKEN = import.meta.env.VITE_CF_ANALYTICS_TOKEN as string | undefined
+export const CF_ANALYTICS_TOKEN = import.meta.env.VITE_CF_ANALYTICS_TOKEN
 
 export const ANALYTICS_ENABLED = import.meta.env.PROD && Boolean(CF_ANALYTICS_TOKEN)
