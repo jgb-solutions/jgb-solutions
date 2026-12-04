@@ -135,7 +135,7 @@ function checkPage(
     }
   }
   if (!types.has('ProfessionalService')) fail(path, 'missing the business structured data')
-  if (path !== '/' && !types.has('BreadcrumbList')) fail(path, 'missing breadcrumbs')
+  if (routePath(path) !== '/' && !types.has('BreadcrumbList')) fail(path, 'missing breadcrumbs')
 
   for (const tag of html.match(/<img\b[^>]*>/g) ?? []) {
     if (attr(tag, 'alt') === undefined) fail(path, `image without alt: ${tag.slice(0, 80)}`)
