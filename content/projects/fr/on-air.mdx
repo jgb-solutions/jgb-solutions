@@ -1,0 +1,35 @@
+---
+category: APPLICATION WEB
+description: OnAir est un répertoire gratuit de chaînes de télévision en direct, de stations de radio et de podcasts du monde entier, dans votre navigateur ou dans l’application Android, sans inscription.
+summary: Regardez gratuitement la télévision en direct et écoutez la radio et des podcasts du monde entier, au même endroit.
+services:
+  - TanStack Start
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - Cloudflare Workers
+  - D1
+  - Drizzle
+  - HLS
+updated: '2026-12-04'
+---
+
+## Présentation du projet
+
+OnAir réunit au même endroit des chaînes de télévision en direct, des stations de radio et des podcasts gratuits du monde entier. Les visiteurs peuvent parcourir ce qui est diffusé en ce moment, chercher par nom, genre, langue ou pays, et lancer la lecture directement dans le navigateur ou dans l’application Android, sans inscription.
+
+OnAir n’héberge ni ne rediffuse aucun flux : c’est un répertoire, et la lecture provient directement de chaque diffuseur ou fournisseur de podcasts. Ses catalogues viennent des projets ouverts iptv-org et Radio-Browser, ainsi que d’Apple Podcasts.
+
+## Le défi
+
+Les listes publiques de flux sont immenses et beaucoup de leurs liens ne fonctionnent plus : la plupart des répertoires gratuits de télévision et de radio sont donc remplis de chaînes qui ne se lancent jamais. OnAir devait afficher uniquement des flux qui fonctionnent vraiment, suivre les diffuseurs quand ils changent leurs liens et rester rapide sur téléphone partout dans le monde.
+
+## La solution
+
+Nous avons conçu OnAir avec **TanStack Start** sur **Cloudflare Workers**, avec une base de données **D1** et **Drizzle**.
+
+- **Des flux vérifiés :** les chaînes de télévision et les stations de radio sont testées régulièrement, et les écoutes des auditeurs comptent aussi : le site affiche en premier les flux qui se lisent dans le navigateur.
+- **Un seul lecteur :** la télévision en direct est lue en HLS dans le navigateur, aux côtés de la radio et des épisodes de podcasts.
+- **On Air Now :** les chaînes et stations en direct les plus populaires, avec des aperçus qui démarrent tout seuls, sans le son.
+- **Télévision et radio en direct par pays, langue et genre :** des milliers de chaînes et des dizaines de milliers de stations, chacune avec sa propre page.
+- **Podcasts :** les émissions tendance d’Apple Podcasts dans 20 pays, réunies dans un même classement, avec une recherche parmi des millions de podcasts.

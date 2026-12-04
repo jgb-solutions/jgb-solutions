@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { buttonStyles } from '@/components/site/section'
-import { NAV_LINKS, StartProjectLink } from '@/components/site/site-header'
+import { NAV_LINKS, StartProjectLink, headerCopy } from '@/components/site/site-header'
+import { useCopy } from '@/lib/i18n'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 
 const mobileLinkClass =
@@ -18,19 +19,20 @@ export function MobileMenu({
   onOpenChange: (open: boolean) => void
 }) {
   const close = () => onOpenChange(false)
+  const t = useCopy(headerCopy)
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side='right' className='border-ink-line bg-ink text-paper'>
+      <SheetContent side='right' className='border-ink-line bg-ink text-paper' closeLabel={t.close}>
         <SheetHeader>
-          <SheetTitle className='text-paper'>Menu</SheetTitle>
+          <SheetTitle className='text-paper'>{t.menu}</SheetTitle>
         </SheetHeader>
-        <nav aria-label='Mobile' className='mt-8 flex flex-col gap-2 px-4'>
+        <nav aria-label={t.mobile} className='mt-8 flex flex-col gap-2 px-4'>
           <Link to='/' className={mobileLinkClass} onClick={close}>
-            Home
+            {t.home}
           </Link>
           {NAV_LINKS.map(link => (
             <Link key={link.to} to={link.to} className={mobileLinkClass} onClick={close}>
-              {link.label}
+              {t[link.label]}
             </Link>
           ))}
           <StartProjectLink className={buttonStyles('brand', 'mt-6')} onClick={close} />

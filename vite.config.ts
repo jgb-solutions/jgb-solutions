@@ -9,6 +9,7 @@ import contentCollections from "@content-collections/vite"
 import { nitro } from "nitro/vite"
 import tailwindcss from "@tailwindcss/vite"
 import { redact } from "@tanstack/redact/vite"
+import { frenchRedirectRules } from "./src/lib/locale-paths"
 
 const ReactCompilerConfig = {
 	/* ... */
@@ -100,6 +101,9 @@ export default defineConfig({
 						"permissions-policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()"
 					}
 				},
+				// English slugs under /fr (/fr/about → /fr/a-propos): 301s answered by Vercel's edge,
+				// generated from the slug map in src/lib/locale-paths.ts (no server code; the site is static)
+				...frenchRedirectRules(),
 				// Optimized images have content-hashed names (scripts/optimize-images.ts): cache forever
 				"/img/**": { headers: { "cache-control": "public, max-age=31536000, immutable" } },
 				// The original JPEGs keep their names when a screenshot is replaced: cache for a day

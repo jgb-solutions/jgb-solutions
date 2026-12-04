@@ -1,25 +1,84 @@
 import { Link, createFileRoute, notFound, redirect } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
-import { allProjectPages } from 'content-collections'
+import { allFrenchProjectPages, allProjectPages } from 'content-collections'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
+import type { Locale } from '@/lib/i18n'
 import { MdxRenderer } from '@/components/mdx-provider'
 import { Container, SectionLabel, buttonStyles } from '@/components/site/section'
 import { SiteFooter } from '@/components/site/site-footer'
 import { SiteHeader } from '@/components/site/site-header'
+import { LOCALES, defineCopy, useLocale } from '@/lib/i18n'
 import { PRODUCT_SLUGS, productKind } from '@/lib/products'
-import { publishedProjects } from '@/lib/projects'
+import { projectsFor } from '@/lib/projects'
 import { appCategory, storeLinks } from '@/lib/app-stores'
 import { clientProjectJsonLd, createPageSEO, mobileAppJsonLd, productJsonLd } from '@/lib/seo'
 import { ResponsiveImage } from '@/components/responsive-image'
 import { PlatformChips, StoreBadges } from '@/components/app-stores'
 
+const copy = defineCopy({
+  en: {
+    pageTitle: (name: string) => `${name} - Work | JGB Solutions`,
+    work: 'Work',
+    allWork: 'All work',
+    ourProduct: (category: string) => `Our product · ${category}`,
+    madeBy: 'Made by',
+    client: 'Client',
+    year: 'Year',
+    visitSite: 'Visit the site',
+    getApp: 'Get the app',
+    homePage: (name: string) => `${name} home page`,
+    servicesAndTools: 'Services and tools',
+    wantThis: 'Want something like this?',
+    startProject: 'Start a project',
+    screenshots: 'Screenshots',
+    screenshot: (name: string, n: number) => `${name} screenshot ${n}`,
+    nextProject: 'Next project',
+    nextProjectLabel: (name: string) => `Next project: ${name}`,
+  },
+  fr: {
+    pageTitle: (name: string) => `${name} - Réalisations | JGB Solutions`,
+    work: 'Réalisations',
+    allWork: 'Toutes les réalisations',
+    ourProduct: (category: string) => `Notre produit · ${category}`,
+    madeBy: 'Réalisé par',
+    client: 'Client',
+    year: 'Année',
+    visitSite: 'Visiter le site',
+    getApp: 'Télécharger l’application',
+    homePage: (name: string) => `Page d’accueil de ${name}`,
+    servicesAndTools: 'Services et outils',
+    wantThis: 'Envie d’un projet semblable ?',
+    startProject: 'Démarrer un projet',
+    screenshots: 'Captures d’écran',
+    screenshot: (name: string, n: number) => `Capture d’écran ${n} de ${name}`,
+    nextProject: 'Projet suivant',
+    nextProjectLabel: (name: string) => `Projet suivant : ${name}`,
+  },
+})
+
 const getProject = createServerFn({ method: 'GET' })
-  .validator((slug: string) => slug)
-  .handler(({ data: slug }) => {
-    const ordered = [...publishedProjects].sort((a, b) => a.order - b.order)
+  .validator((input: { slug: string; locale: Locale }) => ({
+    slug: input.slug,
+    locale: LOCALES.includes(input.locale) ? input.locale : 'en',
+  }))
+  .handler(({ data: { slug, locale } }) => {
+    const ordered = [...projectsFor(locale)].sort((a, b) => a.order - b.order)
     const index = ordered.findIndex(p => p.slug === slug)
-    // The page's write-up (compiled MDX) is read here, on the server only
-    const project = allProjectPages.find(p => p.slug === slug)
+    // The page's write-up (compiled MDX) is read here, on the server only. The French page lays
+    // the French write-up over the English project (images, links and dates stay).
+    const english = allProjectPages.find(p => p.slug === slug)
+    const french = locale === 'fr' ? allFrenchProjectPages.find(p => p.slug === slug) : undefined
+    const project =
+      english && french
+        ? {
+            ...english,
+            category: french.category,
+            description: french.description,
+            summary: french.summary ?? english.summary,
+            services: french.services ?? english.services,
+            mdx: french.mdx,
+          }
+        : english
     if (index === -1 || !project) throw notFound()
     const next = ordered[(index + 1) % ordered.length]
     return {
@@ -40,22 +99,26 @@ export const Route = createFileRoute('/projects/$slug')({
     const slug = RENAMED[params.slug]
     if (slug) throw redirect({ to: '/projects/$slug', params: { slug }, statusCode: 301 })
   },
-  loader: ({ params }) => getProject({ data: params.slug }),
-  head: ({ loaderData }) => {
+  loader: ({ params, context }) =>
+    getProject({ data: { slug: params.slug, locale: context.locale } }),
+  head: ({ loaderData, match: { context } }) => {
     if (!loaderData) return {}
+    const { locale } = context
+    const t = copy[locale]
     const { project } = loaderData
     const kind = productKind(project.slug)
     return createPageSEO({
-      title: `${project.title} - Work | JGB Solutions`,
+      title: t.pageTitle(project.title),
       description: project.description,
       type: 'article',
       path: `/projects/${project.slug}`,
+      locale,
       breadcrumbs: [
-        { name: 'Work', path: '/projects' },
+        { name: t.work, path: '/projects' },
         { name: project.title, path: `/projects/${project.slug}` },
       ],
       jsonLd: [
-        kind ? productJsonLd(project, kind) : clientProjectJsonLd(project),
+        kind ? productJsonLd(project, kind, locale) : clientProjectJsonLd(project, locale),
         ...mobileAppJsonLd(project, storeLinks(project.slug), appCategory(project.slug)),
       ],
     })
@@ -68,12 +131,13 @@ const proseClasses =
 
 function ProjectDetailPage() {
   const { project, isProduct, next } = Route.useLoaderData()
-  const label = isProduct ? `Our product · ${project.category}` : project.category
+  const t = copy[useLocale()]
+  const label = isProduct ? t.ourProduct(project.category) : project.category
   const stores = storeLinks(project.slug)
 
   const details = [
-    { term: isProduct ? 'Made by' : 'Client', value: project.client },
-    { term: 'Year', value: project.year },
+    { term: isProduct ? t.madeBy : t.client, value: project.client },
+    { term: t.year, value: project.year },
   ].filter((detail): detail is { term: string; value: string } => Boolean(detail.value))
 
   return (
@@ -86,7 +150,7 @@ function ProjectDetailPage() {
               to='/projects'
               className='inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-muted-paper hover:text-brand'
             >
-              <ArrowLeft className='h-3.5 w-3.5' aria-hidden /> All work
+              <ArrowLeft className='h-3.5 w-3.5' aria-hidden /> {t.allWork}
             </Link>
             <SectionLabel className='text-brand opacity-100'>{label}</SectionLabel>
             <h1 className='max-w-4xl font-display text-5xl font-extrabold leading-[0.98] tracking-tight text-balance sm:text-6xl lg:text-7xl'>
@@ -103,14 +167,14 @@ function ProjectDetailPage() {
                 rel='noopener noreferrer'
                 className={buttonStyles('brand')}
               >
-                Visit the site <ArrowUpRight className='h-4 w-4' aria-hidden />
+                {t.visitSite} <ArrowUpRight className='h-4 w-4' aria-hidden />
               </a>
             )}
             {(stores.googlePlay || stores.appStore) && (
               <div className='space-y-3'>
                 {/* Owner, 2026-11-28: "Get the app" above the badge, in the section's own text colour
                     (white on the dark hero, black on a light one) and big enough to read at a glance. */}
-                <p className='font-display text-lg font-semibold'>Get the app</p>
+                <p className='font-display text-lg font-semibold'>{t.getApp}</p>
                 <StoreBadges links={stores} />
               </div>
             )}
@@ -123,7 +187,7 @@ function ProjectDetailPage() {
               src={project.image || '/placeholder.svg'}
               sizes='(min-width: 1280px) 1280px, 100vw'
               fetchPriority='high'
-              alt={`${project.title} home page`}
+              alt={t.homePage(project.title)}
               className='h-full w-full object-cover object-top'
             />
           </div>
@@ -150,7 +214,7 @@ function ProjectDetailPage() {
             {project.services && project.services.length > 0 && (
               <div className='flex flex-col gap-3'>
                 <p className='font-mono text-xs uppercase tracking-[0.2em] text-muted-ink'>
-                  Services and tools
+                  {t.servicesAndTools}
                 </p>
                 <ul className='flex flex-wrap gap-2'>
                   {project.services.map(service => (
@@ -162,9 +226,9 @@ function ProjectDetailPage() {
               </div>
             )}
             <div className='flex flex-col gap-3 bg-mist p-6'>
-              <p className='font-display text-lg font-bold'>Want something like this?</p>
+              <p className='font-display text-lg font-bold'>{t.wantThis}</p>
               <a href='#contact' className={buttonStyles('ink', 'self-start')}>
-                Start a project
+                {t.startProject}
               </a>
             </div>
           </aside>
@@ -173,14 +237,16 @@ function ProjectDetailPage() {
         {project.gallery && project.gallery.length > 0 && (
           <section className='bg-mist py-16 md:py-20'>
             <Container className='flex flex-col gap-8'>
-              <h2 className='font-display text-3xl font-extrabold tracking-tight'>Screenshots</h2>
+              <h2 className='font-display text-3xl font-extrabold tracking-tight'>
+                {t.screenshots}
+              </h2>
               <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
                 {project.gallery.map((image, i) => (
                   <div key={image} className='overflow-hidden border border-ink/10 bg-paper'>
                     <ResponsiveImage
                       src={image}
                       sizes='(min-width: 1280px) 640px, (min-width: 768px) 50vw, 100vw'
-                      alt={`${project.title} screenshot ${i + 1}`}
+                      alt={t.screenshot(project.title, i + 1)}
                       loading='lazy'
                       className='h-auto w-full'
                     />
@@ -196,12 +262,12 @@ function ProjectDetailPage() {
             to='/projects/$slug'
             params={{ slug: next.slug }}
             className='group block border-t border-ink/10 bg-paper'
-            aria-label={`Next project: ${next.title}`}
+            aria-label={t.nextProjectLabel(next.title)}
           >
             <Container className='flex items-center justify-between gap-6 py-12'>
               <div className='flex flex-col gap-2'>
                 <span className='font-mono text-xs uppercase tracking-[0.2em] text-brand-strong'>
-                  Next project
+                  {t.nextProject}
                 </span>
                 <span className='font-display text-3xl font-extrabold tracking-tight group-hover:text-brand-strong md:text-5xl'>
                   {next.title}
