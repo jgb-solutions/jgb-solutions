@@ -33,6 +33,22 @@ const productsFeed = z.object({
   version: z.literal(1),
   /** Added 2026-11-22 (optional, so older readers ignore it): the official store badges. */
   badges: z.strictObject({ googlePlay: storeBadge, appStore: storeBadge }).optional(),
+  /**
+   * Added 2026-12-04 (optional, so older readers ignore it): each footer column's name in the other
+   * languages every app speaks, keyed by the English `category`. Readers fall back to the English name.
+   */
+  categories: z
+    .record(
+      z.string().min(1),
+      z.strictObject({
+        names: z.strictObject({
+          fr: z.string().min(1),
+          es: z.string().min(1),
+          ht: z.string().min(1),
+        }),
+      })
+    )
+    .optional(),
   products: z.array(
     z.strictObject({
       id: z.string().min(1),
@@ -82,6 +98,13 @@ describe('public/products.json', () => {
       const path = `public${new URL(icon).pathname}`
       expect(existsSync(path), path).toBe(true)
     }
+  })
+})
+
+describe('category names in the feed', () => {
+  it('names every footer column in French, Spanish and Haitian Creole', () => {
+    const { categories, products } = productsFeed.parse(feed)
+    for (const { category } of products) expect(categories?.[category], category).toBeDefined()
   })
 })
 
