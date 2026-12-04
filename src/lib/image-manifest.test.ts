@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'bun:test'
-import matter from 'gray-matter'
+import { parseFrontMatter } from '@/lib/front-matter'
 import manifest from '@/lib/image-manifest.json'
 
 const images: Record<string, { base: string; widths: Array<number> } | undefined> = manifest
@@ -13,7 +13,7 @@ const projectsDir = join(root, 'content/projects')
 const projectImages = readdirSync(projectsDir)
   .filter(file => file.endsWith('.mdx'))
   .flatMap(file => {
-    const { data } = matter(readFileSync(join(projectsDir, file), 'utf8'))
+    const { data } = parseFrontMatter(readFileSync(join(projectsDir, file), 'utf8'))
     const gallery: Array<string> = Array.isArray(data.gallery) ? data.gallery : []
     return [String(data.image), ...gallery]
   })

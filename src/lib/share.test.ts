@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'bun:test'
-import matter from 'gray-matter'
+import { parseFrontMatter } from '@/lib/front-matter'
 import { OFFERED_SERVICES } from '@/lib/services'
 import { isShareable, normalizePath, shareImagePath, shareLinks } from '@/lib/share'
 
@@ -20,7 +20,7 @@ const pages = [
   ...OFFERED_SERVICES.map(service => `/services/${service.slug}`),
   ...readdirSync(projectsDir)
     .filter(file => file.endsWith('.mdx'))
-    .filter(file => !matter(readFileSync(join(projectsDir, file), 'utf8')).data.draft)
+    .filter(file => !parseFrontMatter(readFileSync(join(projectsDir, file), 'utf8')).data.draft)
     .map(file => `/projects/${file.replace(/\.mdx$/, '')}`),
 ]
 
