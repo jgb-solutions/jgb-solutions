@@ -103,20 +103,29 @@ export function localizePath(path: string, locale: Locale): string {
   return `/fr/${parts.join('/')}${rest}`
 }
 
+/** A redirect the host answers itself, with no server code (Nitro route rule). */
+export type FrenchRedirectRule = { redirect: { to: `/fr/${string}`; status: 301 } }
+
 /**
- * Where a French request path should be sent with a 301, or `undefined` when it's already the
- * French address (or not French). The target always starts with `/fr`, so it stays on the site.
+ * Old or English addresses under /fr (`/fr/about`, `/fr/projects/musivo`) and where they move for
+ * good, generated from the slug tables above. vite.config.ts hands them to Nitro as route rules,
+ * which the Vercel preset writes into the build output's config, so Vercel's edge answers the 301
+ * and the site stays fully static (the owner's rule, 2026-12-04). Every target starts with `/fr/`.
  */
-export function frenchRedirect(requestPath: string): string | undefined {
-  if (localeOfPath(requestPath) !== 'fr') return undefined
-  let path: string
-  try {
-    path = decodeURI(requestPath)
-  } catch {
-    return undefined
+export function frenchRedirectRules(): Record<string, FrenchRedirectRule> {
+  const rules: Record<string, FrenchRedirectRule> = {}
+  const add = (from: string, to: `/fr/${string}`) => {
+    rules[from] = { redirect: { to, status: 301 } }
   }
-  const french = localizePath(path.length > 3 ? path.replace(/\/+$/, '') : path, 'fr')
-  return french === path ? undefined : encodeURI(french)
+  for (const [english, french] of Object.entries(FRENCH_SECTIONS)) {
+    if (english === french) continue
+    add(`/fr/${english}`, `/fr/${french}`)
+    add(`/fr/${english}/**`, `/fr/${french}/**`)
+  }
+  for (const [english, french] of Object.entries(FRENCH_SERVICE_SLUGS)) {
+    if (english !== french) add(`/fr/services/${english}`, `/fr/services/${french}`)
+  }
+  return rules
 }
 
 /**

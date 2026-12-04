@@ -175,17 +175,24 @@ async function main() {
   if (!entries.some(([, loc]) => loc === `${SITE_URL}/fr`))
     fail('/sitemap.xml', 'the French pages are missing')
 
-  // English slugs under /fr move for good to the French address, on this site only
+  // English slugs under /fr move for good to the French address (route rules, see locale-paths.ts)
   for (const [from, to] of [
     ['/fr/about', '/fr/a-propos'],
     ['/fr/projects/musivo', '/fr/realisations/musivo'],
-    ['/fr//evil.example', '/fr/evil.example'],
+    ['/fr/services/shopify', '/fr/services/boutiques-shopify'],
   ]) {
     const response = await fetch(`${base}${from}`, { redirect: 'manual' })
     const location = response.headers.get('location') ?? ''
     const target = new URL(location, `${base}/`)
     if (response.status !== 301 || target.origin !== new URL(base).origin || target.pathname !== to)
       fail(from, `should 301 to ${to} on this site, got ${response.status} ${location}`)
+  }
+  // ...and nothing under /fr redirects off the site
+  for (const from of ['/fr//evil.example', '/fr/%5Cevil.example', '/fr/projects//evil.example']) {
+    const response = await fetch(`${base}${from}`, { redirect: 'manual' })
+    const location = response.headers.get('location')
+    if (location !== null && new URL(location, `${base}/`).origin !== new URL(base).origin)
+      fail(from, `redirects off the site to ${location}`)
   }
 
   /* eslint-disable no-console -- command-line report */

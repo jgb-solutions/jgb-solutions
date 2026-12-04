@@ -53,7 +53,7 @@ const copy = defineCopy({
 export const Route = createRootRoute({
   // The page's language, from its address (/fr/… is French): pages read it in head() from
   // match.context.locale, components with useLocale().
-  // Old English slugs under /fr get their 301 before the router, in src/start.ts.
+  // Old English slugs under /fr get a 301 from Vercel's edge (frenchRedirectRules, vite.config.ts).
   beforeLoad: ({ location }) => {
     const locale = localeOfPath(location.publicHref)
     return { locale }

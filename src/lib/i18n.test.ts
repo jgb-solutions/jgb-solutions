@@ -11,7 +11,7 @@ import {
   localizePath,
   routePath,
 } from '@/lib/i18n'
-import { frenchRedirect } from '@/lib/locale-paths'
+import { frenchRedirectRules } from '@/lib/locale-paths'
 import { OFFERED_SERVICES, offeredServices } from '@/lib/services'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
@@ -98,27 +98,55 @@ describe('language paths', () => {
   })
 
   it('send old French addresses to the French one with a 301, and only on this site', () => {
-    expect(frenchRedirect('/fr/about')).toBe('/fr/a-propos')
-    expect(frenchRedirect('/fr/projects/musivo')).toBe('/fr/realisations/musivo')
-    expect(frenchRedirect('/fr/services/shopify')).toBe('/fr/services/boutiques-shopify')
-    expect(frenchRedirect('/fr/a-propos/')).toBe('/fr/a-propos')
-    expect(frenchRedirect('/fr/')).toBe('/fr')
-    // Already right, English, or not a French address: no redirect (and so no loop)
+    const rules = frenchRedirectRules()
+    // Where the host sends a path, matched the way Nitro and Vercel match route rules: an exact
+    // path, or `<prefix>/**` with the rest of the path put in place of the target's `**`
+    const redirect = (path: string) => {
+      for (const [from, { redirect: rule }] of Object.entries(rules)) {
+        if (from === path) return rule.to
+        const prefix = from.endsWith('/**') ? from.slice(0, -3) : undefined
+        if (prefix !== undefined && path.startsWith(`${prefix}/`))
+          return rule.to.replace('**', path.slice(prefix.length + 1))
+      }
+      return undefined
+    }
+    expect(redirect('/fr/about')).toBe('/fr/a-propos')
+    expect(redirect('/fr/projects')).toBe('/fr/realisations')
+    expect(redirect('/fr/projects/musivo')).toBe('/fr/realisations/musivo')
+    expect(redirect('/fr/products')).toBe('/fr/produits')
+    expect(redirect('/fr/privacy')).toBe('/fr/confidentialite')
+    expect(redirect('/fr/services/shopify')).toBe('/fr/services/boutiques-shopify')
+    // French addresses, English pages and odd paths: no redirect at all
     for (const path of [
       '/fr',
       '/fr/a-propos',
       '/fr/realisations/musivo',
+      '/fr/services',
       '/about',
       '/fresh',
+      '/fr//evil.example',
       '/fr/%5Cevil.example',
-      '/fr/%E0%A4%A',
+      '/fr/\\evil.example',
     ]) {
-      expect(frenchRedirect(path)).toBeUndefined()
+      expect(redirect(path)).toBeUndefined()
     }
-    for (const path of ['/fr//evil.example', '/fr///evil.example/x', '/fr/\\evil.example']) {
-      const target = frenchRedirect(path) ?? path
-      expect(target.startsWith('/fr')).toBe(true)
+    // Every rule is permanent and lands under /fr/ on this site, whatever fills its `**`
+    for (const { redirect: rule } of Object.values(rules)) {
+      expect(rule.status).toBe(301)
+      expect(rule.to.startsWith('/fr/')).toBe(true)
+    }
+    for (const path of ['/fr/projects//evil.example', '/fr/about//evil.example/x']) {
+      const target = redirect(path) ?? path
+      expect(target.startsWith('/fr/')).toBe(true)
       expect(new URL(target, 'https://jgb.solutions').origin).toBe('https://jgb.solutions')
+    }
+    // Generated from the slug map: one exact rule and one `/**` rule per renamed section
+    const renamed = Object.entries(FRENCH_SECTIONS).filter(
+      ([english, french]) => english !== french
+    )
+    for (const [english, french] of renamed) {
+      expect(rules[`/fr/${english}`]?.redirect.to).toBe(`/fr/${french}`)
+      expect(rules[`/fr/${english}/**`]?.redirect.to).toBe(`/fr/${french}/**`)
     }
   })
 
