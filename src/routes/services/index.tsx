@@ -10,48 +10,95 @@ import {
 } from '@/components/site/section'
 import { SiteFooter } from '@/components/site/site-footer'
 import { SiteHeader } from '@/components/site/site-header'
+import { defineCopy, useLocale } from '@/lib/i18n'
 import { createPageSEO } from '@/lib/seo'
-import { OFFERED_SERVICES } from '@/lib/services'
+import { offeredServices } from '@/lib/services'
 import { cn } from '@/lib/utils'
 
-const CONTRACT_SKILLS = [
-  'TypeScript and React, front to back',
-  'Web and mobile apps',
-  'Performance and architecture',
-  'Code reviews and mentoring',
-]
+const copy = defineCopy({
+  en: {
+    title: 'Services - Websites, E-commerce, Mobile Apps & Social Media | JGB Solutions',
+    description:
+      'JGB Solutions designs and builds websites and mobile apps and manages social media for businesses. See what each service includes. Contact us for a quote.',
+    label: 'Services',
+    headingStart: 'Everything your business needs',
+    headingHighlight: 'online',
+    intro:
+      'A website people trust, an app they keep, and social media that stays active. One team handles it from the first call to the updates after launch.',
+    learnMore: 'Learn more',
+    learnMoreAbout: (service: string) => `Learn more about ${service}`,
+    contractLabel: 'Contract work',
+    contractTitle: 'Need an extra engineer?',
+    contractText:
+      'Besides full projects, we also work inside your team on contract. Add a senior engineer with 10+ years of experience to your product, for a few weeks or a few months.',
+    contractCta: "Let's talk",
+    contractSkills: [
+      'TypeScript and React, front to back',
+      'Web and mobile apps',
+      'Performance and architecture',
+      'Code reviews and mentoring',
+    ],
+  },
+  fr: {
+    title:
+      'Services - Sites web, commerce en ligne, applications mobiles et réseaux sociaux | JGB Solutions',
+    description:
+      'JGB Solutions conçoit et développe des sites web et des applications mobiles, et gère les réseaux sociaux des entreprises. Découvrez ce que comprend chaque service. Contactez-nous pour un devis.',
+    label: 'Services',
+    headingStart: 'Tout ce qu’il faut à votre entreprise',
+    headingHighlight: 'en ligne',
+    intro:
+      'Un site qui inspire confiance, une application qu’on garde et des réseaux sociaux toujours actifs. Une seule équipe s’en occupe, du premier appel aux mises à jour après le lancement.',
+    learnMore: 'En savoir plus',
+    learnMoreAbout: (service: string) => `En savoir plus : ${service}`,
+    contractLabel: 'Renfort technique',
+    contractTitle: 'Besoin d’un développeur de plus ?',
+    contractText:
+      'En plus des projets complets, nous travaillons aussi au sein de votre équipe, sous contrat. Ajoutez à votre produit un développeur chevronné, fort de plus de 10 ans d’expérience, pour quelques semaines ou quelques mois.',
+    contractCta: 'Parlons-en',
+    contractSkills: [
+      'TypeScript et React, du front-end au back-end',
+      'Applications web et mobiles',
+      'Performance et architecture',
+      'Revues de code et mentorat',
+    ],
+  },
+})
 
 export const Route = createFileRoute('/services/')({
-  head: () =>
-    createPageSEO({
-      title: 'Services - Websites, E-commerce, Mobile Apps & Social Media | JGB Solutions',
-      description:
-        'JGB Solutions designs and builds websites and mobile apps and manages social media for businesses. See what each service includes. Contact us for a quote.',
+  head: ({ match: { context } }) => {
+    const t = copy[context.locale]
+    return createPageSEO({
+      title: t.title,
+      description: t.description,
       path: '/services',
-      breadcrumbs: [{ name: 'Services', path: '/services' }],
-    }),
+      locale: context.locale,
+      breadcrumbs: [{ name: t.label, path: '/services' }],
+    })
+  },
   component: ServicesPage,
 })
 
 function ServicesPage() {
+  const locale = useLocale()
+  const t = copy[locale]
   return (
     <div className='flex min-h-screen flex-col'>
       <SiteHeader />
       <main id='main' className='flex-1'>
         <section className='bg-ink py-16 text-paper md:py-24'>
           <Container className='flex max-w-7xl flex-col gap-6'>
-            <SectionLabel className='text-brand opacity-100'>Services</SectionLabel>
+            <SectionLabel className='text-brand opacity-100'>{t.label}</SectionLabel>
             <h1 className='max-w-4xl font-display text-5xl font-extrabold leading-[0.98] tracking-tight text-balance sm:text-6xl lg:text-7xl'>
-              Everything your business needs <span className='text-brand'>online</span>.
+              {t.headingStart} <span className='text-brand'>{t.headingHighlight}</span>.
             </h1>
             <p className='max-w-2xl text-lg leading-relaxed text-muted-paper md:text-xl'>
-              A website people trust, an app they keep, and social media that stays active. One team
-              handles it from the first call to the updates after launch.
+              {t.intro}
             </p>
           </Container>
         </section>
 
-        {OFFERED_SERVICES.map((service, index) => {
+        {offeredServices(locale).map((service, index) => {
           const Icon = service.icon
           const tone = index % 2 === 0 ? 'paper' : 'mist'
           return (
@@ -71,9 +118,9 @@ function ServicesPage() {
                     to='/services/$slug'
                     params={{ slug: service.slug }}
                     className={buttonStyles('ink')}
-                    aria-label={`Learn more about ${service.title}`}
+                    aria-label={t.learnMoreAbout(service.title)}
                   >
-                    Learn more <ArrowRight className='h-4 w-4' />
+                    {t.learnMore} <ArrowRight className='h-4 w-4' />
                   </Link>
                 </div>
                 <ul className='flex flex-col self-center border-t border-ink/10'>
@@ -96,21 +143,21 @@ function ServicesPage() {
         <Section tone='mist' id='contract-work'>
           <div className='grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16'>
             <div className='flex flex-col items-start gap-6'>
-              <SectionLabel className='text-brand-strong opacity-100'>Contract work</SectionLabel>
+              <SectionLabel className='text-brand-strong opacity-100'>
+                {t.contractLabel}
+              </SectionLabel>
               <h2 className='font-display text-4xl font-extrabold tracking-tight md:text-5xl'>
-                Need an extra engineer?
+                {t.contractTitle}
               </h2>
               <p className={cn('max-w-xl text-lg leading-relaxed', mutedText.mist)}>
-                Besides full projects, we also work inside your team on contract. Add a senior
-                engineer with 10+ years of experience to your product, for a few weeks or a few
-                months.
+                {t.contractText}
               </p>
               <a href='#contact' className={buttonStyles('ink')}>
-                Let's talk <ArrowRight className='h-4 w-4' />
+                {t.contractCta} <ArrowRight className='h-4 w-4' />
               </a>
             </div>
             <ul className='flex flex-col self-center border-t border-ink/10'>
-              {CONTRACT_SKILLS.map(skill => (
+              {t.contractSkills.map(skill => (
                 <li
                   key={skill}
                   className='flex items-center gap-4 border-b border-ink/10 py-4 text-lg'

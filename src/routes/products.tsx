@@ -11,50 +11,89 @@ import {
 import { SiteFooter } from '@/components/site/site-footer'
 import { SiteHeader } from '@/components/site/site-header'
 import { storeLinks } from '@/lib/app-stores'
-import { productKind, products } from '@/lib/products'
+import { defineCopy, useLocale } from '@/lib/i18n'
+import { productKind, productsFor } from '@/lib/products'
 import { createPageSEO, productJsonLd } from '@/lib/seo'
 import { cn } from '@/lib/utils'
 import { ResponsiveImage } from '@/components/responsive-image'
 import { PlatformChips } from '@/components/app-stores'
 
+const copy = defineCopy({
+  en: {
+    title: 'Products | JGB Solutions',
+    description: (names: string) =>
+      `Apps, games and media sites built and run by JGB Solutions: ${names}.`,
+    listName: 'Products by JGB Solutions',
+    label: 'Products',
+    headingStart: 'We build our own products',
+    headingHighlight: 'too',
+    intro:
+      "Alongside client work, we design, build and run our own apps, games and media sites. They're live, they're free to use, and they show what we can build for you.",
+    builtWith: 'Built with',
+    visit: (name: string) => `Visit ${name}`,
+    howWeBuilt: (name: string) => `How we built ${name}`,
+    howWeBuiltIt: 'How we built it',
+  },
+  fr: {
+    title: 'Produits | JGB Solutions',
+    description: (names: string) =>
+      `Applications, jeux et sites médias conçus et exploités par JGB Solutions : ${names}.`,
+    listName: 'Produits de JGB Solutions',
+    label: 'Produits',
+    headingStart: 'Nous créons aussi nos',
+    headingHighlight: 'propres produits',
+    intro:
+      'En parallèle de nos projets clients, nous concevons, développons et exploitons nos propres applications, jeux et sites médias. Ils sont en ligne, gratuits, et montrent ce que nous pouvons réaliser pour vous.',
+    builtWith: 'Réalisé avec',
+    visit: (name: string) => `Visiter ${name}`,
+    howWeBuilt: (name: string) => `Comment nous avons créé ${name}`,
+    howWeBuiltIt: 'Comment nous l’avons créé',
+  },
+})
+
 export const Route = createFileRoute('/products')({
-  head: () =>
-    createPageSEO({
-      title: 'Products | JGB Solutions',
-      description: `Apps, games and media sites built and run by JGB Solutions: ${products
-        .map(product => product.title)
-        .join(', ')}.`,
+  head: ({ match: { context } }) => {
+    const { locale } = context
+    const t = copy[locale]
+    const products = productsFor(locale)
+    return createPageSEO({
+      title: t.title,
+      description: t.description(products.map(product => product.title).join(', ')),
       path: '/products',
-      breadcrumbs: [{ name: 'Products', path: '/products' }],
+      locale,
+      breadcrumbs: [{ name: t.label, path: '/products' }],
       jsonLd: [
         {
           '@type': 'ItemList',
-          name: 'Products by JGB Solutions',
+          name: t.listName,
           itemListElement: products.map((product, index) => ({
             '@type': 'ListItem',
             position: index + 1,
-            item: productJsonLd(product, productKind(product.slug) ?? 'web-app'),
+            item: productJsonLd(product, productKind(product.slug) ?? 'web-app', locale),
           })),
         },
       ],
-    }),
+    })
+  },
   component: ProductsPage,
 })
 
 function ProductsPage() {
+  const locale = useLocale()
+  const t = copy[locale]
+  const products = productsFor(locale)
   return (
     <div className='flex min-h-screen flex-col'>
       <SiteHeader />
       <main id='main' className='flex-1'>
         <section className='bg-ink py-16 text-paper md:py-24'>
           <Container className='flex flex-col gap-6'>
-            <SectionLabel className='text-brand opacity-100'>Products</SectionLabel>
+            <SectionLabel className='text-brand opacity-100'>{t.label}</SectionLabel>
             <h1 className='max-w-4xl font-display text-5xl font-extrabold leading-[0.98] tracking-tight text-balance sm:text-6xl lg:text-7xl'>
-              We build our own products <span className='text-brand'>too</span>.
+              {t.headingStart} <span className='text-brand'>{t.headingHighlight}</span>.
             </h1>
             <p className='max-w-2xl text-lg leading-relaxed text-muted-paper md:text-xl'>
-              Alongside client work, we design, build and run our own apps, games and media sites.
-              They're live, they're free to use, and they show what we can build for you.
+              {t.intro}
             </p>
           </Container>
         </section>
@@ -103,7 +142,7 @@ function ProductsPage() {
                           mutedText[tone]
                         )}
                       >
-                        Built with
+                        {t.builtWith}
                       </p>
                       <ul className='flex flex-wrap gap-2'>
                         {product.services.map(tech => (
@@ -122,16 +161,16 @@ function ProductsPage() {
                         rel='noopener noreferrer'
                         className={buttonStyles('ink')}
                       >
-                        Visit {product.title} <ArrowUpRight className='h-4 w-4' aria-hidden />
+                        {t.visit(product.title)} <ArrowUpRight className='h-4 w-4' aria-hidden />
                       </a>
                     )}
                     <Link
                       to='/projects/$slug'
                       params={{ slug: product.slug }}
                       className={buttonStyles('outline')}
-                      aria-label={`How we built ${product.title}`}
+                      aria-label={t.howWeBuilt(product.title)}
                     >
-                      How we built it <ArrowRight className='h-4 w-4' aria-hidden />
+                      {t.howWeBuiltIt} <ArrowRight className='h-4 w-4' aria-hidden />
                     </Link>
                   </div>
                 </div>

@@ -1,0 +1,31 @@
+---
+category: SITE WEB
+description: Site web officiel du mouvement politique En Avant en Haïti, qui veut apporter le changement par l’unité et l’action.
+summary: Une plateforme web moderne pour le mouvement politique En Avant, avec intégration des actualités, dons en ligne et informations sur l’organisation.
+services:
+  - Next.js
+  - React Bootstrap
+  - WordPress JSON API
+  - Material UI
+updated: '2026-12-04'
+---
+
+## Présentation du projet
+
+En Avant est un mouvement politique haïtien fondé par Jerry Tardieu dans le but d’apporter le changement par l’unité et un projet national structuré. Le site web est le point central du mouvement : il présente ses dirigeants, sa mission (« Nos Combats ») et sa structure. Il sert aussi de portail d’actualités et de plateforme pour adhérer au mouvement ou faire un don.
+
+## Le défi
+
+Le mouvement avait besoin d’une plateforme robuste, évolutive et facile à gérer pour toucher un large public, y compris la diaspora haïtienne. Les principaux défis :
+
+- **Contenu dynamique :** les actualités et les communiqués de presse doivent être mis à jour souvent.
+- **Performance :** des pages rapides à charger pour les utilisateurs en Haïti comme à l’étranger.
+- **Gestion du contenu :** permettre à une équipe non technique de mettre le contenu à jour facilement.
+
+## La solution
+
+Nous avons mis en place une architecture **CMS headless** (découplée) pour répondre à ces défis.
+
+- **Front-end :** conçu avec **Next.js** pour garantir de hautes performances grâce au rendu côté serveur (SSR) et à la génération de site statique (SSG).
+- **Back-end :** **WordPress** sert de CMS headless au moyen de son API JSON. L’équipe de contenu utilise ainsi le tableau de bord WordPress qu’elle connaît pour modifier les articles et les pages, sans toucher au code.
+- **UI/UX :** **React Bootstrap** et **Material UI** ont servi à créer une interface adaptative et accessible, aux couleurs et au style du mouvement.

@@ -1,6 +1,8 @@
 import feed from '../../public/products.json'
+import type { Locale } from '@/lib/i18n'
+import type { Project } from '@/lib/projects'
 import type { ProductKind } from '@/lib/seo'
-import { publishedProjects } from '@/lib/projects'
+import { projectsFor } from '@/lib/projects'
 
 /**
  * public/products.json is the one list of JGB Solutions' own products (apps and media sites we
@@ -31,14 +33,24 @@ const byOrder = (a: { order: number }, b: { order: number }) => a.order - b.orde
  */
 export const FEATURED_PRODUCT = 'musivo'
 
-export const products = [
-  FEATURED_PRODUCT,
-  ...PRODUCT_SLUGS.filter(slug => slug !== FEATURED_PRODUCT),
-].flatMap(slug => {
-  const project = publishedProjects.find(p => p.slug === slug)
-  return project ? [project] : []
-})
+/** Our products, featured one first, in a language. */
+export function productsFor(locale: Locale): Array<Project> {
+  const projects = projectsFor(locale)
+  return [FEATURED_PRODUCT, ...PRODUCT_SLUGS.filter(slug => slug !== FEATURED_PRODUCT)].flatMap(
+    slug => {
+      const project = projects.find(p => p.slug === slug)
+      return project ? [project] : []
+    }
+  )
+}
 
-export const clientProjects = publishedProjects
-  .filter(p => !PRODUCT_SLUGS.includes(p.slug) && p.slug !== SITE_SLUG)
-  .sort(byOrder)
+/** Client work (not our products, not this site), in a language. */
+export function clientProjectsFor(locale: Locale): Array<Project> {
+  return projectsFor(locale)
+    .filter(p => !PRODUCT_SLUGS.includes(p.slug) && p.slug !== SITE_SLUG)
+    .sort(byOrder)
+}
+
+export const products = productsFor('en')
+
+export const clientProjects = clientProjectsFor('en')

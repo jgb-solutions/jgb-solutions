@@ -4,10 +4,33 @@ import type { SectionTone } from '@/components/site/section'
 import { Section, buttonStyles, mutedText } from '@/components/site/section'
 import { WhatsAppIcon } from '@/components/site/whatsapp-icon'
 import { SITE } from '@/lib/constants'
+import { defineCopy, useCopy } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
+
+const text = defineCopy({
+  en: {
+    title: 'Have a project in mind?',
+    text: "Tell us what you need and we'll get back to you with a quote.",
+    subject: 'New project',
+    email: 'Email us',
+    whatsapp: 'WhatsApp us',
+    copy: 'Copy',
+    copied: 'Copied',
+  },
+  fr: {
+    title: 'Un projet en tête ?',
+    text: 'Dites-nous ce dont vous avez besoin : nous vous répondrons avec un devis.',
+    subject: 'Nouveau projet',
+    email: 'Écrivez-nous',
+    whatsapp: 'Écrivez-nous sur WhatsApp',
+    copy: 'Copier',
+    copied: 'Copié',
+  },
+})
 
 /** The "Have a project in mind?" band: email and WhatsApp (no contact form, by choice). */
 export function ContactSection({ tone }: { tone: SectionTone }) {
+  const t = useCopy(text)
   return (
     <Section
       tone={tone}
@@ -17,17 +40,15 @@ export function ContactSection({ tone }: { tone: SectionTone }) {
       containerClassName='flex flex-col items-start gap-8'
     >
       <h2 className='max-w-3xl font-display text-4xl font-extrabold leading-tight tracking-tight text-balance md:text-6xl'>
-        Have a project in mind?
+        {t.title}
       </h2>
-      <p className={cn('max-w-xl text-lg leading-relaxed', mutedText[tone])}>
-        Tell us what you need and we'll get back to you with a quote.
-      </p>
+      <p className={cn('max-w-xl text-lg leading-relaxed', mutedText[tone])}>{t.text}</p>
       <div className='flex flex-col gap-3 sm:flex-row'>
         <a
-          href={`mailto:${SITE.email}?subject=${encodeURIComponent('New project')}`}
+          href={`mailto:${SITE.email}?subject=${encodeURIComponent(t.subject)}`}
           className={buttonStyles(tone === 'brand' ? 'ink' : 'brand')}
         >
-          <Mail className='h-5 w-5' aria-hidden /> Email us
+          <Mail className='h-5 w-5' aria-hidden /> {t.email}
         </a>
         <a
           href={SITE.whatsappHref}
@@ -35,7 +56,7 @@ export function ContactSection({ tone }: { tone: SectionTone }) {
           rel='noopener noreferrer'
           className={buttonStyles('outline')}
         >
-          <WhatsAppIcon className='h-5 w-5' /> WhatsApp us
+          <WhatsAppIcon className='h-5 w-5' /> {t.whatsapp}
         </a>
       </div>
       <CopyEmail tone={tone} />
@@ -49,6 +70,7 @@ export function ContactSection({ tone }: { tone: SectionTone }) {
  */
 function CopyEmail({ tone }: { tone: SectionTone }) {
   const [copied, setCopied] = useState(false)
+  const t = useCopy(text)
 
   async function copy() {
     try {
@@ -73,7 +95,7 @@ function CopyEmail({ tone }: { tone: SectionTone }) {
         ) : (
           <Copy className='h-3.5 w-3.5' aria-hidden />
         )}
-        {copied ? 'Copied' : 'Copy'}
+        {copied ? t.copied : t.copy}
       </button>
     </p>
   )

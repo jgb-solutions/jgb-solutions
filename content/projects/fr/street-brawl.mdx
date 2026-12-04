@@ -1,0 +1,33 @@
+---
+category: JEU
+description: 'Dojo Rivals (anciennement Street Brawl) est un jeu de combat 2D gratuit qui se joue dans le navigateur, avec un mode histoire, un mode entraînement et des combats en ligne grâce à un netcode à rollback.'
+summary: 'Huit rivaux, un maître, un sceau : un jeu de combat 2D gratuit dans votre navigateur, avec un mode histoire, un entraînement et des combats en ligne.'
+services:
+  - TanStack Start
+  - React
+  - TypeScript
+  - PixiJS (WebGL)
+  - Cloudflare Workers
+  - Durable Objects
+  - D1
+updated: '2026-12-04'
+---
+
+## Présentation du projet
+
+Dojo Rivals (appelé Street Brawl jusqu’en novembre 2026) est un jeu de combat 2D gratuit qui se joue dans le navigateur, sans rien installer. Il propose huit combattants, huit arènes, un mode histoire de type arcade, un mode entraînement et des matchs en ligne contre d’autres joueurs. L’histoire suit les élèves et la famille du dojo de maître Tetsu, qui veulent tous hériter de son sceau ; le boss final est le frère exilé de Tetsu, Daigo.
+
+Le jeu est jouable dès aujourd’hui et toujours en développement.
+
+## Le défi
+
+Les jeux de combat sont exigeants : chaque frame compte, les deux joueurs doivent voir exactement le même combat, et le jeu en ligne doit rester réactif même quand la connexion ajoute du délai. Le jeu devait aussi tourner dans un onglet de navigateur ordinaire, sur ordinateur comme sur téléphone, fonctionner au clavier, à la manette, au stick arcade ou sur écran tactile, et être disponible en anglais, en français, en espagnol et en créole haïtien.
+
+## La solution
+
+- **Simulation déterministe :** le combat est un ensemble de données mis à jour 60 fois par seconde, uniquement avec des calculs sur des nombres entiers, sans hasard ni horloge, si bien que deux machines recevant les mêmes commandes obtiennent toujours le même résultat. Chaque coup a ses propres frame data (frames de démarrage, actives et de récupération, dégâts, hitboxes).
+- **Netcode à rollback :** les matchs en ligne utilisent un rollback de type GGPO. Le jeu prédit les commandes de l’adversaire et, lorsque la commande réelle diffère, revient en arrière et rejoue les images : les commandes locales n’attendent jamais le réseau.
+- **Multijoueur sans serveur :** chaque match est un Durable Object Cloudflare qui relaie les commandes par WebSockets, un salon associe les joueurs pour des matchs rapides, et les résultats sont enregistrés dans une base de données D1 pour le classement.
+- **Dessiné en code :** aucun fichier image pour les combattants ni pour les arènes. Les graphismes sont dessinés avec l’API Canvas et animés avec un squelette 2D, puis affichés avec PixiJS (WebGL).
+- **Toutes les manettes :** clavier, manette, stick arcade et commandes tactiles, avec un testeur de manette et la réattribution des boutons.
+- **Testé :** des tests sans interface couvrent les mécaniques de jeu, le déterminisme, le rollback et chaque combinaison de combattants.

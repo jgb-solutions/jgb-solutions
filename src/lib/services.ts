@@ -1,5 +1,7 @@
 import { Camera, Globe, Palette, Printer, Share2, ShoppingBag, Smartphone } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import type { Locale } from '@/lib/i18n'
+import { SERVICES_FR } from '@/lib/services-fr'
 
 export interface Service {
   slug: string
@@ -273,10 +275,44 @@ export const SERVICES: Array<Service> = [
   },
 ]
 
-/** The services we sell today, in display order. */
+/** The services we sell today, in display order (English). */
 export const OFFERED_SERVICES = SERVICES.filter(service => service.available)
 
+/** Slugs of the services we sell: each needs its French text in src/lib/services-fr.ts. */
+export type OfferedServiceSlug = 'websites' | 'mobile-apps' | 'social-media' | 'shopify'
+
+/** A service's text, the part that's translated. */
+export type ServiceText = Pick<
+  Service,
+  | 'title'
+  | 'shortDescription'
+  | 'description'
+  | 'offerings'
+  | 'highlights'
+  | 'badge'
+  | 'audience'
+  | 'faq'
+> & { caseStudyPoints?: Array<string> }
+
+const offeredByLocale: Partial<Record<Locale, Array<Service>>> = {}
+
+/** The services we sell today, in the given language. */
+export function offeredServices(locale: Locale): Array<Service> {
+  if (locale === 'en') return OFFERED_SERVICES
+  offeredByLocale[locale] ??= OFFERED_SERVICES.map(service => {
+    const { caseStudyPoints, ...text } = SERVICES_FR[service.slug as OfferedServiceSlug]
+    return {
+      ...service,
+      ...text,
+      ...(service.caseStudy && caseStudyPoints
+        ? { caseStudy: { ...service.caseStudy, points: caseStudyPoints } }
+        : {}),
+    }
+  })
+  return offeredByLocale[locale]
+}
+
 /** Finds an offered service; unavailable services are treated as not found. */
-export function getServiceBySlug(slug: string): Service | undefined {
-  return OFFERED_SERVICES.find(service => service.slug === slug)
+export function getServiceBySlug(slug: string, locale: Locale = 'en'): Service | undefined {
+  return offeredServices(locale).find(service => service.slug === slug)
 }

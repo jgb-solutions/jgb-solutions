@@ -12,27 +12,62 @@ import '@fontsource/saira/700.css'
 import '@fontsource/saira/800.css'
 import '@fontsource/jetbrains-mono/400.css'
 import { SEO, SITE } from '@/lib/constants'
+import { LocaleContext, defineCopy, localeOfPath, useLocale, useRouteLocale } from '@/lib/i18n'
 import { createOrganizationJsonLd, createSEOMeta } from '@/lib/seo'
+import { LanguageSuggestion } from '@/components/site/language-switch'
 import { Container, buttonStyles } from '@/components/site/section'
 import { SiteFooter } from '@/components/site/site-footer'
 import { SiteHeader } from '@/components/site/site-header'
 import { VisitorMetrics } from '@/components/site/visitor-metrics'
 
+const copy = defineCopy({
+  en: {
+    title: `${SITE.name} - Websites, E-commerce, Mobile Apps & Social Media`,
+    keywords: SEO.keywords.join(', '),
+    notFoundTitle: 'Page Not Found',
+    notFoundText:
+      "We build a lot of things. This page isn't one of them: it doesn't exist or has moved. Try one of these instead.",
+    home: 'Home',
+    services: 'Services',
+    work: 'Our work',
+    sections: 'Sections',
+    noSuchFile: 'cd: no such file or directory (404)',
+    neverShipped: '# nothing: we never shipped it',
+  },
+  fr: {
+    title: `${SITE.name} - Sites web, commerce en ligne, applications mobiles et réseaux sociaux`,
+    keywords:
+      'conception de sites web, développement web, applications mobiles, gestion des réseaux sociaux, boutique Shopify, JGB Solutions, Laval, Québec',
+    notFoundTitle: 'Page introuvable',
+    notFoundText:
+      'Nous construisons beaucoup de choses, mais pas cette page : elle n’existe pas ou a été déplacée. Essayez plutôt l’une de celles-ci.',
+    home: 'Accueil',
+    services: 'Services',
+    work: 'Nos réalisations',
+    sections: 'Sections',
+    noSuchFile: 'cd : aucun fichier ou dossier de ce type (404)',
+    neverShipped: '# rien : nous ne l’avons jamais publiée',
+  },
+})
+
 export const Route = createRootRoute({
+  // The page's language, from its address (/fr/… is French): pages read it in head() from
+  // match.context.locale, components with useLocale().
+  beforeLoad: ({ location }) => ({ locale: localeOfPath(location.publicHref) }),
   // Site-wide defaults; each page's own head() overrides the title, description, image and URL.
-  head: ({ matches }) => ({
+  head: ({ matches, match }) => ({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       // A missing page (the 404 below) is never indexed.
       { name: 'robots', content: isNotFound(matches) ? 'noindex, follow' : 'index, follow' },
-      { name: 'keywords', content: SEO.keywords.join(', ') },
+      { name: 'keywords', content: copy[match.context.locale].keywords },
       { name: 'theme-color', content: '#050708' },
       { property: 'og:site_name', content: SITE.name },
-      { property: 'og:locale', content: 'en_US' },
       ...createSEOMeta({
-        title: `${SITE.name} - Websites, E-commerce, Mobile Apps & Social Media`,
+        title: copy[match.context.locale].title,
         path: '/',
+        locale: match.context.locale,
       }),
     ],
     links: [
@@ -50,7 +85,7 @@ export const Route = createRootRoute({
       { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
       { rel: 'manifest', href: '/site.webmanifest' },
     ],
-    scripts: [createOrganizationJsonLd()],
+    scripts: [createOrganizationJsonLd(match.context.locale)],
   }),
   component: RootComponent,
   notFoundComponent: NotFoundPage,
@@ -63,11 +98,11 @@ function isNotFound(matches: ReadonlyArray<{ status: string; _notFound?: boolean
 
 /** The site's sections, as the folders `ls` prints in the 404 page's terminal. */
 const SECTIONS = [
-  { to: '/', name: 'home' },
-  { to: '/services', name: 'services' },
-  { to: '/projects', name: 'projects' },
-  { to: '/products', name: 'products' },
-  { to: '/about', name: 'about' },
+  { to: '/', name: { en: 'home', fr: 'accueil' } },
+  { to: '/services', name: { en: 'services', fr: 'services' } },
+  { to: '/projects', name: { en: 'projects', fr: 'realisations' } },
+  { to: '/products', name: { en: 'products', fr: 'produits' } },
+  { to: '/about', name: { en: 'about', fr: 'a-propos' } },
 ] as const
 
 /**
@@ -75,6 +110,8 @@ const SECTIONS = [
  * and lists the folders that do exist (real links). Text and CSS only.
  */
 function NotFoundPage() {
+  const locale = useLocale()
+  const t = copy[locale]
   return (
     <div className='flex min-h-screen flex-col'>
       <SiteHeader />
@@ -86,21 +123,18 @@ function NotFoundPage() {
                 404
               </p>
               <h1 className='font-display text-4xl font-extrabold tracking-tight md:text-6xl'>
-                Page Not Found
+                {t.notFoundTitle}
               </h1>
-              <p className='max-w-xl text-lg leading-relaxed text-muted-paper'>
-                We build a lot of things. This page isn't one of them: it doesn't exist or has
-                moved. Try one of these instead.
-              </p>
+              <p className='max-w-xl text-lg leading-relaxed text-muted-paper'>{t.notFoundText}</p>
               <div className='flex flex-col gap-3 pt-2 sm:flex-row'>
                 <Link to='/' className={buttonStyles('brand')}>
-                  Home
+                  {t.home}
                 </Link>
                 <Link to='/services' className={buttonStyles('paper')}>
-                  Services
+                  {t.services}
                 </Link>
                 <Link to='/projects' className={buttonStyles('outline')}>
-                  Our work
+                  {t.work}
                 </Link>
               </div>
             </div>
@@ -118,22 +152,22 @@ function NotFoundPage() {
                 <p>
                   <span className='text-brand'>$</span> cd ./this-page
                 </p>
-                <p className='text-[#ff8a80]'>cd: no such file or directory (404)</p>
+                <p className='text-[#ff8a80]'>{t.noSuchFile}</p>
                 <p>
                   <span className='text-brand'>$</span> git log --oneline -- this-page
                 </p>
-                <p className='text-muted-paper'># nothing: we never shipped it</p>
+                <p className='text-muted-paper'>{t.neverShipped}</p>
                 <p>
                   <span className='text-brand'>$</span> ls
                 </p>
-                <nav aria-label='Sections' className='flex flex-wrap gap-x-5 gap-y-2'>
+                <nav aria-label={t.sections} className='flex flex-wrap gap-x-5 gap-y-2'>
                   {SECTIONS.map(section => (
                     <Link
                       key={section.to}
                       to={section.to}
                       className='font-semibold text-[#7dd3fc] underline-offset-4 hover:underline'
                     >
-                      {section.name}/
+                      {section.name[locale]}/
                     </Link>
                   ))}
                 </nav>
@@ -159,13 +193,17 @@ function RootComponent() {
 }
 
 function RootDocument({ children }: { children: ReactNode }) {
+  const locale = useRouteLocale()
   return (
-    <html lang='en' suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
       <body className='bg-paper font-sans text-ink antialiased'>
-        {children}
+        <LocaleContext.Provider value={locale}>
+          <LanguageSuggestion />
+          {children}
+        </LocaleContext.Provider>
         <Scripts />
         <VisitorMetrics />
       </body>
