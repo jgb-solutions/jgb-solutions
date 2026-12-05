@@ -13,7 +13,7 @@ concurrency:
 jobs:
   check:
     name: Pages, ads and ads.txt
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest # public repo: GitHub-hosted only
     timeout-minutes: 5
     env:
       PUB: pub-1452812638164042
