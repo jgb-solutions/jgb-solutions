@@ -29,6 +29,13 @@ const storeBadge = z.strictObject({
   height: z.number().int().positive(),
 })
 
+/** A tagline fits one line on a phone (docs/PRODUCTS-FEED.md): about 30 characters, no final period. */
+const oneLine = z
+  .string()
+  .min(1)
+  .max(32)
+  .refine(text => !text.endsWith('.'), 'no final period')
+
 const productsFeed = z.object({
   version: z.literal(1),
   /** Added 2026-11-22 (optional, so older readers ignore it): the official store badges. */
@@ -54,6 +61,12 @@ const productsFeed = z.object({
       id: z.string().min(1),
       name: z.string().min(1),
       tagline: z.string().min(1),
+      /**
+       * Added 2026-12-07 (optional, so older readers ignore it): the tagline in other languages,
+       * keyed by language code. Readers show the screen's language and fall back to `tagline`
+       * (English). Same one-line limit as `tagline`.
+       */
+      taglines: z.strictObject({ fr: oneLine, es: oneLine, ht: oneLine.optional() }).optional(),
       url: z.url({ protocol: /^https$/ }),
       kind: z.enum(['web-app', 'game', 'media']),
       /** The footer column it's listed under ("Entertainment", "Games", "Tools", "Podcasts"). */
@@ -105,6 +118,15 @@ describe('category names in the feed', () => {
   it('names every footer column in French, Spanish and Haitian Creole', () => {
     const { categories, products } = productsFeed.parse(feed)
     for (const { category } of products) expect(categories?.[category], category).toBeDefined()
+  })
+})
+
+describe('taglines in the feed', () => {
+  it('give every product its tagline in French and Spanish', () => {
+    for (const { id, tagline, taglines } of productsFeed.parse(feed).products) {
+      expect(taglines, id).toBeDefined()
+      expect(oneLine.safeParse(tagline).success, id).toBe(true)
+    }
   })
 })
 
