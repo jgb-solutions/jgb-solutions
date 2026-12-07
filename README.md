@@ -7,7 +7,11 @@
   </a>
 </p>
 
-**How it all fits together:** [architecture/](architecture/README.md), a one-page picture of the whole setup.
+## How it works
+
+![How jgb.solutions works](architecture/jgb-solutions-architecture.png)
+
+The source and how to update it: [architecture/](architecture/README.md).
 
 <h3 align="center">Websites, mobile apps and social media for your business.</h3>
 
