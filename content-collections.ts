@@ -53,6 +53,21 @@ const projectSchema = {
     services: z.array(z.string()).optional(),
     url: z.string().optional(),
     gallery: z.array(z.string()).optional(),
+    /**
+     * Before and after pictures of the same page (client redesigns): desktop crops side by side on
+     * wide screens, phone crops side by side on phones.
+     */
+    beforeAfter: z
+      .array(
+        z.object({
+          label: z.string(),
+          before: z.string(),
+          after: z.string(),
+          beforePhone: z.string(),
+          afterPhone: z.string(),
+        })
+      )
+      .optional(),
     summary: z.string().optional(),
     /** Hidden from the site and sitemap until the write-up is finished. */
     draft: z.boolean().optional(),
@@ -101,6 +116,8 @@ const frenchProjectSchema = {
     summary: z.string().optional(),
     /** The English file's services and tools, translated (same order). */
     services: z.array(z.string()).optional(),
+    /** The English file's before-and-after labels, translated (same order). */
+    beforeAfterLabels: z.array(z.string()).optional(),
     /** Last time the French write-up changed (YYYY-MM-DD), for the sitemap's lastmod. */
     updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     content: z.string(),
@@ -108,7 +125,13 @@ const frenchProjectSchema = {
 }
 
 const french = <
-  T extends { category: string; description: string; summary?: string; services?: Array<string> },
+  T extends {
+    category: string
+    description: string
+    summary?: string
+    services?: Array<string>
+    beforeAfterLabels?: Array<string>
+  },
 >(
   document: T
 ): T => ({
@@ -117,6 +140,9 @@ const french = <
   description: frenchTypography(document.description),
   ...(document.summary ? { summary: frenchTypography(document.summary) } : {}),
   ...(document.services ? { services: document.services.map(frenchTypography) } : {}),
+  ...(document.beforeAfterLabels
+    ? { beforeAfterLabels: document.beforeAfterLabels.map(frenchTypography) }
+    : {}),
 })
 
 const frenchProjects = defineCollection({

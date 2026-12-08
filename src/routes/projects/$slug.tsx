@@ -14,6 +14,7 @@ import { appCategory, storeLinks } from '@/lib/app-stores'
 import { clientProjectJsonLd, createPageSEO, mobileAppJsonLd, productJsonLd } from '@/lib/seo'
 import { ResponsiveImage } from '@/components/responsive-image'
 import { PlatformChips, StoreBadges } from '@/components/app-stores'
+import { BeforeAfter } from '@/components/before-after'
 
 const copy = defineCopy({
   en: {
@@ -77,6 +78,10 @@ const getProject = createServerFn({ method: 'GET' })
             summary: french.summary ?? english.summary,
             services: french.services ?? english.services,
             mdx: french.mdx,
+            beforeAfter: english.beforeAfter?.map((pair, i) => ({
+              ...pair,
+              label: french.beforeAfterLabels?.[i] ?? pair.label,
+            })),
           }
         : english
     if (index === -1 || !project) throw notFound()
@@ -233,6 +238,10 @@ function ProjectDetailPage() {
             </div>
           </aside>
         </Container>
+
+        {project.beforeAfter && project.beforeAfter.length > 0 && (
+          <BeforeAfter name={project.title} pairs={project.beforeAfter} />
+        )}
 
         {project.gallery && project.gallery.length > 0 && (
           <section className='bg-mist py-16 md:py-20'>

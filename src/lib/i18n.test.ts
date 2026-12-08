@@ -258,4 +258,14 @@ describe('project write-ups in French', () => {
       expect(french).not.toContain('## Project Overview')
     }
   })
+
+  it('name every before and after pair in French', () => {
+    for (const file of published) {
+      const english = readFileSync(join(dir, file), 'utf8')
+      const french = readFileSync(join(dir, 'fr', file), 'utf8')
+      const pairs = english.match(/^\s+- label: /gm)?.length ?? 0
+      const labels = /^beforeAfterLabels:\n((?:\s+- .*\n)+)/m.exec(french)?.[1].trim().split('\n')
+      expect(`${file}: ${labels?.length ?? 0}`).toBe(`${file}: ${pairs}`)
+    }
+  })
 })

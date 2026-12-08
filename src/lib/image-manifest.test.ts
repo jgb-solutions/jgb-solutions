@@ -9,13 +9,22 @@ const images: Record<string, { base: string; widths: Array<number> } | undefined
 const root = fileURLToPath(new URL('../..', import.meta.url))
 const projectsDir = join(root, 'content/projects')
 
-/** Every featured image and screenshot named in a project's frontmatter. */
+/** Every featured image, screenshot and before/after picture named in a project's frontmatter. */
 const projectImages = readdirSync(projectsDir)
   .filter(file => file.endsWith('.mdx'))
   .flatMap(file => {
     const { data } = matter(readFileSync(join(projectsDir, file), 'utf8'))
     const gallery: Array<string> = Array.isArray(data.gallery) ? data.gallery : []
-    return [String(data.image), ...gallery]
+    const pairs: Array<Record<string, string>> = Array.isArray(data.beforeAfter)
+      ? data.beforeAfter
+      : []
+    const beforeAfter = pairs.flatMap(pair => [
+      pair.before,
+      pair.after,
+      pair.beforePhone,
+      pair.afterPhone,
+    ])
+    return [String(data.image), ...gallery, ...beforeAfter]
   })
   .filter(src => src.startsWith('/assets/images/projects/'))
 

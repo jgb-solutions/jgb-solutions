@@ -186,7 +186,7 @@ export const SERVICES: Array<Service> = [
         'A newsletter signup with 10% off the first order',
       ],
     },
-    relatedProjects: ['anboudou-creations'],
+    relatedProjects: ['anboudou-creations', 'athalea'],
     faq: [
       {
         question: 'How much does a store cost?',
