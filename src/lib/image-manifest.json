@@ -83,6 +83,120 @@
     "base": "/img/projects/api-playground/screenshot-6-d5a6211642",
     "widths": [640, 1024, 1600]
   },
+  "/assets/images/projects/athalea/after-catalogue-phone.jpg": {
+    "width": 390,
+    "height": 844,
+    "base": "/img/projects/athalea/after-catalogue-phone-44e1077698",
+    "widths": [390]
+  },
+  "/assets/images/projects/athalea/after-catalogue.jpg": {
+    "width": 1440,
+    "height": 900,
+    "base": "/img/projects/athalea/after-catalogue-9eba9897c7",
+    "widths": [640, 1024]
+  },
+  "/assets/images/projects/athalea/after-home-phone.jpg": {
+    "width": 390,
+    "height": 844,
+    "base": "/img/projects/athalea/after-home-phone-ac98fda989",
+    "widths": [390]
+  },
+  "/assets/images/projects/athalea/after-home.jpg": {
+    "width": 1440,
+    "height": 900,
+    "base": "/img/projects/athalea/after-home-100994c839",
+    "widths": [640, 1024]
+  },
+  "/assets/images/projects/athalea/after-product-phone.jpg": {
+    "width": 390,
+    "height": 844,
+    "base": "/img/projects/athalea/after-product-phone-6897cc64e2",
+    "widths": [390]
+  },
+  "/assets/images/projects/athalea/after-product.jpg": {
+    "width": 1440,
+    "height": 900,
+    "base": "/img/projects/athalea/after-product-d37318f59f",
+    "widths": [640, 1024]
+  },
+  "/assets/images/projects/athalea/before-catalogue-phone.jpg": {
+    "width": 390,
+    "height": 844,
+    "base": "/img/projects/athalea/before-catalogue-phone-066f6083bb",
+    "widths": [390]
+  },
+  "/assets/images/projects/athalea/before-catalogue.jpg": {
+    "width": 1440,
+    "height": 900,
+    "base": "/img/projects/athalea/before-catalogue-bdb0005293",
+    "widths": [640, 1024]
+  },
+  "/assets/images/projects/athalea/before-home-phone.jpg": {
+    "width": 390,
+    "height": 844,
+    "base": "/img/projects/athalea/before-home-phone-cd51a296f3",
+    "widths": [390]
+  },
+  "/assets/images/projects/athalea/before-home.jpg": {
+    "width": 1440,
+    "height": 900,
+    "base": "/img/projects/athalea/before-home-bfd17301de",
+    "widths": [640, 1024]
+  },
+  "/assets/images/projects/athalea/before-product-phone.jpg": {
+    "width": 390,
+    "height": 844,
+    "base": "/img/projects/athalea/before-product-phone-fc850693c2",
+    "widths": [390]
+  },
+  "/assets/images/projects/athalea/before-product.jpg": {
+    "width": 1440,
+    "height": 900,
+    "base": "/img/projects/athalea/before-product-2a167d6151",
+    "widths": [640, 1024]
+  },
+  "/assets/images/projects/athalea/featured.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "base": "/img/projects/athalea/featured-2faef1d15f",
+    "widths": [640, 1024, 1600]
+  },
+  "/assets/images/projects/athalea/screenshot-1.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "base": "/img/projects/athalea/screenshot-1-2faef1d15f",
+    "widths": [640, 1024, 1600]
+  },
+  "/assets/images/projects/athalea/screenshot-2.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "base": "/img/projects/athalea/screenshot-2-25b6722c9e",
+    "widths": [640, 1024, 1600]
+  },
+  "/assets/images/projects/athalea/screenshot-3.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "base": "/img/projects/athalea/screenshot-3-ddc63fe222",
+    "widths": [640, 1024, 1600]
+  },
+  "/assets/images/projects/athalea/screenshot-4.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "base": "/img/projects/athalea/screenshot-4-ef9e4bb930",
+    "widths": [640, 1024, 1600]
+  },
+  "/assets/images/projects/athalea/screenshot-5.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "base": "/img/projects/athalea/screenshot-5-032b9ea511",
+    "widths": [640, 1024, 1600]
+  },
+  "/assets/images/projects/athalea/screenshot-6.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "base": "/img/projects/athalea/screenshot-6-de7ea18b20",
+    "widths": [640, 1024, 1600]
+  },
   "/assets/images/projects/cinetta/featured.jpg": {
     "width": 1600,
     "height": 1200,

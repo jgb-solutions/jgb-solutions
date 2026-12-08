@@ -41,7 +41,9 @@ for (const file of sources) {
   const { width, height } = await new Bun.Image(bytes).metadata()
   const rel = relative(SOURCE, file).replace(/\.jpg$/, '')
   const base = `${OUT}/${rel}-${hash}`
-  const widths = WIDTHS.filter(w => w <= width)
+  // Images narrower than the smallest size (phone screenshots, 390 px) keep their own width
+  const fitting = WIDTHS.filter(w => w <= width)
+  const widths = fitting.length > 0 ? fitting : [width]
   await mkdir(join(root, dirname(base)), { recursive: true })
   for (const w of widths) {
     for (const { ext, options } of FORMATS) {
