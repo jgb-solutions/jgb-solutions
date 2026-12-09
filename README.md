@@ -7,6 +7,24 @@
   </a>
 </p>
 
+## 👋 Hi, I'm Jean
+
+**AI engineer, entrepreneur and builder.** I founded JGB Solutions, where I design, build and run free apps used around the world, and I build for clients too. I love to tinker with new tech: AI agents run much of my daily engineering, from code review to shipping and watching production. The web is still my first love.
+
+- 🤖 **AI engineering:** I run a team of AI agents that build, test, review and ship my products, with me setting the direction.
+- 🚀 **Entrepreneur:** 11 free products live, from a typing race to live TV and a movie guide, plus client websites and apps.
+- 🎨 **Creative:** every product gets its own look, brand and themes, designed for phones first.
+- 🛠️ **Tinkerer:** Bun, TanStack Start, Cloudflare Workers, Rust and Go. If it's new and fast, I've tried it.
+
+<p>
+  <a href="https://jgb.solutions"><img src="https://img.shields.io/badge/jgb.solutions-F7961D?style=flat-square&logo=googlechrome&logoColor=white" alt="jgb.solutions" /></a>
+  <a href="https://www.linkedin.com/in/jgb-dev/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+  <a href="https://x.com/jgb_solutions"><img src="https://img.shields.io/badge/@jgb__solutions-000000?style=flat-square&logo=x&logoColor=white" alt="X: @jgb_solutions" /></a>
+  <a href="mailto:services@jgb.solutions"><img src="https://img.shields.io/badge/services@jgb.solutions-050708?style=flat-square&logo=maildotru&logoColor=white" alt="Email services@jgb.solutions" /></a>
+</p>
+
+---
+
 <h3 align="center">Websites, mobile apps and social media for your business.</h3>
 
 <p align="center">
