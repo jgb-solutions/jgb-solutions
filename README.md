@@ -9,12 +9,14 @@
 
 ## 👋 Hi, I'm Jean
 
-**AI engineer, entrepreneur and builder.** I founded JGB Solutions, where I design, build and run free apps used around the world, and I build for clients too. I love to tinker with new tech: AI agents run much of my daily engineering, from code review to shipping and watching production. The web is still my first love.
+I've been building for the web since the early 2010s. Now, with AI, we're entering a new age of software: apps that don't just have AI inside them, but are built with AI as a helping hand.
 
-- 🤖 **AI engineering:** I run a team of AI agents that build, test, review and ship my products, with me setting the direction.
-- 🚀 **Entrepreneur:** 11 free products live, from a typing race to live TV and a movie guide, plus client websites and apps.
+That's how I work today: **I lead, AI helps.** I set the direction and guide what my AI agents do. I catch and correct their mistakes, use them for what they're good at, and keep learning from them along the way.
+
+- 🤖 **AI engineer:** I design products with AI built in, and I direct the AI agents that help build, test and ship them, with every change reviewed.
+- 🚀 **Entrepreneur:** 11 free products live, from a typing race to live TV and a movie guide, plus websites and apps for clients.
 - 🎨 **Creative:** every product gets its own look, brand and themes, designed for phones first.
-- 🛠️ **Tinkerer:** Bun, TanStack Start, Cloudflare Workers, Rust and Go. If it's new and fast, I've tried it.
+- 🛠️ **Tinkerer:** Bun, TanStack Start, Cloudflare Workers, Rust and Go. If it's new and fast, I've tried it. The web is still my first love.
 
 <p>
   <a href="https://jgb.solutions"><img src="https://img.shields.io/badge/jgb.solutions-F7961D?style=flat-square&logo=googlechrome&logoColor=white" alt="jgb.solutions" /></a>
@@ -39,7 +41,7 @@
 
 <p align="center">
   <a href="https://jgb.solutions">
-    <img src="public/assets/images/projects/jgb-solutions/featured.jpg" alt="The jgb.solutions home page" width="860" />
+    <img src="public/assets/images/readme/hero.jpg" alt="The jgb.solutions home page: websites, apps and social media for your business" width="100%" />
   </a>
 </p>
 
