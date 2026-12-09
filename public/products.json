@@ -164,6 +164,19 @@
       "kind": "media",
       "category": "Podcasts",
       "icon": "https://jgb.solutions/assets/images/products/techtalk.png"
+    },
+    {
+      "id": "race",
+      "name": "Race",
+      "tagline": "Typing races with friends",
+      "taglines": {
+        "fr": "Courses de frappe entre amis",
+        "es": "Carreras de teclado con amigos"
+      },
+      "url": "https://race.jgb.solutions/",
+      "kind": "game",
+      "category": "Games",
+      "icon": "https://jgb.solutions/assets/images/products/race.svg"
     }
   ]
 }
