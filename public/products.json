@@ -38,7 +38,7 @@
         "ios": "solutions.jgb.tools",
         "android": "solutions.jgb.tools",
         "appStore": null,
-        "googlePlay": null
+        "googlePlay": "https://play.google.com/store/apps/details?id=solutions.jgb.tools"
       }
     },
     {
