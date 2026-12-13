@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import type { allProjects } from 'content-collections'
+import { defineCopy, useCopy } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 import { ResponsiveImage } from '@/components/responsive-image'
 
@@ -16,7 +17,13 @@ interface ProjectCardProps {
   className?: string
 }
 
+const copy = defineCopy({
+  en: { screenshot: (name: string) => `${name} screenshot`, ourProduct: 'Our product' },
+  fr: { screenshot: (name: string) => `Capture d’écran de ${name}`, ourProduct: 'Notre produit' },
+})
+
 export function ProjectCard({ project, isProduct = false, className }: ProjectCardProps) {
+  const t = useCopy(copy)
   return (
     <Link
       to='/projects/$slug'
@@ -27,13 +34,13 @@ export function ProjectCard({ project, isProduct = false, className }: ProjectCa
         <ResponsiveImage
           src={project.image || '/placeholder.svg'}
           sizes='(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw'
-          alt={`${project.title} screenshot`}
+          alt={t.screenshot(project.title)}
           loading='lazy'
           className='h-full w-full object-cover object-top transition-transform duration-500 motion-safe:group-hover:scale-105'
         />
         {isProduct && (
           <span className='absolute left-3 top-3 bg-brand px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.15em] text-ink'>
-            Our product
+            {t.ourProduct}
           </span>
         )}
       </div>

@@ -1,0 +1,41 @@
+---
+category: OUTILS WEB
+description: Des outils en ligne gratuits et respectueux de la vie privée pour les tâches du quotidien, financés par la publicité. Aucune inscription, et la plupart des outils fonctionnent directement sur votre appareil.
+summary: Des outils en ligne gratuits et respectueux de la vie privée pour les tâches du quotidien, financés par la publicité. Aucune inscription, et la plupart des outils fonctionnent sur votre appareil.
+services:
+  - TanStack Start
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - Cloudflare Workers
+  - D1
+  - Drizzle
+updated: '2026-12-04'
+---
+
+## Présentation du projet
+
+JGB Tools est une collection d’outils en ligne gratuits pour les petites tâches du quotidien : écrire à un numéro sans l’enregistrer, vérifier si un site web est en panne, créer des codes QR, générer des mots de passe robustes, compresser des photos, et plus encore. L’idée est simple : des outils qui s’ouvrent instantanément, font bien une seule chose et respectent les personnes qui les utilisent. Le site est gratuit et financé par la publicité. Aucun compte à créer.
+
+## Le défi
+
+La plupart des sites d’« outils gratuits » sont lents, encombrés et conçus pour collecter des données. Les pages sautent pendant le chargement des publicités, de simples tâches exigent une inscription, et on ne sait souvent pas ce que deviennent le texte, les chiffres ou les fichiers qu’on y colle.
+
+Nous voulions l’inverse : des pages qui se chargent vite sur un téléphone d’entrée de gamme, des explications claires sur ce que chaque outil fait de vos données, et une apparence professionnelle sur l’ensemble des outils.
+
+## La solution
+
+Nous avons conçu JGB Tools avec **TanStack Start** sur **Cloudflare Workers**, avec une base de données **D1** et **Drizzle**, ainsi qu’une bibliothèque commune pour la logique des outils et l’identité visuelle.
+
+Les outils disponibles aujourd’hui :
+
+- **Text Anyone :** ouvrir une conversation WhatsApp, Telegram, Signal, SMS ou Viber avec n’importe quel numéro sans l’ajouter à vos contacts.
+- **Is It Down? :** vérifier si un site web est en panne pour tout le monde ou seulement pour vous, avec son temps de réponse et vos vérifications récentes.
+- **QR Code Generator :** des codes QR pour des liens, du texte, le Wi-Fi, WhatsApp, une adresse courriel, un numéro de téléphone ou une carte de contact, avec un logo en option, créés sur votre appareil et téléchargeables en PNG ou en SVG.
+- **YouTube Thumbnail Downloader :** récupérer la miniature de n’importe quelle vidéo dans toutes les tailles, jusqu’à la HD.
+- **Password Generator :** des mots de passe robustes et des phrases de passe faciles à retenir, créés sur votre appareil.
+- **What’s My IP :** voir votre adresse IP publique et votre position approximative.
+- **Image Compressor :** réduire le poids et les dimensions d’images JPEG, PNG et WebP dans votre navigateur, sans les envoyer en ligne.
+- **Link Preview Checker :** voir à quoi ressemblera un lien partagé sur WhatsApp, Facebook, X, LinkedIn et Google, avec les problèmes à corriger.
+
+La plupart des outils fonctionnent entièrement dans le navigateur : ce que vous saisissez n’atteint jamais nos serveurs. Les quelques outils qui ont besoin d’un serveur (comme Is It Down? et Link Preview) ne conservent que le nécessaire et l’indiquent dans la politique de confidentialité. Chaque outil a son propre guide.

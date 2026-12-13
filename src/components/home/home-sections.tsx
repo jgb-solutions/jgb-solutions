@@ -2,23 +2,74 @@ import { Link } from '@tanstack/react-router'
 import { allPosts } from 'content-collections'
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
 import type { SectionTone } from '@/components/site/section'
+import type { Project } from '@/lib/projects'
 import { Section, SectionHeading, buttonStyles, isDark, mutedText } from '@/components/site/section'
-import { clientProjects, products } from '@/lib/products'
-import { OFFERED_SERVICES } from '@/lib/services'
+import { defineCopy, useLocale } from '@/lib/i18n'
+import { clientProjectsFor, productsFor } from '@/lib/products'
+import { offeredServices } from '@/lib/services'
 import { cn } from '@/lib/utils'
 import { ResponsiveImage } from '@/components/responsive-image'
 
+const copy = defineCopy({
+  en: {
+    servicesLabel: 'What we do',
+    servicesTitle: 'Four services, one team',
+    servicesIntro:
+      'Every project gets the same care, from the first call to the updates after launch. Contact us for a quote.',
+    learnMore: 'Learn more',
+    learnMoreAbout: (service: string) => `Learn more about ${service}`,
+    productsLabel: 'Our products',
+    productsTitle: 'Apps and media we build and run',
+    productsIntro:
+      'Alongside client work, we make our own products. Building them keeps our skills sharp and gives clients proof that our work holds up in the real world.',
+    allProducts: 'All products',
+    visit: (name: string) => `Visit ${name}`,
+    workLabel: 'Client work',
+    workTitle: 'Recent projects',
+    workIntro: 'Websites for businesses, organizations and creators.',
+    allWork: 'See all work',
+    website: (name: string) => `${name} website`,
+    insightsLabel: 'Insights',
+    insightsTitle: 'From our notebook',
+    allPosts: 'All posts',
+  },
+  fr: {
+    servicesLabel: 'Ce que nous faisons',
+    servicesTitle: 'Quatre services, une seule équipe',
+    servicesIntro:
+      'Chaque projet reçoit le même soin, du premier appel aux mises à jour après le lancement. Contactez-nous pour obtenir un devis.',
+    learnMore: 'En savoir plus',
+    learnMoreAbout: (service: string) => `En savoir plus : ${service}`,
+    productsLabel: 'Nos produits',
+    productsTitle: 'Des applications et des médias que nous créons et exploitons',
+    productsIntro:
+      'En parallèle de nos projets clients, nous créons nos propres produits. Ils entretiennent notre savoir-faire et prouvent à nos clients que notre travail tient la route en conditions réelles.',
+    allProducts: 'Tous les produits',
+    visit: (name: string) => `Visiter ${name}`,
+    workLabel: 'Projets clients',
+    workTitle: 'Projets récents',
+    workIntro: 'Des sites web pour des entreprises, des organismes et des créateurs.',
+    allWork: 'Toutes nos réalisations',
+    website: (name: string) => `Site web ${name}`,
+    insightsLabel: 'Articles',
+    insightsTitle: 'Tirés de notre carnet',
+    allPosts: 'Tous les articles',
+  },
+})
+
 export function HomeServices({ tone }: { tone: SectionTone }) {
+  const locale = useLocale()
+  const t = copy[locale]
   return (
     <Section tone={tone} id='services' containerClassName='flex flex-col gap-12'>
       <SectionHeading
         tone={tone}
-        label='What we do'
-        title='Four services, one team'
-        intro='Every project gets the same care, from the first call to the updates after launch. Contact us for a quote.'
+        label={t.servicesLabel}
+        title={t.servicesTitle}
+        intro={t.servicesIntro}
       />
       <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
-        {OFFERED_SERVICES.map(service => {
+        {offeredServices(locale).map(service => {
           const Icon = service.icon
           return (
             <article
@@ -53,9 +104,9 @@ export function HomeServices({ tone }: { tone: SectionTone }) {
                 to='/services/$slug'
                 params={{ slug: service.slug }}
                 className='inline-flex items-center gap-1.5 text-sm font-semibold text-brand-strong'
-                aria-label={`Learn more about ${service.title}`}
+                aria-label={t.learnMoreAbout(service.title)}
               >
-                Learn more <ArrowRight className='h-4 w-4' aria-hidden />
+                {t.learnMore} <ArrowRight className='h-4 w-4' aria-hidden />
               </Link>
             </article>
           )
@@ -66,6 +117,8 @@ export function HomeServices({ tone }: { tone: SectionTone }) {
 }
 
 export function HomeProducts({ tone }: { tone: SectionTone }) {
+  const t = copy[useLocale()]
+  const products = productsFor(useLocale())
   if (products.length === 0) return null
   const [featured, ...rest] = products
 
@@ -74,9 +127,9 @@ export function HomeProducts({ tone }: { tone: SectionTone }) {
       <div className='flex flex-col justify-between gap-6 md:flex-row md:items-end'>
         <SectionHeading
           tone={tone}
-          label='Our products'
-          title='Apps and media we build and run'
-          intro='Alongside client work, we make our own products. Building them keeps our skills sharp and gives clients proof that our work holds up in the real world.'
+          label={t.productsLabel}
+          title={t.productsTitle}
+          intro={t.productsIntro}
         />
         <Link
           to='/products'
@@ -85,7 +138,7 @@ export function HomeProducts({ tone }: { tone: SectionTone }) {
             'shrink-0 self-start md:self-auto'
           )}
         >
-          All products <ArrowRight className='h-4 w-4' />
+          {t.allProducts} <ArrowRight className='h-4 w-4' />
         </Link>
       </div>
       <div className='flex flex-col gap-6'>
@@ -106,10 +159,11 @@ function ProductCard({
   tone,
   featured = false,
 }: {
-  product: (typeof products)[number]
+  product: Project
   tone: SectionTone
   featured?: boolean
 }) {
+  const t = copy[useLocale()]
   return (
     <article
       className={cn(
@@ -169,7 +223,7 @@ function ProductCard({
               isDark(tone) ? 'text-brand' : 'text-brand-strong'
             )}
           >
-            Visit {product.title} <ArrowUpRight className='h-4 w-4' aria-hidden />
+            {t.visit(product.title)} <ArrowUpRight className='h-4 w-4' aria-hidden />
           </a>
         )}
       </div>
@@ -178,23 +232,20 @@ function ProductCard({
 }
 
 export function HomeWork({ tone }: { tone: SectionTone }) {
-  const work = clientProjects.slice(0, 4)
+  const locale = useLocale()
+  const t = copy[locale]
+  const work = clientProjectsFor(locale).slice(0, 4)
   if (work.length === 0) return null
 
   return (
     <Section tone={tone} id='work' containerClassName='flex flex-col gap-12'>
       <div className='flex flex-col justify-between gap-6 md:flex-row md:items-end'>
-        <SectionHeading
-          tone={tone}
-          label='Client work'
-          title='Recent projects'
-          intro='Websites for businesses, organizations and creators.'
-        />
+        <SectionHeading tone={tone} label={t.workLabel} title={t.workTitle} intro={t.workIntro} />
         <Link
           to='/projects'
           className={buttonStyles('outline', 'shrink-0 self-start md:self-auto')}
         >
-          See all work <ArrowRight className='h-4 w-4' />
+          {t.allWork} <ArrowRight className='h-4 w-4' />
         </Link>
       </div>
       <div className='grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2'>
@@ -209,7 +260,7 @@ export function HomeWork({ tone }: { tone: SectionTone }) {
               <ResponsiveImage
                 src={project.image}
                 sizes='(min-width: 768px) 50vw, 100vw'
-                alt={`${project.title} website`}
+                alt={t.website(project.title)}
                 loading='lazy'
                 className='h-full w-full object-cover object-top transition-transform duration-500 motion-safe:group-hover:scale-105'
               />
@@ -230,6 +281,7 @@ export function HomeWork({ tone }: { tone: SectionTone }) {
 }
 
 export function HomeInsights({ tone }: { tone: SectionTone }) {
+  const t = copy[useLocale()]
   const posts = [...allPosts]
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     .slice(0, 3)
@@ -238,9 +290,9 @@ export function HomeInsights({ tone }: { tone: SectionTone }) {
   return (
     <Section tone={tone} id='insights' containerClassName='flex flex-col gap-12'>
       <div className='flex flex-col justify-between gap-6 md:flex-row md:items-end'>
-        <SectionHeading tone={tone} label='Insights' title='From our notebook' />
+        <SectionHeading tone={tone} label={t.insightsLabel} title={t.insightsTitle} />
         <Link to='/posts' className={buttonStyles('outline', 'shrink-0 self-start md:self-auto')}>
-          All posts <ArrowRight className='h-4 w-4' />
+          {t.allPosts} <ArrowRight className='h-4 w-4' />
         </Link>
       </div>
       <div className='grid grid-cols-1 gap-6 md:grid-cols-3'>

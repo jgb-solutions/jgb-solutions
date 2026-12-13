@@ -1,13 +1,51 @@
 import { Link, useRouterState } from '@tanstack/react-router'
 import { Instagram, Linkedin } from '@/components/site/brand-icons'
 import { ContactSection } from '@/components/site/contact-section'
+import { LanguageSwitch } from '@/components/site/language-switch'
 import { Logo } from '@/components/site/logo'
 import { Container, SectionLabel } from '@/components/site/section'
 import { ShareButtons } from '@/components/site/share-buttons'
 import { SITE, SOCIAL } from '@/lib/constants'
 import { FEATURES } from '@/lib/features'
-import { OFFERED_SERVICES } from '@/lib/services'
+import { defineCopy, useLocale } from '@/lib/i18n'
+import { offeredServices } from '@/lib/services'
 import { isShareable } from '@/lib/share'
+
+const copy = defineCopy({
+  en: {
+    homeLabel: 'JGB Solutions home',
+    tagline: 'Websites, mobile apps and social media for businesses, and products of our own.',
+    services: 'Services',
+    company: 'Company',
+    about: 'About',
+    products: 'Products',
+    work: 'Work',
+    insights: 'Insights',
+    contact: 'Contact',
+    rights: 'All rights reserved.',
+    privacy: 'Privacy',
+    madeIn: `Made in ${SITE.location}.`,
+    share: 'Share',
+    shareThisPage: 'Share this page',
+  },
+  fr: {
+    homeLabel: 'Accueil de JGB Solutions',
+    tagline:
+      'Sites web, applications mobiles et réseaux sociaux pour les entreprises, et nos propres produits.',
+    services: 'Services',
+    company: 'Entreprise',
+    about: 'À propos',
+    products: 'Produits',
+    work: 'Réalisations',
+    insights: 'Articles',
+    contact: 'Contact',
+    rights: 'Tous droits réservés.',
+    privacy: 'Confidentialité',
+    madeIn: 'Conçu à Laval (Québec).',
+    share: 'Partager',
+    shareThisPage: 'Partager cette page',
+  },
+})
 
 const SOCIAL_LINKS = [
   { label: 'LinkedIn', href: SOCIAL.linkedin, icon: Linkedin },
@@ -22,6 +60,8 @@ const linkClass = 'text-muted-paper transition-colors hover:text-paper'
  * the contact band (`#contact`, which every "Start a project" link targets) and the footer itself.
  */
 export function SiteFooter({ share = true }: { share?: boolean }) {
+  const locale = useLocale()
+  const t = copy[locale]
   return (
     <>
       {share && <ShareBand />}
@@ -29,18 +69,16 @@ export function SiteFooter({ share = true }: { share?: boolean }) {
       <footer className='bg-ink text-paper'>
         <Container className='grid grid-cols-1 gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4'>
           <div className='flex flex-col gap-5'>
-            <Link to='/' aria-label='JGB Solutions home'>
+            <Link to='/' aria-label={t.homeLabel}>
               <Logo className='h-7' />
             </Link>
-            <p className='max-w-xs text-sm leading-relaxed text-muted-paper'>
-              Websites, mobile apps and social media for businesses, and products of our own.
-            </p>
+            <p className='max-w-xs text-sm leading-relaxed text-muted-paper'>{t.tagline}</p>
           </div>
 
           <div className='flex flex-col gap-4'>
-            <h2 className={headingClass}>Services</h2>
+            <h2 className={headingClass}>{t.services}</h2>
             <ul className='flex flex-col gap-2 text-sm'>
-              {OFFERED_SERVICES.map(service => (
+              {offeredServices(locale).map(service => (
                 <li key={service.slug}>
                   <Link to='/services/$slug' params={{ slug: service.slug }} className={linkClass}>
                     {service.title}
@@ -51,27 +89,27 @@ export function SiteFooter({ share = true }: { share?: boolean }) {
           </div>
 
           <div className='flex flex-col gap-4'>
-            <h2 className={headingClass}>Company</h2>
+            <h2 className={headingClass}>{t.company}</h2>
             <ul className='flex flex-col gap-2 text-sm'>
               <li>
                 <Link to='/about' className={linkClass}>
-                  About
+                  {t.about}
                 </Link>
               </li>
               <li>
                 <Link to='/products' className={linkClass}>
-                  Products
+                  {t.products}
                 </Link>
               </li>
               <li>
                 <Link to='/projects' className={linkClass}>
-                  Work
+                  {t.work}
                 </Link>
               </li>
               {FEATURES.blog && (
                 <li>
                   <Link to='/posts' className={linkClass}>
-                    Insights
+                    {t.insights}
                   </Link>
                 </li>
               )}
@@ -79,7 +117,7 @@ export function SiteFooter({ share = true }: { share?: boolean }) {
           </div>
 
           <div className='flex flex-col gap-4'>
-            <h2 className={headingClass}>Contact</h2>
+            <h2 className={headingClass}>{t.contact}</h2>
             <ul className='flex flex-col gap-2 text-sm'>
               <li>
                 <a href={`mailto:${SITE.email}`} className={linkClass}>
@@ -117,14 +155,15 @@ export function SiteFooter({ share = true }: { share?: boolean }) {
         <div className='border-t border-ink-line'>
           <Container className='flex flex-col gap-2 py-6 text-xs text-muted-paper sm:flex-row sm:justify-between'>
             <p>
-              © {new Date().getFullYear()} {SITE.name}. All rights reserved.
+              © {new Date().getFullYear()} {SITE.name}. {t.rights}
             </p>
-            <p className='flex gap-4'>
+            <div className='flex flex-wrap items-center gap-x-4 gap-y-2'>
+              <LanguageSwitch />
               <Link to='/privacy' className='hover:text-paper'>
-                Privacy
+                {t.privacy}
               </Link>
-              <span>Made in {SITE.location}.</span>
-            </p>
+              <span>{t.madeIn}</span>
+            </div>
           </Container>
         </div>
       </footer>
@@ -134,6 +173,7 @@ export function SiteFooter({ share = true }: { share?: boolean }) {
 
 /** "Share this page", with the page's own title (from its head) as the text that goes with the link. */
 function ShareBand() {
+  const t = copy[useLocale()]
   const { path, title } = useRouterState({
     select: state => {
       const match = state.matches.at(-1)
@@ -147,9 +187,9 @@ function ShareBand() {
   if (!isShareable(path)) return null
 
   return (
-    <section className='border-t border-ink/10 bg-paper py-8 text-ink' aria-label='Share'>
+    <section className='border-t border-ink/10 bg-paper py-8 text-ink' aria-label={t.share}>
       <Container className='flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between'>
-        <SectionLabel className='text-brand-strong opacity-100'>Share this page</SectionLabel>
+        <SectionLabel className='text-brand-strong opacity-100'>{t.shareThisPage}</SectionLabel>
         <ShareButtons path={path} title={title} />
       </Container>
     </section>

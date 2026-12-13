@@ -1,0 +1,37 @@
+---
+category: APPLICATION WEB
+description: Musivo permet de trouver n’importe quelle chanson, artiste ou album, d’écouter l’extrait officiel, de regarder le clip et de savoir où l’écouter, l’acheter ou réserver des billets de concert.
+summary: Trouvez n’importe quelle chanson, artiste ou album, écoutez l’extrait officiel, regardez le clip et voyez où l’écouter ou réserver vos billets.
+services:
+  - TanStack Start
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - Cloudflare Workers
+  - D1
+  - Drizzle
+  - oRPC
+updated: '2026-12-04'
+---
+
+## Présentation du projet
+
+Musivo est un site de découverte musicale : cherchez n’importe quelle chanson, artiste ou album, de tous les pays et de tous les genres, écoutez l’extrait officiel, regardez le clip et accédez directement aux services où écouter le morceau complet, l’acheter ou réserver des billets de concert. La page d’accueil présente les chansons les plus écoutées dans le monde et par pays, des États-Unis et du Royaume-Uni au Brésil, au Nigeria, au Japon et à la Corée du Sud.
+
+Musivo a été lancé en 2022 sous le nom de MP3Pam, un site de partage audio. En 2026, nous l’avons entièrement reconstruit autour d’une règle simple : aucun fichier audio n’est hébergé sur le site. Il a pris son nouveau nom, Musivo, et sa nouvelle adresse, musivo.app, en octobre 2026. Chaque extrait provient de la plateforme qui le fournit, et chaque lien mène à un service sous licence.
+
+## Le défi
+
+Les gens veulent un seul endroit pour trouver une chanson et toutes les façons légales de l’écouter, mais les données musicales sont dispersées entre de nombreux services, chacun avec son catalogue, ses liens et ses limites. Le site devait les rassembler rapidement, reconnaître la même chanson d’une plateforme à l’autre, rester rapide sur téléphone et ne jamais héberger ni proposer de musique dont il n’a pas les droits.
+
+## La solution
+
+Nous avons conçu Musivo avec **TanStack Start** sur **Cloudflare Workers**, avec une base de données **D1**, **Drizzle** et **oRPC**.
+
+- **Palmarès par pays :** les chansons les plus écoutées dans le monde et dans 10 pays, tirées des palmarès de Deezer, avec un bouton de lecture sur chaque morceau et les chansons qui grimpent cette semaine.
+- **Explorer :** nouveaux albums, EP et singles, chaque genre avec ses chansons phares, les artistes les plus suivis dans le monde et par pays, et les derniers clips officiels.
+- **Pages d’artistes et de sorties :** chansons phares, albums, clips et services d’écoute, pour chaque artiste et chaque album ou single.
+- **Extraits et clips officiels :** environ 30 secondes de chaque chanson, diffusées en continu depuis la plateforme qui les fournit, et les clips officiels de YouTube.
+- **Concerts à venir :** les spectacles des artistes du palmarès, les plus proches d’abord, avec des liens pour acheter des billets.
+- **Où écouter, acheter ou réserver :** des liens vers les services de streaming, les boutiques de musique et les billetteries. Certains sont des liens d’affiliation, et le site l’indique.
+- **Rapide et visible dans les moteurs de recherche :** les pages sont générées sur le serveur et mises en cache en périphérie du réseau, pour qu’elles se chargent vite et que les moteurs de recherche puissent les lire.

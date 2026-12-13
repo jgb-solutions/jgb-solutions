@@ -4,10 +4,37 @@
  */
 
 import { OG_IMAGE, SEO, SITE, SOCIAL, X_ACCOUNT } from './constants'
-import { OFFERED_SERVICES } from './services'
+import { LOCALES, OG_LOCALE, defineCopy, localizePath } from './i18n'
+import { offeredServices } from './services'
 import { shareImagePath } from './share'
 import type { StoreLinks } from './app-stores'
+import type { Locale } from './i18n'
 import type { Service } from './services'
+
+const copy = defineCopy({
+  en: {
+    home: 'Home',
+    description: SEO.description,
+    imageAlt: OG_IMAGE.alt,
+    included: (service: string) => `${service}: what's included`,
+    browser: 'A modern web browser',
+    gamePlatform: 'Web browser',
+  },
+  fr: {
+    home: 'Accueil',
+    description:
+      'JGB Solutions conçoit et réalise des sites web, des boutiques en ligne Shopify, des applications mobiles et la gestion des réseaux sociaux pour les entreprises, et crée ses propres applications et sites médias. Établie à Laval, au Québec.',
+    imageAlt: 'JGB Solutions : sites web, applications et réseaux sociaux pour votre entreprise',
+    included: (service: string) => `${service} : ce qui est inclus`,
+    browser: 'Un navigateur web récent',
+    gamePlatform: 'Navigateur web',
+  },
+})
+
+/** A page's full URL in a language (`/about`, 'fr' → https://jgb.solutions/fr/about). */
+export function pageUrl(path: string, locale: Locale) {
+  return `${SITE.url}${localizePath(path, locale)}`
+}
 
 export interface SEOConfig {
   title?: string
@@ -18,8 +45,10 @@ export interface SEOConfig {
   publishedTime?: string
   section?: string
   keywords?: Array<string>
-  /** Page path, for og:url. */
+  /** Page path without the language (`/about`), for og:url. */
   path?: string
+  /** The page's language (default English). */
+  locale?: Locale
 }
 
 /**
@@ -27,8 +56,9 @@ export interface SEOConfig {
  */
 export function createSEOMeta(config: SEOConfig = {}) {
   const {
+    locale = 'en',
     title = SEO.defaultTitle,
-    description = SEO.description,
+    description = copy[locale].description,
     image: rawImage,
     type = 'website',
     author: rawAuthor,
@@ -40,7 +70,7 @@ export function createSEOMeta(config: SEOConfig = {}) {
 
   // The share image: the one given, else the page's own 1200×630 card (scripts/generate-share-images.ts,
   // picked by path), else the brand image. A path starting with / gets the site URL in front.
-  const imagePath = rawImage ?? (path !== undefined ? shareImagePath(path) : undefined)
+  const imagePath = rawImage ?? (path !== undefined ? shareImagePath(path, locale) : undefined)
   let image: string = OG_IMAGE.url
   if (imagePath) {
     image = imagePath.startsWith('/') ? `${SITE.url}${imagePath}` : imagePath
@@ -69,11 +99,16 @@ export function createSEOMeta(config: SEOConfig = {}) {
     { property: 'og:image:height', content: OG_IMAGE.height.toString() },
     {
       property: 'og:image:alt',
-      content: imagePath && imagePath !== '/og-image.png' ? title : OG_IMAGE.alt,
-    }
+      content: imagePath && !imagePath.endsWith('og-image.png') ? title : copy[locale].imageAlt,
+    },
+    { property: 'og:locale', content: OG_LOCALE[locale] },
+    ...LOCALES.filter(other => other !== locale).map(other => ({
+      property: 'og:locale:alternate',
+      content: OG_LOCALE[other],
+    }))
   )
   if (path !== undefined) {
-    meta.push({ property: 'og:url', content: `${SITE.url}${path}` })
+    meta.push({ property: 'og:url', content: pageUrl(path, locale) })
   }
 
   // Article-specific OG tags
@@ -100,10 +135,15 @@ export function createSEOMeta(config: SEOConfig = {}) {
 }
 
 /**
- * Create canonical link
+ * The page's canonical link (itself, in its own language) and its alternates: one per language,
+ * plus x-default (English) for visitors in any other language.
  */
-export function createCanonicalLink(path: string) {
-  return [{ rel: 'canonical', href: `${SITE.url}${path}` }]
+export function createCanonicalLink(path: string, locale: Locale = 'en') {
+  return [
+    { rel: 'canonical', href: pageUrl(path, locale) },
+    ...LOCALES.map(other => ({ rel: 'alternate', hrefLang: other, href: pageUrl(path, other) })),
+    { rel: 'alternate', hrefLang: 'x-default', href: pageUrl(path, 'en') },
+  ]
 }
 
 /** schema.org data as a script tag for a route's head(). */
@@ -126,15 +166,15 @@ export interface Breadcrumb {
 }
 
 /** BreadcrumbList, starting at Home; the last crumb is the current page. */
-export function breadcrumbJsonLd(crumbs: Array<Breadcrumb>): JsonLd {
-  const trail = [{ name: 'Home', path: '/' }, ...crumbs]
+export function breadcrumbJsonLd(crumbs: Array<Breadcrumb>, locale: Locale = 'en'): JsonLd {
+  const trail = [{ name: copy[locale].home, path: '/' }, ...crumbs]
   return {
     '@type': 'BreadcrumbList',
     itemListElement: trail.map((crumb, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       name: crumb.name,
-      item: `${SITE.url}${crumb.path === '/' ? '' : crumb.path}`,
+      item: crumb.path === '/' && locale === 'en' ? SITE.url : pageUrl(crumb.path, locale),
     })),
   }
 }
@@ -150,38 +190,39 @@ export function createPageSEO(
   config: SEOConfig & { path: string; breadcrumbs?: Array<Breadcrumb>; jsonLd?: Array<JsonLd> }
 ) {
   const { breadcrumbs, jsonLd = [], ...seo } = config
-  const data = breadcrumbs ? [breadcrumbJsonLd(breadcrumbs), ...jsonLd] : jsonLd
+  const data = breadcrumbs ? [breadcrumbJsonLd(breadcrumbs, seo.locale), ...jsonLd] : jsonLd
   return {
     meta: createSEOMeta(seo),
-    links: createCanonicalLink(seo.path),
+    links: createCanonicalLink(seo.path, seo.locale),
     ...(data.length > 0 ? { scripts: data.map(jsonLdScript) } : {}),
   }
 }
 
 /** The home page as a WebSite published by the business. */
-export function websiteJsonLd(): JsonLd {
+export function websiteJsonLd(locale: Locale = 'en'): JsonLd {
   return {
     '@type': 'WebSite',
     '@id': `${SITE.url}/#website`,
     name: SITE.name,
-    url: SITE.url,
-    inLanguage: 'en',
+    url: pageUrl('/', locale),
+    inLanguage: locale,
     publisher: ORGANIZATION_REF,
   }
 }
 
 /** One of the services we sell. */
-export function serviceJsonLd(service: Service): JsonLd {
+export function serviceJsonLd(service: Service, locale: Locale = 'en'): JsonLd {
   return {
     '@type': 'Service',
     name: service.title,
     serviceType: service.title,
     description: service.description,
-    url: `${SITE.url}/services/${service.slug}`,
+    url: pageUrl(`/services/${service.slug}`, locale),
+    inLanguage: locale,
     provider: ORGANIZATION_REF,
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: `${service.title}: what's included`,
+      name: copy[locale].included(service.title),
       itemListElement: service.offerings.map(offering => ({
         '@type': 'Offer',
         itemOffered: { '@type': 'Service', name: offering },
@@ -221,18 +262,22 @@ interface ProjectForJsonLd {
 }
 
 /** One of our own products: a web app, a game or a media site. */
-export function productJsonLd(project: ProjectForJsonLd, kind: ProductKind): JsonLd {
+export function productJsonLd(
+  project: ProjectForJsonLd,
+  kind: ProductKind,
+  locale: Locale = 'en'
+): JsonLd {
   const type = PRODUCT_TYPES[kind]
   return {
     '@type': type,
     name: project.title,
     description: project.description,
     image: `${SITE.url}${project.image}`,
-    url: project.url ?? `${SITE.url}/projects/${project.slug}`,
+    url: project.url ?? pageUrl(`/projects/${project.slug}`, locale),
     // Free web apps and games that run in any browser
-    ...(type === 'WebApplication' ? { browserRequirements: 'A modern web browser' } : {}),
+    ...(type === 'WebApplication' ? { browserRequirements: copy[locale].browser } : {}),
     ...(type === 'VideoGame'
-      ? { gamePlatform: 'Web browser', applicationCategory: 'GameApplication' }
+      ? { gamePlatform: copy[locale].gamePlatform, applicationCategory: 'GameApplication' }
       : {}),
     isAccessibleForFree: true,
     publisher: ORGANIZATION_REF,
@@ -267,13 +312,17 @@ export function mobileAppJsonLd(
 }
 
 /** Client work: the site we made, credited to the business. */
-export function clientProjectJsonLd(project: ProjectForJsonLd & { client?: string }): JsonLd {
+export function clientProjectJsonLd(
+  project: ProjectForJsonLd & { client?: string },
+  locale: Locale = 'en'
+): JsonLd {
   return {
     '@type': 'CreativeWork',
     name: project.title,
     description: project.description,
     image: `${SITE.url}${project.image}`,
-    url: `${SITE.url}/projects/${project.slug}`,
+    url: pageUrl(`/projects/${project.slug}`, locale),
+    inLanguage: locale,
     ...(project.url ? { sameAs: project.url } : {}),
     ...(project.year ? { dateCreated: project.year } : {}),
     creator: ORGANIZATION_REF,
@@ -287,7 +336,7 @@ export function clientProjectJsonLd(project: ProjectForJsonLd & { client?: strin
  * Structured data describing the business (schema.org ProfessionalService), added to every page by
  * the root route so search engines know jgb.solutions is a company, not a person.
  */
-export function createOrganizationJsonLd() {
+export function createOrganizationJsonLd(locale: Locale = 'en') {
   return jsonLdScript({
     '@type': 'ProfessionalService',
     '@id': `${SITE.url}/#organization`,
@@ -295,7 +344,8 @@ export function createOrganizationJsonLd() {
     url: SITE.url,
     logo: `${SITE.url}/logo.png`,
     image: OG_IMAGE.url,
-    description: SEO.description,
+    description: copy[locale].description,
+    availableLanguage: ['en', 'fr'],
     email: SITE.email,
     telephone: SITE.phone.replace(/\s/g, ''),
     sameAs: [SOCIAL.linkedin, X_ACCOUNT.url],
@@ -305,13 +355,13 @@ export function createOrganizationJsonLd() {
       addressRegion: 'QC',
       addressCountry: 'CA',
     },
-    makesOffer: OFFERED_SERVICES.map(service => ({
+    makesOffer: offeredServices(locale).map(service => ({
       '@type': 'Offer',
       itemOffered: {
         '@type': 'Service',
         name: service.title,
         description: service.shortDescription,
-        url: `${SITE.url}/services/${service.slug}`,
+        url: pageUrl(`/services/${service.slug}`, locale),
       },
     })),
   })

@@ -1,0 +1,32 @@
+---
+category: SITE WEB
+description: Emojiverse est un site web d’emoji pour rechercher, copier et coller en un clic n’importe lequel des 1 923 emoji, avec une page par emoji qui explique sa signification, ses mots-clés et ses codes.
+summary: Recherchez, copiez et collez n’importe quel emoji en un clic, avec la signification de chacun.
+services:
+  - TanStack Start
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - Cloudflare
+  - Unicode CLDR
+updated: '2026-12-04'
+---
+
+## Présentation du projet
+
+Emojiverse est un site web d’emoji pour tout le monde : recherchez parmi 1 923 emoji par nom ou par mot-clé, et copiez n’importe lequel en un clic. Les emoji sont classés en neuf catégories, des smileys et des personnes à la nourriture, aux voyages, aux objets, aux symboles et aux drapeaux.
+
+Chaque emoji a sa propre page, avec sa signification en termes simples, les mots avec lesquels on le recherche, des emoji apparentés, ses tons de peau, la version d’Emoji dans laquelle il est apparu et ses codes pour les développeurs (Unicode, HTML, CSS, JavaScript et URL).
+
+## Le défi
+
+Beaucoup de sites d’emoji sont lents et pauvres en explications, et certains affichent des images d’emoji sur lesquelles ils n’ont aucun droit. Emojiverse devait être rapide sur n’importe quel téléphone, expliquer clairement chaque emoji et n’utiliser que des données et des images autorisées, tout en restant peu coûteux à faire fonctionner, puisque le site est gratuit.
+
+## La solution
+
+Nous avons conçu Emojiverse avec **TanStack Start**, en pages statiques générées à l’avance et servies par **Cloudflare** : chaque page se charge instantanément, sans base de données ni serveur à faire tourner.
+
+- **Données ouvertes :** les noms et les mots-clés proviennent du CLDR d’Unicode, et toutes les images sont les Noto Emoji de Google (Apache 2.0), tons de peau et drapeaux des pays compris.
+- **Copie en un clic :** cliquez sur n’importe quel emoji, dans une grille ou sur sa page, pour le copier dans le presse-papiers.
+- **Une page par emoji :** sa signification, ses mots-clés, les emoji apparentés et les codes pour les développeurs, chacune avec son propre titre et sa propre description pour qu’on la trouve depuis les moteurs de recherche.
+- **Léger et rapide :** les pages sont en HTML simple, avec de petites images optimisées, et le site ne demande aucun compte.

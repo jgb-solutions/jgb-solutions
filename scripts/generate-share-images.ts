@@ -1,7 +1,8 @@
 /**
- * Writes a 1200×630 share image for every page in the sitemap (except the home page, which uses
- * public/og-image.png from generate-brand-images.ts) to public/og/<path>.jpg, the file
- * `shareImagePath()` in src/lib/share.ts points to. Project pages show the project's screenshot.
+ * Writes a 1200×630 share image for every page in the sitemap (except the English home page, which
+ * uses public/og-image.png from generate-brand-images.ts) to public/og/<path>.jpg, and the French
+ * pages' cards to public/og/fr/, the files `shareImagePath()` in src/lib/share.ts points to.
+ * Project pages show the project's screenshot.
  *
  * Run it after adding a page or a project, or changing a title or a featured image:
  *   bun run generate:collections && bun scripts/generate-share-images.ts
@@ -20,11 +21,13 @@ import {
   SOLUTIONS_WORD,
   VIEW_BOX,
 } from '../src/lib/brand'
+import { frenchText } from '../src/lib/i18n'
 import { PRODUCT_SLUGS } from '../src/lib/products'
-import { publishedProjects } from '../src/lib/projects'
-import { OFFERED_SERVICES } from '../src/lib/services'
+import { projectsFor } from '../src/lib/projects'
+import { offeredServices } from '../src/lib/services'
 import { shareImagePath } from '../src/lib/share'
 import { sitemapEntries } from '../src/lib/sitemap'
+import type { Locale } from '../src/lib/i18n'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const font = (path: string) => readFileSync(join(root, 'node_modules/@fontsource', path))
@@ -71,7 +74,9 @@ const logo = svgUri(
 const [, , logoW, logoH] = VIEW_BOX.split(' ').map(Number)
 
 interface Card {
+  /** The page without its language prefix. */
   path: string
+  locale: Locale
   label: string
   title: string
   text?: string
@@ -79,7 +84,9 @@ interface Card {
   image?: string
 }
 
-const STATIC_CARDS: Record<string, Omit<Card, 'path'>> = {
+type CardText = Omit<Card, 'path' | 'locale'>
+
+const STATIC_CARDS: Record<string, CardText> = {
   '/services': {
     label: 'Services',
     title: 'Websites, e-commerce, apps and social media.',
@@ -107,27 +114,81 @@ const STATIC_CARDS: Record<string, Omit<Card, 'path'>> = {
   },
 }
 
+/** The same cards in French (the French home page gets a card too, with the brand headline). */
+const STATIC_CARDS_FR: Record<string, CardText> = frenchText({
+  '/': {
+    label: 'Web · Mobile · Réseaux sociaux',
+    title: 'Sites web, boutiques en ligne, applications et réseaux sociaux.',
+    text: 'Pour votre entreprise, par une seule équipe établie à Laval, au Québec.',
+  },
+  '/services': {
+    label: 'Services',
+    title: 'Sites web, commerce en ligne, applications et réseaux sociaux.',
+    text: 'Conçus, réalisés et gérés pour votre entreprise par une seule équipe.',
+  },
+  '/products': {
+    label: 'Produits',
+    title: 'Nous créons aussi nos propres produits.',
+    text: 'Des applications web et des sites médias gratuits, en ligne et utilisés chaque jour.',
+  },
+  '/projects': {
+    label: 'Réalisations',
+    title: 'Des sites web et des applications que nous avons réalisés.',
+    text: 'Des sites pour des entreprises, des organismes et des créateurs, et nos propres produits.',
+  },
+  '/about': {
+    label: 'À propos',
+    title: 'Des logiciels rapides, simples et faits pour durer.',
+    text: 'Un studio web et mobile établi à Laval, au Québec, depuis 2009.',
+  },
+  '/privacy': {
+    label: 'Confidentialité',
+    title: 'Politique de confidentialité',
+    text: 'Comment JGB Solutions traite vos renseignements.',
+  },
+})
+
+const LABELS = {
+  en: { services: 'Services', product: 'Our product', client: 'Client work' },
+  fr: { services: 'Services', product: 'Notre produit', client: 'Projet client' },
+} as const
+
+/** The orange strip at the bottom of every card. */
+const STRIP: Record<Locale, string> = {
+  en: 'WEB · E-COMMERCE · MOBILE · SOCIAL MEDIA',
+  fr: 'WEB · COMMERCE EN LIGNE · MOBILE · RÉSEAUX SOCIAUX',
+}
+
 function cards(): Array<Card> {
   return sitemapEntries()
-    .map(({ path }): Card | undefined => {
-      if (path === '/') return undefined
-      if (STATIC_CARDS[path]) return { path, ...STATIC_CARDS[path] }
-      const service = OFFERED_SERVICES.find(s => path === `/services/${s.slug}`)
+    .map(({ page: path, locale }): Card | undefined => {
+      if (path === '/' && locale === 'en') return undefined
+      const statics = locale === 'fr' ? STATIC_CARDS_FR : STATIC_CARDS
+      if (statics[path]) return { path, locale, ...statics[path] }
+      const labels = LABELS[locale]
+      const service = offeredServices(locale).find(s => path === `/services/${s.slug}`)
       if (service) {
-        return { path, label: 'Services', title: service.title, text: service.shortDescription }
-      }
-      const project = publishedProjects.find(p => path === `/projects/${p.slug}`)
-      if (project) {
-        const kind = PRODUCT_SLUGS.includes(project.slug) ? 'Our product' : 'Client work'
         return {
           path,
+          locale,
+          label: labels.services,
+          title: service.title,
+          text: service.shortDescription,
+        }
+      }
+      const project = projectsFor(locale).find(p => path === `/projects/${p.slug}`)
+      if (project) {
+        const kind = PRODUCT_SLUGS.includes(project.slug) ? labels.product : labels.client
+        return {
+          path,
+          locale,
           label: `${kind} · ${project.category}`,
           title: project.title,
           text: project.summary ?? project.description,
           image: project.image,
         }
       }
-      throw new Error(`No share card for ${path}: add it to STATIC_CARDS`)
+      throw new Error(`No share card for ${path} (${locale}): add it to STATIC_CARDS`)
     })
     .filter((card): card is Card => card !== undefined)
 }
@@ -144,7 +205,16 @@ const titleSize = (title: string, wide: boolean) => {
   return n <= 12 ? 84 : n <= 22 ? 66 : 54
 }
 
-async function render(card: Card) {
+/** The card fonts are Latin subsets without the narrow no-break space: use the plain no-break one. */
+const printable = (text: string) => text.replaceAll('\u202F', '\u00A0')
+
+async function render(input: Card) {
+  const card = {
+    ...input,
+    label: printable(input.label),
+    title: printable(input.title),
+    text: input.text && printable(input.text),
+  }
   const shot = card.image
     ? `data:image/jpeg;base64,${Buffer.from(
         await new Bun.Image(readFileSync(join(root, 'public', card.image)))
@@ -239,7 +309,7 @@ async function render(card: Card) {
           fontSize: 22,
           letterSpacing: '0.12em',
         },
-        h('div', {}, 'WEB · E-COMMERCE · MOBILE · SOCIAL MEDIA'),
+        h('div', {}, STRIP[card.locale]),
         h('div', {}, 'jgb.solutions')
       )
     ) as unknown as Parameters<typeof satori>[0],
@@ -251,12 +321,15 @@ async function render(card: Card) {
 }
 
 async function main() {
-  mkdirSync(join(root, 'public', 'og'), { recursive: true })
+  mkdirSync(join(root, 'public', 'og', 'fr'), { recursive: true })
+  // Only one language with --locale en|fr (default: both)
+  const only = process.argv.includes('--locale') ? process.argv.at(-1) : undefined
   for (const card of cards()) {
-    const file = join(root, 'public', shareImagePath(card.path))
-    writeFileSync(file, await render(card))
+    if (only && card.locale !== only) continue
+    const image = shareImagePath(card.path, card.locale)
+    writeFileSync(join(root, 'public', image), await render(card))
     // eslint-disable-next-line no-console -- command-line script output
-    console.info(`${card.path} → ${shareImagePath(card.path)}`)
+    console.info(`${card.locale} ${card.path} → ${image}`)
   }
 }
 

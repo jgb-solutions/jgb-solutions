@@ -3,11 +3,37 @@ import { ArrowRight } from 'lucide-react'
 import type { SectionTone } from '@/components/site/section'
 import { Container, SectionLabel, buttonStyles, mutedText } from '@/components/site/section'
 import { SITE } from '@/lib/constants'
-import { OFFERED_SERVICES } from '@/lib/services'
+import { defineCopy, useLocale } from '@/lib/i18n'
+import { offeredServices } from '@/lib/services'
 import { cn } from '@/lib/utils'
+
+const copy = defineCopy({
+  en: {
+    label: 'Web · Mobile · Social media',
+    titleStart: 'Websites, apps and social media for',
+    titleHighlight: 'your business',
+    intro:
+      'We design, build and run the digital side of your business: a website people trust, an app they keep, and social media that stays active.',
+    start: 'Start a project',
+    work: 'See our work',
+    facts: `10+ years · Dozens of clients · ${SITE.location}`,
+  },
+  fr: {
+    label: 'Web · Mobile · Réseaux sociaux',
+    titleStart: 'Sites web, applications et réseaux sociaux pour',
+    titleHighlight: 'votre entreprise',
+    intro:
+      'Nous concevons, développons et faisons vivre la partie numérique de votre entreprise : un site qui inspire confiance, une application qu’on garde et des réseaux sociaux toujours actifs.',
+    start: 'Démarrer un projet',
+    work: 'Voir nos réalisations',
+    facts: 'Plus de 10 ans · Des dizaines de clients · Laval (Québec)',
+  },
+})
 
 export function HomeHero({ tone }: { tone: SectionTone }) {
   const isBrand = tone === 'brand'
+  const locale = useLocale()
+  const t = copy[locale]
 
   return (
     <section
@@ -19,10 +45,10 @@ export function HomeHero({ tone }: { tone: SectionTone }) {
       <Container className='grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16'>
         <div className='flex flex-col gap-7'>
           <SectionLabel className={isBrand ? '' : 'text-brand-strong opacity-100'}>
-            Web · Mobile · Social media
+            {t.label}
           </SectionLabel>
           <h1 className='font-display text-5xl font-extrabold leading-[0.98] tracking-tight text-balance sm:text-6xl lg:text-7xl'>
-            Websites, apps and social media for{' '}
+            {t.titleStart}{' '}
             <span
               className={cn(
                 'box-decoration-clone',
@@ -31,29 +57,28 @@ export function HomeHero({ tone }: { tone: SectionTone }) {
                   : 'bg-[linear-gradient(transparent_58%,var(--color-brand)_58%)] px-1'
               )}
             >
-              your business
+              {t.titleHighlight}
             </span>
             .
           </h1>
           <p className={cn('max-w-xl text-lg leading-relaxed md:text-xl', mutedText[tone])}>
-            We design, build and run the digital side of your business: a website people trust, an
-            app they keep, and social media that stays active.
+            {t.intro}
           </p>
           <div className='flex flex-col gap-3 sm:flex-row'>
             <a href='#contact' className={buttonStyles(isBrand ? 'ink' : 'brand')}>
-              Start a project <ArrowRight className='h-4 w-4' />
+              {t.start} <ArrowRight className='h-4 w-4' />
             </a>
             <Link to='/projects' className={buttonStyles('outline')}>
-              See our work
+              {t.work}
             </Link>
           </div>
           <p className={cn('font-mono text-xs uppercase tracking-[0.15em]', mutedText[tone])}>
-            10+ years · Dozens of clients · {SITE.location}
+            {t.facts}
           </p>
         </div>
 
         <ul className='flex flex-col gap-3'>
-          {OFFERED_SERVICES.map(service => {
+          {offeredServices(locale).map(service => {
             const Icon = service.icon
             return (
               <li key={service.slug}>

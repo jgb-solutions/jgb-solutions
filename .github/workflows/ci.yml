@@ -11,14 +11,12 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-# Where jobs run: the repo variable CI_RUNNER (Settings → Secrets and variables → Actions →
-# Variables). "beelink" sends them to the self-hosted runner on the Beelink server (owner's choice,
-# 2026-10-31, while GitHub-hosted minutes were blocked; setup in /srv/ci-runners there). Delete the
-# variable to go back to GitHub's runners.
+# Public repo: GitHub-hosted runners only, never self-hosted. Anyone can open a pull request here,
+# and a self-hosted runner would run their code on our servers (2026-12-05).
 jobs:
   test:
     name: Test & Build
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code

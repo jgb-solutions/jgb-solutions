@@ -5,9 +5,18 @@
 export function contentModule({
   allProjects = [],
   allPosts = [],
+  allFrenchProjects = [],
 }: {
   allProjects?: Array<Record<string, unknown>>
   allPosts?: Array<Record<string, unknown>>
+  allFrenchProjects?: Array<Record<string, unknown>>
 }) {
-  return { allProjects, allProjectPages: allProjects, allPosts, allPostPages: allPosts }
+  return {
+    allProjects,
+    allProjectPages: allProjects,
+    allPosts,
+    allPostPages: allPosts,
+    allFrenchProjects,
+    allFrenchProjectPages: allFrenchProjects,
+  }
 }

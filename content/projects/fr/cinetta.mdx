@@ -1,0 +1,37 @@
+---
+category: APPLICATION WEB
+description: Cinetta permet de trouver n’importe quel film ou série, de regarder la bande-annonce officielle, de voir qui y joue et de savoir où le regarder, en ligne ou au cinéma.
+summary: Tous les films et toutes les séries, leur bande-annonce et où les regarder.
+services:
+  - TanStack Start
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - Cloudflare Workers
+  - D1
+  - Drizzle
+  - oRPC
+updated: '2026-12-04'
+---
+
+## Présentation du projet
+
+Cinetta est un guide de tous les films et de toutes les séries : cherchez n’importe quel titre ou n’importe quelle personne, regardez la bande-annonce officielle, découvrez la distribution et l’équipe technique, et trouvez où le regarder, en ligne ou au cinéma. La page d’accueil met en avant les tendances, les nouveautés et les sorties à venir, avec des tops 10 mondiaux et en espagnol, portugais, français, allemand, italien, japonais, coréen, chinois, hindi, arabe et turc.
+
+Cinetta n’héberge aucune vidéo : les bandes-annonces sont lues dans le lecteur de YouTube, et chaque lien de visionnage mène au service sous licence qui propose le titre.
+
+## Le défi
+
+Les informations sur les films et les séries sont dispersées entre de nombreuses sources ouvertes, chacune avec une couverture différente, et les titres se confondent facilement : une recherche sur « Dune » peut renvoyer deux films, un livre et un jeu vidéo. Le site devait réunir ces sources, afficher le bon titre à chaque fois, trouver la bande-annonce officielle, indiquer où chaque titre est disponible en streaming dans le pays de l’utilisateur et rester rapide sur téléphone.
+
+## La solution
+
+Nous avons conçu Cinetta avec **TanStack Start** sur **Cloudflare Workers**, avec une base de données **D1**, **Drizzle** et **oRPC**.
+
+- **Des données ouvertes, réunies :** les titres, les personnes et les filmographies viennent de Wikidata et de Wikipédia, les séries avec leurs saisons et leurs épisodes de TVmaze, les images de Wikimedia Commons, TVmaze et TMDB, et la disponibilité en streaming de JustWatch, via TMDB. Chaque source est citée dans la page À propos.
+- **Une page pour tout :** une page pour chaque film, série, saison, épisode et personne, avec le synopsis, la distribution, l’équipe technique, les détails et où le regarder.
+- **Bandes-annonces officielles :** repérées sur les chaînes YouTube officielles des studios, des distributeurs et des services de streaming.
+- **Des listes toujours à jour :** titres tendance, palmarès, nouveautés, sorties à venir, calendrier des sorties, et titres populaires par langue, genre, décennie et pays.
+- **À regarder gratuitement :** les films et séries les plus populaires que l’on peut regarder gratuitement et légalement sur Tubi, Pluto TV, Plex et d’autres services, par pays.
+- **Ma liste :** les visiteurs peuvent enregistrer des titres à regarder plus tard.
+- **Rapide et visible dans les moteurs de recherche :** les pages sont générées sur le serveur, pour qu’elles se chargent vite et que les moteurs de recherche puissent les lire.

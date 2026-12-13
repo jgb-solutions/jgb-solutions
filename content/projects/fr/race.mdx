@@ -1,0 +1,34 @@
+---
+category: JEU
+description: Race est un jeu gratuit de course de frappe dans le navigateur. Chaque mot que vous tapez fait avancer votre voiture. Entraînez-vous contre trois bots et le fantôme de votre meilleure course, ou faites la course entre amis dans une salle.
+summary: 'Courses de frappe gratuites dans le navigateur : entraînez-vous contre des bots et votre propre fantôme, ou faites la course en direct entre amis dans une salle.'
+services:
+  - TanStack Start
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - Cloudflare Workers
+  - Durable Objects
+  - D1
+updated: '2026-12-09'
+---
+
+## Présentation du projet
+
+Race est un jeu de frappe qui fonctionne dans le navigateur, sans inscription et sans rien à télécharger. Vous recevez un court passage et une piste avec des voitures. Chaque mot que vous tapez fait avancer votre voiture, et une lettre erronée devient rouge et arrête la voiture jusqu’à ce que vous la corrigiez : la précision compte autant que la vitesse.
+
+En mode entraînement, vous affrontez trois bots, Rookie, Cruiser et Rocket, ainsi que le fantôme de votre meilleure course, conservé sur votre appareil. Pour jouer avec d’autres, ouvrez une salle privée et partagez son lien ou son code QR. Vos amis la rejoignent avec un nom de pilote, voient les voitures de tous avancer en direct après un compte à rebours 3-2-1, et obtiennent un classement à la fin. Le jeu est offert en anglais, en français et en espagnol, avec six thèmes de couleurs.
+
+## Le défi
+
+Une course doit se dérouler de la même façon pour tous les joueurs de la salle : les voitures doivent avancer au fil de la frappe de chacun, le départ doit être équitable, et les joueurs qui partent ou se reconnectent ne doivent pas perturber la course. Le jeu devait aussi bien fonctionner sur téléphone, sans serveur de jeu allumé en permanence.
+
+## La solution
+
+Nous avons construit Race avec **TanStack Start** et **React** sur **Cloudflare Workers**.
+
+- **Une salle, un Durable Object :** chaque salle d’amis tourne dans son propre Durable Object Cloudflare. Les joueurs se connectent par WebSockets, donc chaque voiture avance en temps réel, et la salle ne coûte rien quand personne n’y est.
+- **Entraînement contre des bots et un fantôme :** les trois bots tapent à vitesse fixe, et votre meilleure course est enregistrée sur votre appareil et rejouée comme une voiture fantôme à vos côtés.
+- **Une frappe qui se vérifie :** chaque lettre erronée devient rouge jusqu’à sa correction. Après la course, vous voyez votre place, vos mots par minute, votre précision et votre temps.
+- **Partage par lien ou code QR :** une salle a un lien, un code et un code QR, pour que vos amis la rejoignent depuis n’importe quel appareil.
+- **Six thèmes et trois langues :** anglais, français et espagnol, avec six thèmes de couleurs choisis dans l’en-tête et mémorisés sur l’appareil.

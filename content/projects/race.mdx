@@ -1,0 +1,47 @@
+---
+title: Race
+category: GAME
+description: Race is a free typing race game in the browser. Every word you type moves your car. Practice against three bots and the ghost of your best run, or race friends in a room.
+image: /assets/images/projects/race/featured.jpg
+order: 19
+client: JGB SOLUTIONS
+updated: '2026-12-09'
+year: '2026'
+services:
+  - TanStack Start
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - Cloudflare Workers
+  - Durable Objects
+  - D1
+summary: 'Free typing races in the browser: practice against bots and your own ghost, or race friends live in a room.'
+url: 'https://race.jgb.solutions/'
+gallery:
+  - /assets/images/projects/race/screenshot-1.jpg
+  - /assets/images/projects/race/screenshot-2.jpg
+  - /assets/images/projects/race/screenshot-3.jpg
+  - /assets/images/projects/race/screenshot-4.jpg
+  - /assets/images/projects/race/screenshot-5.jpg
+  - /assets/images/projects/race/screenshot-6.jpg
+---
+
+## Project Overview
+
+Race is a typing game that runs in the browser, with no sign-up and nothing to download. You get a short passage and a track with cars on it. Each word you type moves your car forward, and a wrong letter turns red and stops the car until you fix it, so accuracy counts as much as speed.
+
+In practice mode you race three bots, Rookie, Cruiser and Rocket, and the ghost of your best run, which is kept on your device. To play with others, open a private room and share its link or QR code. Friends join with a racing name, see everyone's car move live after a 3-2-1 countdown, and get a standings table at the end. The game comes in English, French and Spanish, and has six colour themes.
+
+## The Challenge
+
+A race has to feel the same for everyone in the room: the cars must move as each person types, the start must be fair, and players who leave or reconnect must not break the race. It also had to work well on phones, and run without a game server that stays on around the clock.
+
+## The Solution
+
+We built Race with **TanStack Start** and **React** on **Cloudflare Workers**.
+
+- **One room, one Durable Object:** each friend room runs in its own Cloudflare Durable Object. Players connect over WebSockets, so every car moves in real time, and the room costs nothing while nobody is in it.
+- **Practice against bots and a ghost:** the three bots type at set speeds, and your best run is saved on your device and replays as a ghost car next to you.
+- **Typing that checks itself:** each wrong letter turns red until it is fixed. After a race you see your place, words per minute, accuracy and time.
+- **Share by link or QR code:** a room has a link, a code and a QR code, so friends can join from any device.
+- **Six themes and three languages:** English, French and Spanish, with six colour themes chosen from the header and remembered on the device.

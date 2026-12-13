@@ -1,0 +1,33 @@
+---
+category: JEU
+description: Domino Club est un jeu de dominos en direct, gratuit, dans le navigateur. Jouez au double-six entre amis dans une salle privée, ou entraînez-vous contre des bots sympathiques.
+summary: Jouez gratuitement aux dominos double-six en direct entre amis dans une salle privée, ou entraînez-vous contre des bots sympathiques.
+services:
+  - TanStack Start
+  - React
+  - TypeScript
+  - Cloudflare Workers
+  - Durable Objects
+  - WebSockets
+updated: '2026-12-04'
+---
+
+## Présentation du projet
+
+Domino Club est un jeu de dominos coloré, dans un style dessin animé, qui fonctionne dans le navigateur. Ouvrez une table d’entraînement et jouez tout de suite contre trois bots sympathiques, ou créez une salle privée et envoyez le lien d’invitation à vos amis pour jouer ensemble en direct, depuis n’importe quel appareil.
+
+Le jeu suit les règles classiques du double-six avec pioche : sept dominos chacun, on pose à l’une ou l’autre extrémité de la chaîne, on pioche quand on ne peut pas jouer, et le premier à vider sa main marque les points restant dans la main des autres joueurs. Le jeu est offert en anglais, en français, en espagnol et en créole haïtien.
+
+## Le défi
+
+Un jeu en direct doit synchroniser la table de chaque joueur en temps réel, résister aux déconnexions et reconnexions, et rester fluide sur un écran de téléphone à mesure que la chaîne de dominos s’étend dans toutes les directions, sans faire tourner un serveur de jeu en permanence.
+
+## La solution
+
+Nous avons construit Domino Club avec **TanStack Start** sur **Cloudflare Workers**.
+
+- **Une table, un Durable Object :** chaque table tourne dans son propre Durable Object Cloudflare, avec son propre stockage. Les joueurs se connectent par WebSockets, et la table se met en veille quand personne ne joue : elle ne coûte rien au repos.
+- **Salles privées et entraînement :** invitez vos amis avec un lien, ou entraînez-vous contre trois bots gérés par le serveur.
+- **Une table qui s’agrandit :** le plateau est un espace ouvert où les dominos déjà posés ne bougent jamais. Faites glisser ou pincez pour vous déplacer et zoomer ; la vue suit les nouveaux coups jusqu’à ce que vous en preniez le contrôle.
+- **Agréable à jouer :** les dominos joués décrivent un arc de la main du joueur jusqu’au plateau, ceux qu’on pioche partent de la pioche, et les animations respectent le réglage de réduction des mouvements.
+- **Quatre langues :** anglais, français, espagnol et créole haïtien, au choix dans l’en-tête et mémorisées sur l’appareil.

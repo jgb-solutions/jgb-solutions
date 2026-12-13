@@ -1,6 +1,7 @@
 import { defineCollection, defineConfig } from '@content-collections/core'
 import { compileMDX } from '@content-collections/mdx'
 import { z } from 'zod'
+import { frenchTypography } from './src/lib/i18n-typography'
 import { overviewOf } from './src/lib/overview'
 
 const postSchema = {
@@ -52,6 +53,21 @@ const projectSchema = {
     services: z.array(z.string()).optional(),
     url: z.string().optional(),
     gallery: z.array(z.string()).optional(),
+    /**
+     * Before and after pictures of the same page (client redesigns): desktop crops side by side on
+     * wide screens, phone crops side by side on phones.
+     */
+    beforeAfter: z
+      .array(
+        z.object({
+          label: z.string(),
+          before: z.string(),
+          after: z.string(),
+          beforePhone: z.string(),
+          afterPhone: z.string(),
+        })
+      )
+      .optional(),
     summary: z.string().optional(),
     /** Hidden from the site and sitemap until the write-up is finished. */
     draft: z.boolean().optional(),
@@ -85,6 +101,72 @@ const projectPages = defineCollection({
   },
 })
 
+/**
+ * French write-ups (content/projects/fr/<slug>.mdx, same slug as the English file). Their
+ * frontmatter holds only what's translated; everything else (images, order, links, dates of the
+ * project) comes from the English file (src/lib/projects.ts merges them). French spacing is applied
+ * to the text when it's built, so the files can be typed with plain spaces.
+ */
+const frenchProjectSchema = {
+  directory: 'content/projects/fr',
+  include: '*.mdx',
+  schema: z.object({
+    category: z.string(),
+    description: z.string(),
+    summary: z.string().optional(),
+    /** The English file's services and tools, translated (same order). */
+    services: z.array(z.string()).optional(),
+    /** The English file's before-and-after labels, translated (same order). */
+    beforeAfterLabels: z.array(z.string()).optional(),
+    /** Last time the French write-up changed (YYYY-MM-DD), for the sitemap's lastmod. */
+    updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    content: z.string(),
+  }),
+}
+
+const french = <
+  T extends {
+    category: string
+    description: string
+    summary?: string
+    services?: Array<string>
+    beforeAfterLabels?: Array<string>
+  },
+>(
+  document: T
+): T => ({
+  ...document,
+  category: frenchTypography(document.category),
+  description: frenchTypography(document.description),
+  ...(document.summary ? { summary: frenchTypography(document.summary) } : {}),
+  ...(document.services ? { services: document.services.map(frenchTypography) } : {}),
+  ...(document.beforeAfterLabels
+    ? { beforeAfterLabels: document.beforeAfterLabels.map(frenchTypography) }
+    : {}),
+})
+
+const frenchProjects = defineCollection({
+  name: 'frenchProjects',
+  ...frenchProjectSchema,
+  transform: ({ content, ...document }) => ({
+    ...french(document),
+    slug: document._meta.path,
+    overview: frenchTypography(overviewOf({ content, description: document.description })),
+  }),
+})
+
+const frenchProjectPages = defineCollection({
+  name: 'frenchProjectPages',
+  ...frenchProjectSchema,
+  transform: async (document, context) => {
+    const mdx = await compileMDX(context, {
+      ...document,
+      content: frenchTypography(document.content),
+    })
+    return { ...french(document), slug: document._meta.path, mdx }
+  },
+})
+
 export default defineConfig({
-  collections: [posts, postPages, projects, projectPages],
+  collections: [posts, postPages, projects, projectPages, frenchProjects, frenchProjectPages],
 })

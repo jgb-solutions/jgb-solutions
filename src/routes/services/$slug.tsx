@@ -11,12 +11,65 @@ import {
 } from '@/components/site/section'
 import { SiteFooter } from '@/components/site/site-footer'
 import { SiteHeader } from '@/components/site/site-header'
+import { defineCopy, useLocale } from '@/lib/i18n'
 import { PRODUCT_SLUGS } from '@/lib/products'
-import { publishedProjects } from '@/lib/projects'
+import { projectsFor } from '@/lib/projects'
 import { createPageSEO, faqJsonLd, serviceJsonLd } from '@/lib/seo'
-import { OFFERED_SERVICES, getServiceBySlug } from '@/lib/services'
+import { getServiceBySlug, offeredServices } from '@/lib/services'
 import { cn } from '@/lib/utils'
 import { ResponsiveImage } from '@/components/responsive-image'
+
+const copy = defineCopy({
+  en: {
+    pageTitle: (service: string) => `${service} | JGB Solutions`,
+    quoteLine: 'Contact us for a quote.',
+    services: 'Services',
+    allServices: 'All services',
+    getQuote: 'Get a quote',
+    seeStore: 'See a store we built',
+    audience: "Who it's for",
+    includedLabel: "What's included",
+    includedTitle: 'Everything handled for you',
+    includedIntro: 'Pick what you need. Every project starts with a call and a clear quote.',
+    onlineStore: (name: string) => `${name} online store`,
+    caseStudy: 'Case study',
+    readCaseStudy: 'Read the case study',
+    visitStore: 'Visit the store',
+    examplesLabel: 'Examples',
+    examplesTitle: 'Work we have done',
+    screenshot: (name: string) => `${name} screenshot`,
+    ourProduct: 'Our product',
+    faqLabel: 'FAQ',
+    faqTitle: 'Questions we often get',
+    faqIntro: 'Anything else? Ask us when you request your quote.',
+    otherServices: 'Other services',
+  },
+  fr: {
+    pageTitle: (service: string) => `${service} | JGB Solutions`,
+    quoteLine: 'Contactez-nous pour un devis.',
+    services: 'Services',
+    allServices: 'Tous les services',
+    getQuote: 'Demander un devis',
+    seeStore: 'Voir une boutique réalisée',
+    audience: 'Pour qui ?',
+    includedLabel: 'Ce qui est inclus',
+    includedTitle: 'Nous nous occupons de tout',
+    includedIntro:
+      'Choisissez ce dont vous avez besoin. Chaque projet commence par un appel et un devis clair.',
+    onlineStore: (name: string) => `Boutique en ligne ${name}`,
+    caseStudy: 'Étude de cas',
+    readCaseStudy: 'Lire l’étude de cas',
+    visitStore: 'Visiter la boutique',
+    examplesLabel: 'Exemples',
+    examplesTitle: 'Quelques réalisations',
+    screenshot: (name: string) => `Capture d’écran de ${name}`,
+    ourProduct: 'Notre produit',
+    faqLabel: 'FAQ',
+    faqTitle: 'Les questions qu’on nous pose souvent',
+    faqIntro: 'Une autre question ? Posez-la-nous en demandant votre devis.',
+    otherServices: 'Autres services',
+  },
+})
 
 // Services are plain data in src/lib/services.ts (their icons are components), so the loader
 // only checks the slug; the component looks the service up.
@@ -25,18 +78,21 @@ export const Route = createFileRoute('/services/$slug')({
     if (!getServiceBySlug(params.slug)) throw notFound()
     return { slug: params.slug }
   },
-  head: ({ params }) => {
-    const service = getServiceBySlug(params.slug)
+  head: ({ params, match: { context } }) => {
+    const { locale } = context
+    const service = getServiceBySlug(params.slug, locale)
     if (!service) return {}
+    const t = copy[locale]
     return createPageSEO({
-      title: `${service.title} | JGB Solutions`,
-      description: `${service.description} Contact us for a quote.`,
+      title: t.pageTitle(service.title),
+      description: `${service.description} ${t.quoteLine}`,
       path: `/services/${service.slug}`,
+      locale,
       breadcrumbs: [
-        { name: 'Services', path: '/services' },
+        { name: t.services, path: '/services' },
         { name: service.title, path: `/services/${service.slug}` },
       ],
-      jsonLd: [serviceJsonLd(service), ...(service.faq ? [faqJsonLd(service.faq)] : [])],
+      jsonLd: [serviceJsonLd(service, locale), ...(service.faq ? [faqJsonLd(service.faq)] : [])],
     })
   },
   component: ServicePage,
@@ -44,8 +100,11 @@ export const Route = createFileRoute('/services/$slug')({
 
 function ServicePage() {
   const { slug } = Route.useLoaderData()
-  const service = getServiceBySlug(slug)
+  const locale = useLocale()
+  const t = copy[locale]
+  const service = getServiceBySlug(slug, locale)
   if (!service) return null
+  const publishedProjects = projectsFor(locale)
 
   const Icon = service.icon
   const caseStudy = service.caseStudy
@@ -56,7 +115,7 @@ function ServicePage() {
     const project = publishedProjects.find(p => p.slug === projectSlug)
     return project && project.slug !== caseStudy?.slug ? [project] : []
   })
-  const otherServices = OFFERED_SERVICES.filter(s => s.slug !== service.slug)
+  const otherServices = offeredServices(locale).filter(s => s.slug !== service.slug)
 
   return (
     <div className='flex min-h-screen flex-col'>
@@ -68,7 +127,7 @@ function ServicePage() {
               to='/services'
               className='inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-muted-paper hover:text-brand'
             >
-              <ArrowLeft className='h-3.5 w-3.5' aria-hidden /> All services
+              <ArrowLeft className='h-3.5 w-3.5' aria-hidden /> {t.allServices}
             </Link>
             <span className='flex h-16 w-16 items-center justify-center bg-brand text-ink'>
               <Icon className='h-8 w-8' aria-hidden />
@@ -87,11 +146,11 @@ function ServicePage() {
             </p>
             <div className='flex flex-wrap gap-3'>
               <a href='#contact' className={buttonStyles('brand')}>
-                Get a quote <ArrowRight className='h-4 w-4' />
+                {t.getQuote} <ArrowRight className='h-4 w-4' />
               </a>
               {caseStudy && (
                 <a href='#case-study' className={buttonStyles('outline')}>
-                  See a store we built
+                  {t.seeStore}
                 </a>
               )}
             </div>
@@ -106,7 +165,7 @@ function ServicePage() {
 
         {service.audience && (
           <Section tone='mist' className='py-14 md:py-16' containerClassName='flex flex-col gap-8'>
-            <h2 className='font-display text-3xl font-bold md:text-4xl'>Who it's for</h2>
+            <h2 className='font-display text-3xl font-bold md:text-4xl'>{t.audience}</h2>
             <ul
               className={cn(
                 'grid grid-cols-1 gap-6',
@@ -127,9 +186,9 @@ function ServicePage() {
           <div className='grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16'>
             <SectionHeading
               tone='paper'
-              label="What's included"
-              title='Everything handled for you'
-              intro='Pick what you need. Every project starts with a call and a clear quote.'
+              label={t.includedLabel}
+              title={t.includedTitle}
+              intro={t.includedIntro}
             />
             <ul className='flex flex-col border-t border-ink/10'>
               {service.offerings.map(offering => (
@@ -172,7 +231,7 @@ function ServicePage() {
                 <ResponsiveImage
                   src={caseStudy.image}
                   sizes='(min-width: 1024px) 55vw, 100vw'
-                  alt={`${caseStudy.title} online store`}
+                  alt={t.onlineStore(caseStudy.title)}
                   loading='lazy'
                   className='h-full w-full object-cover object-top transition-transform duration-500 motion-safe:group-hover:scale-105'
                 />
@@ -180,7 +239,7 @@ function ServicePage() {
               <div className='flex flex-col gap-6'>
                 <SectionHeading
                   tone='ink'
-                  label='Case study'
+                  label={t.caseStudy}
                   title={caseStudy.title}
                   intro={caseStudy.summary}
                 />
@@ -198,7 +257,7 @@ function ServicePage() {
                     params={{ slug: caseStudy.slug }}
                     className={buttonStyles('brand')}
                   >
-                    Read the case study <ArrowRight className='h-4 w-4' />
+                    {t.readCaseStudy} <ArrowRight className='h-4 w-4' />
                   </Link>
                   {caseStudy.url && (
                     <a
@@ -207,7 +266,7 @@ function ServicePage() {
                       rel='noopener noreferrer'
                       className={buttonStyles('outline')}
                     >
-                      Visit the store <ArrowUpRight className='h-4 w-4' />
+                      {t.visitStore} <ArrowUpRight className='h-4 w-4' />
                     </a>
                   )}
                 </div>
@@ -218,7 +277,7 @@ function ServicePage() {
 
         {related.length > 0 && (
           <Section tone='paper' containerClassName='flex flex-col gap-12'>
-            <SectionHeading tone='paper' label='Examples' title='Work we have done' />
+            <SectionHeading tone='paper' label={t.examplesLabel} title={t.examplesTitle} />
             <div className='grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2'>
               {related.map(project => (
                 <Link
@@ -231,7 +290,7 @@ function ServicePage() {
                     <ResponsiveImage
                       src={project.image}
                       sizes='(min-width: 768px) 50vw, 100vw'
-                      alt={`${project.title} screenshot`}
+                      alt={t.screenshot(project.title)}
                       loading='lazy'
                       className='h-full w-full object-cover object-top transition-transform duration-500 motion-safe:group-hover:scale-105'
                     />
@@ -241,7 +300,7 @@ function ServicePage() {
                       {project.title}
                     </h3>
                     <p className={`shrink-0 font-mono text-xs ${mutedText.paper}`}>
-                      {PRODUCT_SLUGS.includes(project.slug) ? 'Our product' : project.category}
+                      {PRODUCT_SLUGS.includes(project.slug) ? t.ourProduct : project.category}
                     </p>
                   </div>
                 </Link>
@@ -257,9 +316,9 @@ function ServicePage() {
             <div className='grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16'>
               <SectionHeading
                 tone='paper'
-                label='FAQ'
-                title='Questions we often get'
-                intro='Anything else? Ask us when you request your quote.'
+                label={t.faqLabel}
+                title={t.faqTitle}
+                intro={t.faqIntro}
               />
               <div className='flex flex-col border-t border-ink/10'>
                 {service.faq.map(item => (
@@ -280,7 +339,7 @@ function ServicePage() {
         )}
 
         <Section tone='paper' className='py-14 md:py-16' containerClassName='flex flex-col gap-6'>
-          <SectionLabel className='text-brand-strong opacity-100'>Other services</SectionLabel>
+          <SectionLabel className='text-brand-strong opacity-100'>{t.otherServices}</SectionLabel>
           <div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
             {otherServices.map(other => {
               const OtherIcon = other.icon

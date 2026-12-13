@@ -7,7 +7,25 @@
   </a>
 </p>
 
-**How it all fits together:** [architecture/](architecture/README.md), a one-page picture of the whole setup.
+## 👋 Hi, I'm Jean
+
+I've been building for the web since the early 2010s. Now, with AI, we're entering a new age of software: apps that don't just have AI inside them, but are built with AI as a helping hand.
+
+That's how I work today: **I lead, AI helps.** I set the direction and guide what my AI agents do. I catch and correct their mistakes, use them for what they're good at, and keep learning from them along the way.
+
+- 🤖 **AI engineer:** I design products with AI built in, and I direct the AI agents that help build, test and ship them, with every change reviewed.
+- 🚀 **Entrepreneur:** 11 free products live, from a typing race to live TV and a movie guide, plus websites and apps for clients.
+- 🎨 **Creative:** every product gets its own look, brand and themes, designed for phones first.
+- 🛠️ **Tinkerer:** Bun, TanStack Start, Cloudflare Workers, Rust and Go. If it's new and fast, I've tried it. The web is still my first love.
+
+<p>
+  <a href="https://jgb.solutions"><img src="https://img.shields.io/badge/jgb.solutions-F7961D?style=flat-square&logo=googlechrome&logoColor=white" alt="jgb.solutions" /></a>
+  <a href="https://www.linkedin.com/in/jgb-dev/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+  <a href="https://x.com/jgb_solutions"><img src="https://img.shields.io/badge/@jgb__solutions-000000?style=flat-square&logo=x&logoColor=white" alt="X: @jgb_solutions" /></a>
+  <a href="mailto:services@jgb.solutions"><img src="https://img.shields.io/badge/services@jgb.solutions-050708?style=flat-square&logo=maildotru&logoColor=white" alt="Email services@jgb.solutions" /></a>
+</p>
+
+---
 
 <h3 align="center">Websites, mobile apps and social media for your business.</h3>
 
@@ -23,12 +41,12 @@
 
 <p align="center">
   <a href="https://jgb.solutions">
-    <img src="public/assets/images/projects/jgb-solutions/featured.jpg" alt="The jgb.solutions home page" width="860" />
+    <img src="public/assets/images/readme/hero.jpg" alt="The jgb.solutions home page: websites, apps and social media for your business" width="100%" />
   </a>
 </p>
 
 <p align="center">
-  <strong>10+ years</strong> building for the web &nbsp;·&nbsp; <strong>Dozens</strong> of clients and projects &nbsp;·&nbsp; Based in <strong>Laval, Québec</strong>
+  <strong>10+ years</strong> building for the web &nbsp;·&nbsp; <strong>11</strong> free products we build and run &nbsp;·&nbsp; <strong>Dozens</strong> of client projects &nbsp;·&nbsp; Based in <strong>Laval, Québec</strong>
 </p>
 
 ## What we do
@@ -60,43 +78,49 @@
 
 ## Our products
 
-We don't just build for clients. We build and run our own apps, games and media sites, and they're free to use.
+We don't just build for clients. We build and run our own apps, games and media sites. They're free, they work on any phone, and they're made with the same care we put into client work.
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://tools.jgb.solutions"><img src="public/assets/images/projects/jgb-tools/featured.jpg" alt="JGB Tools" /></a>
-      <h3><a href="https://tools.jgb.solutions">JGB Tools</a></h3>
-      Free online tools for everyday tasks, with no sign-up and no personal tracking.
+      <a href="https://race.jgb.solutions"><img src="https://race.jgb.solutions/og/home.png" alt="Race" /></a>
+      <h3><a href="https://race.jgb.solutions">Race</a> <sup>🆕</sup></h3>
+      A typing race: every word you type moves your car. Beat your own ghost, or send a link and race your friends live.
+      <br /><sub>Game · Live rooms on Durable Objects</sub>
     </td>
+    <td width="50%" valign="top">
+      <a href="https://on-air.jgb.solutions"><img src="public/assets/images/projects/on-air/featured.jpg" alt="OnAir" /></a>
+      <h3><a href="https://on-air.jgb.solutions">OnAir</a></h3>
+      Free live TV, radio and podcasts from around the world, on the web and <a href="https://play.google.com/store/apps/details?id=solutions.jgb.onair">on Google Play</a>.
+      <br /><sub>Entertainment · Web + Android</sub>
+    </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="https://cinetta.app"><img src="public/assets/images/projects/cinetta/featured.jpg" alt="Cinetta" /></a>
       <h3><a href="https://cinetta.app">Cinetta</a></h3>
       Every movie and show: the trailer, the cast, and where to watch it.
+      <br /><sub>Entertainment</sub>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="https://musivo.app"><img src="public/assets/images/projects/musivo/featured.jpg" alt="Musivo" /></a>
       <h3><a href="https://musivo.app">Musivo</a></h3>
       Find any song, artist or album, play the preview, and see where to listen.
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://dojorivals.jgb.solutions"><img src="public/assets/images/projects/street-brawl/featured.jpg" alt="Dojo Rivals" /></a>
-      <h3><a href="https://dojorivals.jgb.solutions">Dojo Rivals</a></h3>
-      A free 2D fighting game in your browser, with story, training and online modes.
+      <br /><sub>Entertainment</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://domino.jgb.solutions"><img src="public/assets/images/projects/domino-club/featured.jpg" alt="Domino Club" /></a>
-      <h3><a href="https://domino.jgb.solutions">Domino Club</a></h3>
-      Live dominoes with friends in a private room, or practice against bots.
+      <a href="https://tools.jgb.solutions"><img src="public/assets/images/projects/jgb-tools/featured.jpg" alt="Tools" /></a>
+      <h3><a href="https://tools.jgb.solutions">Tools</a></h3>
+      Free online tools for everyday tasks, with no sign-up and no personal tracking.
+      <br /><sub>Tools</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://playground.jgb.solutions"><img src="public/assets/images/projects/api-playground/featured.jpg" alt="API Playground" /></a>
-      <h3><a href="https://playground.jgb.solutions">API Playground</a></h3>
-      Explore 50 live sample APIs and draft your own JSON API in the browser.
+      <a href="https://emojiverse.jgb.solutions"><img src="public/assets/images/projects/emojiverse/featured.jpg" alt="Emojiverse" /></a>
+      <h3><a href="https://emojiverse.jgb.solutions">Emojiverse</a></h3>
+      Find any emoji and copy it in one click, with every emoji's meaning.
+      <br /><sub>Tools</sub>
     </td>
   </tr>
   <tr>
@@ -104,31 +128,94 @@ We don't just build for clients. We build and run our own apps, games and media 
       <a href="https://top-facts.jgb.solutions"><img src="public/assets/images/projects/top-facts/featured.jpg" alt="Top Facts" /></a>
       <h3><a href="https://top-facts.jgb.solutions">Top Facts</a></h3>
       Top 10 lists of everything, ranked from real public data and refreshed around the clock.
+      <br /><sub>Reference</sub>
     </td>
+    <td width="50%" valign="top">
+      <a href="https://playground.jgb.solutions"><img src="public/assets/images/projects/api-playground/featured.jpg" alt="API Playground" /></a>
+      <h3><a href="https://playground.jgb.solutions">API Playground</a></h3>
+      Explore 50 live sample APIs and draft your own JSON API in the browser.
+      <br /><sub>Tools</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://dojorivals.jgb.solutions"><img src="public/assets/images/projects/street-brawl/featured.jpg" alt="Dojo Rivals" /></a>
+      <h3><a href="https://dojorivals.jgb.solutions">Dojo Rivals</a></h3>
+      A free 2D fighting game in your browser, with story, training and online modes.
+      <br /><sub>Game</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://domino.jgb.solutions"><img src="public/assets/images/projects/domino-club/featured.jpg" alt="Domino Club" /></a>
+      <h3><a href="https://domino.jgb.solutions">Domino Club</a></h3>
+      Live dominoes with friends in a private room, or practice against bots.
+      <br /><sub>Game</sub>
+    </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="https://techtalk.jgb.solutions"><img src="public/assets/images/projects/techtalk/featured.jpg" alt="Tech Talk" /></a>
       <h3><a href="https://techtalk.jgb.solutions">Tech Talk</a></h3>
       A tech podcast in Haitian Creole, with every episode and the panelists.
+      <br /><sub>Podcast</sub>
     </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://on-air.jgb.solutions"><img src="public/assets/images/projects/on-air/featured.jpg" alt="OnAir" /></a>
-      <h3><a href="https://on-air.jgb.solutions">OnAir</a></h3>
-      Free live TV, radio and podcasts from around the world, right in your browser.
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://emojiverse.jgb.solutions"><img src="public/assets/images/projects/emojiverse/featured.jpg" alt="Emojiverse" /></a>
-      <h3><a href="https://emojiverse.jgb.solutions">Emojiverse</a></h3>
-      Find any emoji and copy it in one click, with every emoji's meaning.
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center">
+    <td width="50%" valign="middle" align="center">
       <h3><a href="https://jgb.solutions/products">See all our products →</a></h3>
+      <sub>Free, fast, in English, French and Spanish</sub>
     </td>
   </tr>
 </table>
+
+## What's new
+
+- 🏎️ **[Race](https://race.jgb.solutions) is live.** A typing race with ghost cars, friend rooms over a link or QR code, and colourful themes for every taste.
+- 📱 **[OnAir is on Google Play](https://play.google.com/store/apps/details?id=solutions.jgb.onair).** Live TV, radio and podcasts, now as an Android app.
+- 📦 **[kit](https://github.com/jgb-solutions/kit) is open source.** The plumbing shared by all our apps (accounts, i18n, UI patterns, testing) as a small, typed, MIT-licensed npm package.
+- 🧰 **JGB Tools is now just [Tools](https://tools.jgb.solutions)**, with a new wrench logo and the same free tools.
+
+## How we build
+
+<p>
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React" />
+  <img src="https://img.shields.io/badge/TanStack_Start-FF4154?style=flat-square&logo=reactquery&logoColor=white" alt="TanStack Start" />
+  <img src="https://img.shields.io/badge/Bun-000000?style=flat-square&logo=bun&logoColor=white" alt="Bun" />
+  <img src="https://img.shields.io/badge/Cloudflare_Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white" alt="Cloudflare Workers" />
+  <img src="https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-0F172A?style=flat-square&logo=tailwindcss&logoColor=38BDF8" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Expo-000020?style=flat-square&logo=expo&logoColor=white" alt="Expo" />
+  <img src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go" />
+  <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
+</p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>⚡ Fast everywhere</strong><br />
+      Pages are prerendered or served from the edge, images are sized and modern, and every app has a JavaScript budget checked on each change.
+    </td>
+    <td width="50%" valign="top">
+      <strong>🔒 Private by default</strong><br />
+      Cookieless analytics, no selling of data, and our own error tracking that strips personal details before anything is stored.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>🧪 Tested before it ships</strong><br />
+      Type checks, unit and end-to-end tests, a security review and a production check on every change, on our own CI servers.
+    </td>
+    <td width="50%" valign="top">
+      <strong>🌍 Built for everyone</strong><br />
+      English, French and Spanish, readable contrast in every theme, keyboard and screen reader friendly, great on phones first.
+    </td>
+  </tr>
+</table>
+
+### Open source
+
+<p>
+  <a href="https://github.com/jgb-solutions/kit"><img src="https://img.shields.io/badge/kit-shared_plumbing_for_web_apps-F7961D?style=for-the-badge&logo=github&labelColor=050708" alt="kit on GitHub" /></a>
+  <a href="https://www.npmjs.com/package/@jgb-solutions/kit"><img src="https://img.shields.io/npm/v/@jgb-solutions/kit?style=for-the-badge&label=npm&color=F7961D&labelColor=050708" alt="@jgb-solutions/kit on npm" /></a>
+</p>
 
 ## Recent work
 
@@ -178,5 +265,11 @@ Besides full projects, we also work inside your team on contract. Add a senior e
   <a href="mailto:services@jgb.solutions"><img src="https://img.shields.io/badge/Email_us-services%40jgb.solutions-F7961D?style=for-the-badge&labelColor=050708" alt="Email services@jgb.solutions" /></a>
   <a href="https://wa.me/14383895465"><img src="https://img.shields.io/badge/WhatsApp_us-+1_438_389_5465-F7961D?style=for-the-badge&logo=whatsapp&logoColor=F7961D&labelColor=050708" alt="WhatsApp +1 438 389 5465" /></a>
 </p>
+
+## How this website works
+
+![How jgb.solutions works](architecture/jgb-solutions-architecture.png)
+
+The source and how to update it: [architecture/](architecture/README.md).
 
 <p align="center"><sub>© JGB Solutions · Laval, Québec · <a href="https://jgb.solutions">jgb.solutions</a></sub></p>

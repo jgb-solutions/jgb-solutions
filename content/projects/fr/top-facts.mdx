@@ -1,0 +1,36 @@
+---
+category: SITE WEB
+description: Top Facts est un livre des records en tops 10, des plus hautes montagnes aux chansons les plus écoutées, classés à partir de vraies données publiques et mis à jour en continu.
+summary: Des tops 10 sur tout, classés à partir de vraies données publiques, avec une source pour chaque entrée.
+services:
+  - TanStack Start
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - Cloudflare Workers
+  - D1
+  - Drizzle
+  - oRPC
+updated: '2026-12-04'
+---
+
+## Présentation du projet
+
+Top Facts est le livre des records de tout : des tops 10 des plus grands, des plus hauts, des plus écoutés et des plus aimés, des plus grands pays et des plus hautes montagnes aux chansons les plus écoutées dans chaque pays et aux jeux les plus joués sur Steam. Les listes sont regroupées en catégories comme Technologie, Vidéo et musique, Personnes et société, Livres et savoir, Terre et nature, Constructions humaines, Jeux et Espace, et un champ de recherche permet de trouver n’importe quelle liste.
+
+Chaque liste repose sur une source de données publique, comme la Banque mondiale, les consultations de Wikipédia, Wikidata, les palmarès d’Apple, GitHub, Steam et Open Library, ou sur des faits vérifiés à la main. Chaque page indique sa source, la méthode de classement et la date de sa dernière mise à jour.
+
+## Le défi
+
+La plupart des pages « top 10 » en ligne sont écrites une fois et jamais mises à jour, ou présentent des opinions comme des faits. Top Facts devait classer uniquement à partir de données que tout le monde peut vérifier, tenir ses classements à jour sans intervention, et rester rapide et peu coûteux à faire tourner à mesure que le nombre de listes augmente.
+
+## La solution
+
+Nous avons conçu Top Facts avec **TanStack Start** sur **Cloudflare Workers**, avec une base de données **D1**, **Drizzle** et **oRPC**.
+
+- **Uniquement des données réelles :** un adaptateur par source de données, et chaque nouveau classement est vérifié avant de remplacer l’ancien. Aucune liste rédigée par l’IA : si les données publiques ne permettent pas de classer quelque chose, il n’est pas sur le site.
+- **Toujours à jour :** des tâches planifiées vérifient toutes les 30 minutes quelles listes doivent être actualisées, et chaque page indique à quand remonte son dernier changement.
+- **Nouveautés :** une page et des flux RSS signalent les changements de position et les nouvelles entrées au fur et à mesure, et les visiteurs peuvent suivre des listes pour être avertis quand le haut du classement change.
+- **Facile à partager :** chaque liste a sa propre image de partage avec son top 3, prête pour WhatsApp et les réseaux sociaux.
+- **En six langues :** anglais, espagnol, portugais, français, arabe et créole haïtien.
+- **Confidentialité dès la conception :** les pages vues sont comptées sans cookies ni données personnelles.

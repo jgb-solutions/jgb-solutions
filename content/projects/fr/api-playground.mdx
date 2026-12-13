@@ -1,0 +1,34 @@
+---
+category: APPLICATION WEB
+description: API Playground est un atelier pour les API JSON. Explorez 50 API d’exemple en ligne, essayez la pagination et la sélection de champs, et ébauchez votre propre API dans le navigateur.
+summary: Explorez des API d’exemple en ligne et concevez votre propre API JSON dans le navigateur.
+services:
+  - TanStack Start
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - Cloudflare Workers
+  - D1
+  - Drizzle
+  - oRPC
+updated: '2026-12-04'
+---
+
+## Présentation du projet
+
+API Playground est un atelier pour les API JSON. Les développeurs peuvent explorer un catalogue de 50 API d’exemple en ligne réparties en dix catégories (espace, jeux, films, livres, animaux, cuisine, musique, nature, villes et sciences), les appeler avec pagination et sélection de champs, et façonner l’ébauche de leur propre API dans le navigateur, avec un aperçu en direct de la réponse.
+
+Chaque API d’exemple sert 120 enregistrements originaux depuis un point d’accès public : elle est prête à l’emploi pour des prototypes, des tutoriels ou pour s’exercer au développement front-end. Les comptes et la publication de vos propres API sont la prochaine étape.
+
+## Le défi
+
+Les développeurs ont souvent besoin de données réalistes pour travailler avant que leur propre back-end existe, et les API d’exemple publiques sont souvent lentes, limitées ou disparaissent du jour au lendemain. La plateforme devait servir des réponses rapides et prévisibles depuis de nombreuses API d’exemple, à faible coût, et rendre la conception d’une API accessible à ceux qui ne veulent pas configurer de serveur.
+
+## La solution
+
+Nous avons conçu API Playground avec **TanStack Start** sur **Cloudflare Workers**, avec une base de données **D1** et **Drizzle**.
+
+- **50 API d’exemple :** des jeux de données originaux et générés, de 120 enregistrements chacun, servis depuis `GET /v1/{api}/{resource}` avec les paramètres `page`, `limit` et `fields`.
+- **Servi depuis la périphérie du réseau :** les réponses publiques sont mises en cache au plus près de ceux qui les appellent, pour revenir rapidement.
+- **Un constructeur visuel :** choisissez un exemple, modifiez la réponse et prévisualisez le JSON avant tout enregistrement.
+- **Documentation :** une page de documentation explique chaque point d’accès et chaque paramètre, avec des exemples à copier.
