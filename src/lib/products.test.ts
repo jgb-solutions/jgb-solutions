@@ -36,6 +36,15 @@ const oneLine = z
   .max(32)
   .refine(text => !text.endsWith('.'), 'no final period')
 
+/** The stores an app can list, and the start of a real app page on each. Add a store here first. */
+const STORES = ['googlePlay', 'appStore', 'galaxyStore', 'amazonAppstore'] as const
+const STORE_PREFIXES: Record<(typeof STORES)[number], ReadonlyArray<string>> = {
+  googlePlay: ['https://play.google.com/store/apps/details?id='],
+  appStore: ['https://apps.apple.com/'],
+  galaxyStore: ['https://galaxystore.samsung.com/detail/'],
+  amazonAppstore: ['https://www.amazon.com/dp/', 'https://www.amazon.com/gp/mas/dl/android?p='],
+}
+
 const productsFeed = z.object({
   version: z.literal(1),
   /** Added 2026-11-22 (optional, so older readers ignore it): the official store badges. */
@@ -72,14 +81,13 @@ const productsFeed = z.object({
         icon: z
           .url({ protocol: /^https$/ })
           .startsWith('https://jgb.solutions/assets/images/products/'),
-        googlePlay: z
-          .url({ protocol: /^https$/ })
-          .startsWith('https://play.google.com/store/apps/details?id=')
-          .nullable(),
-        appStore: z
-          .url({ protocol: /^https$/ })
-          .startsWith('https://apps.apple.com/')
-          .nullable(),
+        /**
+         * Its store pages, in the order the footer shows their badges (the owner, 2026-12-12: more
+         * stores per app later). Each URL starts with its own store's prefix (STORE_PREFIXES).
+         */
+        stores: z
+          .array(z.strictObject({ store: z.enum(STORES), url: z.url({ protocol: /^https$/ }) }))
+          .min(1),
       })
     )
     .optional(),
@@ -175,9 +183,22 @@ describe('apps in the feed', () => {
     expect(apps.map(a => a.product)).toEqual(live.map(p => p.id))
     for (const app of apps) {
       const product = live.find(p => p.id === app.product)
-      expect(app.googlePlay, app.id).toBe(product?.app?.googlePlay ?? null)
-      expect(app.appStore, app.id).toBe(product?.app?.appStore ?? null)
-      expect(app.googlePlay || app.appStore, app.id).toBeTruthy()
+      const url = (store: string) => app.stores.find(s => s.store === store)?.url ?? null
+      expect(url('googlePlay'), app.id).toBe(product?.app?.googlePlay ?? null)
+      expect(url('appStore'), app.id).toBe(product?.app?.appStore ?? null)
+    }
+  })
+
+  it("link each store only to that store's own app pages, once per app", () => {
+    const { apps = [] } = productsFeed.parse(feed)
+    for (const app of apps) {
+      expect(new Set(app.stores.map(s => s.store)).size, app.id).toBe(app.stores.length)
+      for (const { store, url } of app.stores) {
+        expect(
+          STORE_PREFIXES[store].some(prefix => url.startsWith(prefix)),
+          `${app.id} ${store}`
+        ).toBe(true)
+      }
     }
   })
 

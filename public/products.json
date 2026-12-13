@@ -190,8 +190,12 @@
         "es": "Herramientas gratis y útiles"
       },
       "icon": "https://jgb.solutions/assets/images/products/jgb-tools.svg",
-      "googlePlay": "https://play.google.com/store/apps/details?id=solutions.jgb.tools",
-      "appStore": null
+      "stores": [
+        {
+          "store": "googlePlay",
+          "url": "https://play.google.com/store/apps/details?id=solutions.jgb.tools"
+        }
+      ]
     },
     {
       "id": "on-air",
@@ -203,8 +207,12 @@
         "es": "TV, radio y pódcasts en vivo"
       },
       "icon": "https://jgb.solutions/assets/images/products/on-air.svg",
-      "googlePlay": "https://play.google.com/store/apps/details?id=solutions.jgb.onair",
-      "appStore": null
+      "stores": [
+        {
+          "store": "googlePlay",
+          "url": "https://play.google.com/store/apps/details?id=solutions.jgb.onair"
+        }
+      ]
     }
   ]
 }
