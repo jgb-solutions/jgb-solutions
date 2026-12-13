@@ -178,5 +178,33 @@
       "category": "Games",
       "icon": "https://jgb.solutions/assets/images/products/race.svg"
     }
+  ],
+  "apps": [
+    {
+      "id": "jgb-tools",
+      "product": "jgb-tools",
+      "name": "Tools",
+      "tagline": "Free tools for everyday tasks",
+      "taglines": {
+        "fr": "Outils gratuits du quotidien",
+        "es": "Herramientas gratis y útiles"
+      },
+      "icon": "https://jgb.solutions/assets/images/products/jgb-tools.svg",
+      "googlePlay": "https://play.google.com/store/apps/details?id=solutions.jgb.tools",
+      "appStore": null
+    },
+    {
+      "id": "on-air",
+      "product": "on-air",
+      "name": "OnAir",
+      "tagline": "Live TV, radio and podcasts",
+      "taglines": {
+        "fr": "TV, radio, podcasts en direct",
+        "es": "TV, radio y pódcasts en vivo"
+      },
+      "icon": "https://jgb.solutions/assets/images/products/on-air.svg",
+      "googlePlay": "https://play.google.com/store/apps/details?id=solutions.jgb.onair",
+      "appStore": null
+    }
   ]
 }

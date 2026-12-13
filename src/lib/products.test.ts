@@ -56,6 +56,33 @@ const productsFeed = z.object({
       })
     )
     .optional(),
+  /**
+   * Added 2026-12-12 (optional, so older readers ignore it): the "Apps" section, the mobile apps
+   * that are live in a store, each linked to its web product by `product`. Footers list these apart
+   * from the websites (the owner, 2026-12-12: "2 products categories for web and apps").
+   */
+  apps: z
+    .array(
+      z.strictObject({
+        id: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
+        product: z.string().min(1),
+        name: z.string().min(1),
+        tagline: oneLine,
+        taglines: z.strictObject({ fr: oneLine, es: oneLine, ht: oneLine.optional() }).optional(),
+        icon: z
+          .url({ protocol: /^https$/ })
+          .startsWith('https://jgb.solutions/assets/images/products/'),
+        googlePlay: z
+          .url({ protocol: /^https$/ })
+          .startsWith('https://play.google.com/store/apps/details?id=')
+          .nullable(),
+        appStore: z
+          .url({ protocol: /^https$/ })
+          .startsWith('https://apps.apple.com/')
+          .nullable(),
+      })
+    )
+    .optional(),
   products: z.array(
     z.strictObject({
       id: z.string().min(1),
@@ -137,6 +164,31 @@ describe('store badges in the feed', () => {
     for (const badge of Object.values(badges ?? {})) {
       const path = `public${new URL(badge.image).pathname}`
       expect(existsSync(path), path).toBe(true)
+    }
+  })
+})
+
+describe('apps in the feed', () => {
+  it('list exactly the products whose app is live in a store, with the same store links', () => {
+    const { apps = [], products } = productsFeed.parse(feed)
+    const live = products.filter(p => p.app && (p.app.googlePlay || p.app.appStore))
+    expect(apps.map(a => a.product)).toEqual(live.map(p => p.id))
+    for (const app of apps) {
+      const product = live.find(p => p.id === app.product)
+      expect(app.googlePlay, app.id).toBe(product?.app?.googlePlay ?? null)
+      expect(app.appStore, app.id).toBe(product?.app?.appStore ?? null)
+      expect(app.googlePlay || app.appStore, app.id).toBeTruthy()
+    }
+  })
+
+  it('have unique ids and use their product name and icon', () => {
+    const { apps = [], products } = productsFeed.parse(feed)
+    expect(new Set(apps.map(a => a.id)).size).toBe(apps.length)
+    for (const app of apps) {
+      const product = products.find(p => p.id === app.product)
+      expect(product, app.id).toBeDefined()
+      expect(app.name, app.id).toBe(product?.name ?? '')
+      expect(app.icon, app.id).toBe(product?.icon ?? '')
     }
   })
 })
