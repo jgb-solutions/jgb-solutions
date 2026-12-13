@@ -16,7 +16,7 @@ import { productKind, productsFor } from '@/lib/products'
 import { createPageSEO, productJsonLd } from '@/lib/seo'
 import { cn } from '@/lib/utils'
 import { ResponsiveImage } from '@/components/responsive-image'
-import { PlatformChips } from '@/components/app-stores'
+import { GooglePlayBadge, PlatformChips } from '@/components/app-stores'
 
 const copy = defineCopy({
   en: {
@@ -153,7 +153,7 @@ function ProductsPage() {
                       </ul>
                     </div>
                   )}
-                  <div className='flex flex-col gap-3 pt-2 sm:flex-row'>
+                  <div className='flex flex-col items-start gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center'>
                     {product.url && (
                       <a
                         href={product.url}
@@ -172,6 +172,10 @@ function ProductsPage() {
                     >
                       {t.howWeBuiltIt} <ArrowRight className='h-4 w-4' aria-hidden />
                     </Link>
+                    <GooglePlayBadge
+                      name={product.title}
+                      href={storeLinks(product.slug).googlePlay}
+                    />
                   </div>
                 </div>
               </article>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { render, screen } from '@testing-library/react'
 import fixture from '@/test/fixtures/app-stores-preview.json'
-import { PlatformChips, StoreBadges } from '@/components/app-stores'
+import { GooglePlayBadge, PlatformChips, StoreBadges } from '@/components/app-stores'
 
 const filled = { googlePlay: fixture.musivo.googlePlay, appStore: fixture.musivo.appStore }
 const androidOnly = { googlePlay: fixture.musivo.googlePlay, appStore: null }
@@ -44,6 +44,23 @@ describe('StoreBadges', () => {
 
   it('renders nothing without a store link', () => {
     const { container } = render(<StoreBadges links={empty} />)
+    expect(container.innerHTML).toBe('')
+  })
+})
+
+describe('GooglePlayBadge', () => {
+  it('links the official badge to the Google Play page, named after the product', () => {
+    render(<GooglePlayBadge name='Musivo' href={filled.googlePlay} />)
+    const link = screen.getByRole('link', { name: 'Get Musivo on Google Play' })
+    expect(link.getAttribute('href')).toBe(filled.googlePlay)
+    expect(link.getAttribute('rel')).toBe('noopener noreferrer')
+    expect(link.querySelector('img')?.getAttribute('src')).toBe(
+      '/assets/images/badges/google-play.png'
+    )
+  })
+
+  it('renders nothing without a Google Play link', () => {
+    const { container } = render(<GooglePlayBadge name='Musivo' href={null} />)
     expect(container.innerHTML).toBe('')
   })
 })
