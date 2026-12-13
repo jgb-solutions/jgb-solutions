@@ -65,6 +65,27 @@ describe('Products page', () => {
     expect(screen.getByText('A fighting game.')).toBeInTheDocument()
   })
 
+  it('links the official Google Play badge for products with an Android app', async () => {
+    renderWithRouter({ initialEntries: ['/products'] })
+
+    await screen.findByRole('heading', { level: 1 })
+    // JGB Tools has its Google Play link in public/products.json; Dojo Rivals has no app
+    expect(screen.getByRole('link', { name: 'Get JGB Tools on Google Play' })).toHaveAttribute(
+      'href',
+      expect.stringMatching(/^https:\/\/play\.google\.com\/store\/apps\/details\?id=/)
+    )
+    expect(screen.queryByRole('link', { name: /Dojo Rivals on Google Play/ })).toBeNull()
+  })
+
+  it('names the badge in French on /fr/produits', async () => {
+    renderWithRouter({ initialEntries: ['/fr/produits'] })
+
+    await screen.findByRole('heading', { level: 1 })
+    expect(
+      screen.getByRole('link', { name: 'Téléchargez JGB Tools sur Google Play' })
+    ).toBeInTheDocument()
+  })
+
   it('leaves client work off', async () => {
     renderWithRouter({ initialEntries: ['/products'] })
 

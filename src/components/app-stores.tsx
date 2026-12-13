@@ -10,6 +10,7 @@ const copy = defineCopy({
     getApp: 'Get the app',
     googlePlay: 'Get it on Google Play',
     appStore: 'Download on the App Store',
+    getOnGooglePlay: (name: string) => `Get ${name} on Google Play`,
   },
   fr: {
     availableOn: 'Disponible sur',
@@ -17,6 +18,7 @@ const copy = defineCopy({
     getApp: 'Télécharger l’application',
     googlePlay: 'Disponible sur Google Play',
     appStore: 'Télécharger dans l’App Store',
+    getOnGooglePlay: (name: string) => `Téléchargez ${name} sur Google Play`,
   },
 })
 
@@ -45,6 +47,47 @@ export function PlatformChips({ links, className }: { links: StoreLinks; classNa
         </li>
       ))}
     </ul>
+  )
+}
+
+/**
+ * Google's official "Get it on Google Play" badge as a link to the product's store page, for the
+ * product cards on /products. Shows only once the product has a Google Play link, so new apps get it
+ * as soon as their link is in products.json. Google's artwork is used as is (no recolouring) at
+ * 48 px high; its clear space (a quarter of its height, 12 px) comes from the gap around it in the
+ * card's button row, so keep `gap-3` or more there.
+ */
+export function GooglePlayBadge({
+  name,
+  href,
+  className,
+}: {
+  name: string
+  href: string | null
+  className?: string
+}) {
+  const t = useCopy(copy)
+  if (!href) return null
+  return (
+    <a
+      href={href}
+      target='_blank'
+      rel='noopener noreferrer'
+      aria-label={t.getOnGooglePlay(name)}
+      className={cn(
+        'inline-block shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
+        className
+      )}
+    >
+      <img
+        src='/assets/images/badges/google-play.png'
+        alt=''
+        width={564}
+        height={168}
+        loading='lazy'
+        className='h-12 w-auto'
+      />
+    </a>
   )
 }
 
