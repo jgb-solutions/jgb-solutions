@@ -45,14 +45,14 @@ export function HomeHero() {
   return (
     <section className='relative isolate overflow-hidden bg-ink py-16 text-paper md:py-24'>
       <div className='hero-backdrop' data-paused={paused || undefined} aria-hidden>
-        <div className='hero-grid' />
+        <div className='hero-weave' />
         <div className='hero-glow hero-glow-a' />
         <div className='hero-glow hero-glow-b' />
       </div>
 
       <Container className='grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16'>
         <div className='flex flex-col gap-7'>
-          <SectionLabel className='text-brand opacity-100'>{t.label}</SectionLabel>
+          <SectionLabel className='text-paper/85 opacity-100'>{t.label}</SectionLabel>
           <h1 className='font-display text-5xl font-extrabold leading-[0.98] tracking-tight text-balance sm:text-6xl lg:text-7xl'>
             {t.titleStart}{' '}
             <span className='box-decoration-clone underline decoration-brand decoration-[0.12em] underline-offset-[0.12em]'>
@@ -60,7 +60,7 @@ export function HomeHero() {
             </span>
             <span className='text-brand'>.</span>
           </h1>
-          <p className='max-w-xl text-lg leading-relaxed text-paper/80 md:text-xl'>{t.intro}</p>
+          <p className='max-w-xl text-lg leading-relaxed text-paper/85 md:text-xl'>{t.intro}</p>
           <div className='flex flex-col gap-3 sm:flex-row'>
             <a href='#contact' className={buttonStyles('brand', 'hover:bg-paper hover:text-ink')}>
               {t.start} <ArrowRight className='h-4 w-4' />
@@ -70,7 +70,7 @@ export function HomeHero() {
             </Link>
           </div>
           {/* Each fact on one line: stacked on phones, in a row with dots from the sm width */}
-          <ul className='flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:gap-x-3 font-mono text-xs uppercase tracking-[0.15em] text-paper/70'>
+          <ul className='flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:gap-x-3 font-mono text-xs uppercase tracking-[0.15em] text-paper/80'>
             {t.facts.map((fact, i) => (
               <li key={fact} className='flex gap-3 whitespace-nowrap'>
                 {i > 0 && (
