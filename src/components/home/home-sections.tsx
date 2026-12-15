@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
 import type { SectionTone } from '@/components/site/section'
 import type { Project } from '@/lib/projects'
 import { Section, SectionHeading, buttonStyles, isDark, mutedText } from '@/components/site/section'
-import { PLAY_DEVELOPER_URL, playApps } from '@/lib/app-stores'
+import { PLAY_DEVELOPER_URL, playApps, playBadge } from '@/lib/app-stores'
 import { defineCopy, useLocale } from '@/lib/i18n'
 import { clientProjectsFor, productsFor } from '@/lib/products'
 import { offeredServices } from '@/lib/services'
@@ -254,6 +254,7 @@ export function HomeApps({ tone }: { tone: SectionTone }) {
   const locale = useLocale()
   const t = copy[locale]
   const apps = playApps(locale)
+  const badge = playBadge(locale)
   if (apps.length === 0) return null
   const projectSlugs = new Set(productsFor(locale).map(project => project.slug))
 
@@ -273,12 +274,12 @@ export function HomeApps({ tone }: { tone: SectionTone }) {
           {t.allApps} <ArrowUpRight className='h-4 w-4' aria-hidden />
         </a>
       </div>
-      <ul className='grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5'>
+      <ul className='grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-5'>
         {apps.map(app => (
           <li
             key={app.id}
             className={cn(
-              'group relative flex flex-col items-start gap-4 border p-6',
+              'group relative flex flex-col items-start gap-3 border p-4 last:odd:col-span-2 sm:gap-4 sm:p-6 lg:last:odd:col-span-1',
               isDark(tone) ? 'border-ink-line bg-ink-soft' : 'border-ink/10 bg-paper'
             )}
           >
@@ -288,10 +289,10 @@ export function HomeApps({ tone }: { tone: SectionTone }) {
               width={64}
               height={64}
               loading='lazy'
-              className='h-16 w-16 rounded-2xl'
+              className='h-12 w-12 rounded-xl sm:h-16 sm:w-16 sm:rounded-2xl'
             />
             <div className='flex flex-col gap-1.5'>
-              <h3 className='font-display text-xl font-bold'>
+              <h3 className='font-display text-lg font-bold sm:text-xl'>
                 {projectSlugs.has(app.product) ? (
                   <Link
                     to='/projects/$slug'
@@ -323,12 +324,12 @@ export function HomeApps({ tone }: { tone: SectionTone }) {
               className='relative z-10 mt-auto inline-block pt-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current'
             >
               <img
-                src='/assets/images/badges/google-play.png'
+                src={badge.src}
                 alt=''
-                width={564}
-                height={168}
+                width={badge.width}
+                height={badge.height}
                 loading='lazy'
-                className='h-12 w-auto'
+                className='h-auto w-full max-w-36 sm:h-12 sm:w-auto sm:max-w-none'
               />
             </a>
           </li>

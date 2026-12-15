@@ -121,3 +121,10 @@ export function playAppsIn(source: AppsFeed, locale: Locale): Array<PlayApp> {
 }
 
 export const playApps = (locale: Locale) => playAppsIn(feed, locale)
+
+/** Google's official "Get it on Google Play" badge in the page's language (English for any other). */
+export function playBadge(locale: Locale): { src: string; width: number; height: number } {
+  return locale === 'fr'
+    ? { src: '/assets/images/badges/google-play-fr.png', width: 646, height: 250 }
+    : { src: '/assets/images/badges/google-play.png', width: 564, height: 168 }
+}

@@ -6,6 +6,7 @@ import {
   platforms,
   playApps,
   playAppsIn,
+  playBadge,
   storeLinks,
   storeLinksIn,
 } from '@/lib/app-stores'
@@ -144,5 +145,12 @@ describe('the real feed', () => {
     for (const id of ['jgb-tools', 'cinetta', 'musivo', 'on-air', 'top-facts']) {
       expect(ids).toContain(id)
     }
+  })
+})
+
+describe('playBadge', () => {
+  it('picks the badge by language', () => {
+    expect(playBadge('en').src).toBe('/assets/images/badges/google-play.png')
+    expect(playBadge('fr').src).toBe('/assets/images/badges/google-play-fr.png')
   })
 })

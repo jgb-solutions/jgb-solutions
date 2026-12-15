@@ -118,6 +118,19 @@ describe('Home Route', () => {
     ).toBeInTheDocument()
   })
 
+  it('uses the French Google Play badge on the French home page', async () => {
+    renderWithRouter({ initialEntries: ['/fr'] })
+
+    const apps = (
+      await screen.findByRole('heading', { name: 'Nos applications sont sur Google Play' })
+    ).closest('section') as HTMLElement
+    expect(
+      within(apps).getByRole('link', { name: 'Téléchargez Musivo sur Google Play' })
+    ).toBeInTheDocument()
+    const badges = apps.querySelectorAll('img[src="/assets/images/badges/google-play-fr.png"]')
+    expect(badges.length).toBeGreaterThanOrEqual(5)
+  })
+
   it('leaves the blog and the client list off', async () => {
     renderWithRouter({ initialEntries: ['/'] })
 
