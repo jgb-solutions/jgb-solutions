@@ -55,7 +55,7 @@
         "ios": "solutions.jgb.cinetta",
         "android": "solutions.jgb.cinetta",
         "appStore": null,
-        "googlePlay": null
+        "googlePlay": "https://play.google.com/store/apps/details?id=solutions.jgb.cinetta"
       }
     },
     {
@@ -194,6 +194,23 @@
         {
           "store": "googlePlay",
           "url": "https://play.google.com/store/apps/details?id=solutions.jgb.tools"
+        }
+      ]
+    },
+    {
+      "id": "cinetta",
+      "product": "cinetta",
+      "name": "Cinetta",
+      "tagline": "Where to watch any title",
+      "taglines": {
+        "fr": "Où regarder films et séries",
+        "es": "Dónde ver cualquier título"
+      },
+      "icon": "https://jgb.solutions/assets/images/products/cinetta.svg",
+      "stores": [
+        {
+          "store": "googlePlay",
+          "url": "https://play.google.com/store/apps/details?id=solutions.jgb.cinetta"
         }
       ]
     },
