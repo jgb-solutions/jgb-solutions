@@ -37,9 +37,8 @@ describe('store links', () => {
     }
   })
 
-  it('are empty on the live feed until an app is published', () => {
-    // The real products.json has no store links yet; update this when the first app goes live.
-    expect(storeLinks('cinetta')).toEqual({ googlePlay: null, appStore: null })
+  it('are empty on the live feed for a product with no app', () => {
+    expect(storeLinks('emojiverse')).toEqual({ googlePlay: null, appStore: null })
   })
 })
 
