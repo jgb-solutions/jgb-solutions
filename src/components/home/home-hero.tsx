@@ -50,7 +50,7 @@ export function HomeHero({ tone }: { tone: SectionTone }) {
     >
       {isBrand && (
         <div className='hero-backdrop' data-paused={paused || undefined} aria-hidden>
-          <div className='hero-grid' />
+          <div className='hero-weave' />
           <div className='hero-glow hero-glow-a' />
           <div className='hero-glow hero-glow-b' />
         </div>
@@ -74,7 +74,12 @@ export function HomeHero({ tone }: { tone: SectionTone }) {
             </span>
             .
           </h1>
-          <p className={cn('max-w-xl text-lg leading-relaxed md:text-xl', mutedText[tone])}>
+          <p
+            className={cn(
+              'max-w-xl text-lg leading-relaxed md:text-xl',
+              isBrand ? 'text-ink/85' : mutedText[tone]
+            )}
+          >
             {t.intro}
           </p>
           <div className='flex flex-col gap-3 sm:flex-row'>
@@ -88,7 +93,7 @@ export function HomeHero({ tone }: { tone: SectionTone }) {
           <ul
             className={cn(
               'flex flex-col gap-1 font-mono text-xs uppercase tracking-[0.15em] sm:flex-row sm:flex-wrap sm:gap-x-3',
-              mutedText[tone]
+              isBrand ? 'text-ink/85' : mutedText[tone]
             )}
           >
             {t.facts.map((fact, index) => (
