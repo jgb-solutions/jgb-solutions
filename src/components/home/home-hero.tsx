@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { ArrowRight, Pause, Play } from 'lucide-react'
 import { useState } from 'react'
 import type { SectionTone } from '@/components/site/section'
+import { HeroWaves } from '@/components/home/hero-waves'
 import { Container, SectionLabel, buttonStyles, mutedText } from '@/components/site/section'
 import { SITE } from '@/lib/constants'
 import { defineCopy, useLocale } from '@/lib/i18n'
@@ -50,9 +51,8 @@ export function HomeHero({ tone }: { tone: SectionTone }) {
     >
       {isBrand && (
         <div className='hero-backdrop' data-paused={paused || undefined} aria-hidden>
-          <div className='hero-weave' />
-          <div className='hero-glow hero-glow-a' />
-          <div className='hero-glow hero-glow-b' />
+          <div className='hero-glow' />
+          <HeroWaves color='5, 7, 8' strength={0.18} paused={paused} />
         </div>
       )}
       <Container className='grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16'>
@@ -77,7 +77,7 @@ export function HomeHero({ tone }: { tone: SectionTone }) {
           <p
             className={cn(
               'max-w-xl text-lg leading-relaxed md:text-xl',
-              isBrand ? 'text-ink/85' : mutedText[tone]
+              isBrand ? 'text-ink/90' : mutedText[tone]
             )}
           >
             {t.intro}
@@ -93,7 +93,7 @@ export function HomeHero({ tone }: { tone: SectionTone }) {
           <ul
             className={cn(
               'flex flex-col gap-1 font-mono text-xs uppercase tracking-[0.15em] sm:flex-row sm:flex-wrap sm:gap-x-3',
-              isBrand ? 'text-ink/85' : mutedText[tone]
+              isBrand ? 'text-ink/90' : mutedText[tone]
             )}
           >
             {t.facts.map((fact, index) => (

@@ -113,12 +113,10 @@
 }
 
 /*
- * The home hero's moving background (owner, 2026-12-15: "the weave animation to be black on
- * orange"): over the orange hero, a moving weave of thin black lines and two soft dark glows that drift.
- * Pure CSS, no images: only `transform` animates, so it runs on the compositor and never shifts the
- * layout. The darkest glow sits behind the service cards, so the headline keeps its contrast.
- * Visitors can pause it (the button in the hero), and it stays still for anyone who asked for less
- * motion.
+ * The home hero's soft glow (black on orange, owner 2026-12-15). It sits behind the service cards and drifts slowly; the
+ * weaving lines over it are drawn by `HeroWaves` on a canvas. Only `transform` animates, so it
+ * never shifts the layout. The hero's pause button stops it, and it stays still for anyone who
+ * asked for less motion.
  */
 @layer components {
   .hero-backdrop {
@@ -129,135 +127,43 @@
     pointer-events: none;
   }
 
-  /*
-   * The weave: two sets of thin diagonal lines that cross and slide in opposite directions. Each
-   * set is an oversized layer moved by exactly one 40px tile, so the loop has no seam.
-   */
-  .hero-weave {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    mask-image: radial-gradient(ellipse 90% 100% at 70% 40%, #000 35%, transparent 95%);
-  }
-
-  .hero-weave::before,
-  .hero-weave::after {
-    content: '';
-    position: absolute;
-    inset: -40px;
-    background-size: 40px 40px;
-    will-change: transform;
-    animation: hero-weave 4s linear infinite;
-  }
-
-  .hero-weave::before {
-    background-image: linear-gradient(
-      45deg,
-      transparent 48.5%,
-      rgb(5 7 8 / 0.1) 48.5% 51.5%,
-      transparent 51.5%
-    );
-  }
-
-  .hero-weave::after {
-    background-image: linear-gradient(
-      -45deg,
-      transparent 48.5%,
-      rgb(5 7 8 / 0.1) 48.5% 51.5%,
-      transparent 51.5%
-    );
-    animation-direction: reverse;
-  }
-
   .hero-glow {
     position: absolute;
-    border-radius: 9999px;
-    will-change: transform;
-    animation: var(--hero-drift) var(--hero-duration) ease-in-out infinite alternate;
-  }
-
-  /* Behind the service cards, where it can't dim the headline */
-  .hero-glow-a {
-    --hero-drift: hero-drift-a;
-    --hero-duration: 9s;
     width: 62rem;
     height: 62rem;
     right: -22rem;
     top: -24rem;
-    background: radial-gradient(
-      closest-side,
-      rgb(5 7 8 / 0.36),
-      rgb(5 7 8 / 0.12) 55%,
-      transparent
-    );
+    border-radius: 9999px;
+    background: radial-gradient(closest-side, rgb(5 7 8 / 0.3), rgb(5 7 8 / 0.12) 55%, transparent);
+    will-change: transform;
+    animation: hero-drift 9s ease-in-out infinite alternate;
   }
 
-  .hero-glow-b {
-    --hero-drift: hero-drift-b;
-    --hero-duration: 12s;
-    width: 48rem;
-    height: 48rem;
-    left: -18rem;
-    bottom: -30rem;
-    background: radial-gradient(closest-side, rgb(5 7 8 / 0.15), transparent);
-  }
-
-  /* Phones and tablets stack the cards under the text: keep the dark glows down there too */
+  /* Phones and tablets stack the cards under the text: keep the glow down there too */
   @media (width < 64rem) {
-    .hero-glow-a {
+    .hero-glow {
       top: auto;
       right: -30rem;
       bottom: -36rem;
     }
-
-    /* A small one sweeps the top corner, behind the label rather than the paragraph */
-    .hero-glow-b {
-      width: 30rem;
-      height: 30rem;
-      top: -16rem;
-      bottom: auto;
-      left: -12rem;
-    }
   }
 
-  .hero-backdrop[data-paused] .hero-glow,
-  .hero-backdrop[data-paused] .hero-weave::before,
-  .hero-backdrop[data-paused] .hero-weave::after {
+  .hero-backdrop[data-paused] .hero-glow {
     animation-play-state: paused;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-glow,
-    .hero-weave::before,
-    .hero-weave::after {
+    .hero-glow {
       animation: none;
     }
   }
 }
 
-@keyframes hero-weave {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(40px, 0, 0);
-  }
-}
-
-@keyframes hero-drift-a {
+@keyframes hero-drift {
   from {
     transform: translate3d(0, 0, 0) scale(1);
   }
   to {
     transform: translate3d(-12rem, 10rem, 0) scale(1.15);
-  }
-}
-
-@keyframes hero-drift-b {
-  from {
-    transform: translate3d(0, 0, 0) scale(1.1);
-  }
-  to {
-    transform: translate3d(30rem, -12rem, 0) scale(0.9);
   }
 }
