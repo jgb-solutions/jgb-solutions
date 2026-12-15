@@ -1,10 +1,12 @@
 import { Link, useRouterState } from '@tanstack/react-router'
+import { PlayTrademark } from '@/components/app-stores'
 import { Instagram, Linkedin } from '@/components/site/brand-icons'
 import { ContactSection } from '@/components/site/contact-section'
 import { LanguageSwitch } from '@/components/site/language-switch'
 import { Logo } from '@/components/site/logo'
 import { Container, SectionLabel } from '@/components/site/section'
 import { ShareButtons } from '@/components/site/share-buttons'
+import { PLAY_DEVELOPER_URL, playApps } from '@/lib/app-stores'
 import { SITE, SOCIAL } from '@/lib/constants'
 import { FEATURES } from '@/lib/features'
 import { defineCopy, useLocale } from '@/lib/i18n'
@@ -27,6 +29,9 @@ const copy = defineCopy({
     madeIn: `Made in ${SITE.location}.`,
     share: 'Share',
     shareThisPage: 'Share this page',
+    apps: 'Our apps on Google Play',
+    getOnGooglePlay: (name: string) => `Get ${name} on Google Play`,
+    allApps: 'All our apps',
   },
   fr: {
     homeLabel: 'Accueil de JGB Solutions',
@@ -44,6 +49,9 @@ const copy = defineCopy({
     madeIn: 'Conçu à Laval (Québec).',
     share: 'Partager',
     shareThisPage: 'Partager cette page',
+    apps: 'Nos applications sur Google Play',
+    getOnGooglePlay: (name: string) => `Téléchargez ${name} sur Google Play`,
+    allApps: 'Toutes nos applications',
   },
 })
 
@@ -62,6 +70,7 @@ const linkClass = 'text-muted-paper transition-colors hover:text-paper'
 export function SiteFooter({ share = true }: { share?: boolean }) {
   const locale = useLocale()
   const t = copy[locale]
+  const apps = playApps(locale)
   return (
     <>
       {share && <ShareBand />}
@@ -151,6 +160,48 @@ export function SiteFooter({ share = true }: { share?: boolean }) {
             </div>
           </div>
         </Container>
+
+        {apps.length > 0 && (
+          <div className='border-t border-ink-line'>
+            <Container className='flex flex-col gap-4 py-8'>
+              <h2 className={headingClass}>{t.apps}</h2>
+              <ul className='flex flex-wrap items-center gap-3'>
+                {apps.map(app => (
+                  <li key={app.id}>
+                    <a
+                      href={app.googlePlay}
+                      target='_blank'
+                      rel='noopener noreferrer'
+                      aria-label={t.getOnGooglePlay(app.name)}
+                      title={app.name}
+                      className='block'
+                    >
+                      <img
+                        src={app.icon}
+                        alt=''
+                        width={48}
+                        height={48}
+                        loading='lazy'
+                        className='h-12 w-12 rounded-xl'
+                      />
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <a
+                    href={PLAY_DEVELOPER_URL}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    className={`${linkClass} inline-flex min-h-11 items-center px-2 text-sm underline underline-offset-4`}
+                  >
+                    {t.allApps}
+                  </a>
+                </li>
+              </ul>
+              <PlayTrademark className='text-xs text-muted-paper' />
+            </Container>
+          </div>
+        )}
 
         <div className='border-t border-ink-line'>
           <Container className='flex flex-col gap-2 py-6 text-xs text-muted-paper sm:flex-row sm:justify-between'>

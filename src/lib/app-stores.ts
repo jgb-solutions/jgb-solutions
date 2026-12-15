@@ -1,4 +1,5 @@
 import feed from '../../public/products.json'
+import type { Locale } from '@/lib/i18n'
 
 /**
  * A product's mobile app store pages, read from public/products.json (`app.googlePlay`,
@@ -69,3 +70,61 @@ export function appCategoryIn(source: StoreFeed, slug: string) {
 }
 
 export const appCategory = (slug: string) => appCategoryIn(feed, slug)
+
+/** The part of the feed's `apps` list this reads, so tests can pass their own. */
+export interface AppsFeed {
+  apps?: ReadonlyArray<{
+    id: string
+    product: string
+    name: string
+    tagline: string
+    taglines?: Partial<Record<string, string>>
+    icon: string
+    stores: ReadonlyArray<{ store: string; url: string }>
+  }>
+}
+
+/** One of our mobile apps that is live on Google Play, ready to show. */
+export interface PlayApp {
+  id: string
+  /** The id of its web product, which is also the slug of its project page. */
+  product: string
+  name: string
+  tagline: string
+  /** The icon's path on this site (the feed holds a full jgb.solutions address). */
+  icon: string
+  googlePlay: string
+}
+
+/** Where we list all our apps on Google Play. */
+export const PLAY_DEVELOPER_URL = 'https://play.google.com/store/apps/developer?id=JGB+Solutions'
+
+/**
+ * Our apps that are live on Google Play, in the feed's order, with the tagline in the page's language
+ * (English when the feed has none). A sixth app appears here as soon as it is in the feed.
+ */
+export function playAppsIn(source: AppsFeed, locale: Locale): Array<PlayApp> {
+  return (source.apps ?? []).flatMap(app => {
+    const url = app.stores.find(entry => entry.store === 'googlePlay')?.url
+    if (!url?.startsWith(PLAY_PREFIX)) return []
+    return [
+      {
+        id: app.id,
+        product: app.product,
+        name: app.name,
+        tagline: app.taglines?.[locale] ?? app.tagline,
+        icon: new URL(app.icon).pathname,
+        googlePlay: url,
+      },
+    ]
+  })
+}
+
+export const playApps = (locale: Locale) => playAppsIn(feed, locale)
+
+/** Google's official "Get it on Google Play" badge in the page's language (English for any other). */
+export function playBadge(locale: Locale): { src: string; width: number; height: number } {
+  return locale === 'fr'
+    ? { src: '/assets/images/badges/google-play-fr.png', width: 646, height: 250 }
+    : { src: '/assets/images/badges/google-play.png', width: 564, height: 168 }
+}

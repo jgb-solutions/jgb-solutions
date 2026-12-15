@@ -96,6 +96,41 @@ describe('Home Route', () => {
     expect(screen.queryByText('Hidden Draft')).not.toBeInTheDocument()
   })
 
+  it('shows our Google Play apps with badges, the trademark line and the developer link', async () => {
+    renderWithRouter({ initialEntries: ['/'] })
+
+    const apps = (
+      await screen.findByRole('heading', { name: 'Our apps are on Google Play' })
+    ).closest('section') as HTMLElement
+    for (const name of ['Top Facts', 'Musivo', 'Tools', 'OnAir', 'Cinetta']) {
+      expect(
+        within(apps).getByRole('link', { name: `Get ${name} on Google Play` })
+      ).toHaveAttribute(
+        'href',
+        expect.stringContaining('https://play.google.com/store/apps/details?id=')
+      )
+    }
+    expect(
+      within(apps).getByRole('link', { name: /see all our apps on google play/i })
+    ).toHaveAttribute('href', 'https://play.google.com/store/apps/developer?id=JGB+Solutions')
+    expect(
+      within(apps).getByText('Google Play and the Google Play logo are trademarks of Google LLC.')
+    ).toBeInTheDocument()
+  })
+
+  it('uses the French Google Play badge on the French home page', async () => {
+    renderWithRouter({ initialEntries: ['/fr'] })
+
+    const apps = (
+      await screen.findByRole('heading', { name: 'Nos applications sont sur Google Play' })
+    ).closest('section') as HTMLElement
+    expect(
+      within(apps).getByRole('link', { name: 'Téléchargez Musivo sur Google Play' })
+    ).toBeInTheDocument()
+    const badges = apps.querySelectorAll('img[src="/assets/images/badges/google-play-fr.png"]')
+    expect(badges.length).toBeGreaterThanOrEqual(5)
+  })
+
   it('leaves the blog and the client list off', async () => {
     renderWithRouter({ initialEntries: ['/'] })
 

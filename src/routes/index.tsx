@@ -1,12 +1,19 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { HomeHero } from '@/components/home/home-hero'
-import { HomeInsights, HomeProducts, HomeServices, HomeWork } from '@/components/home/home-sections'
+import {
+  HomeApps,
+  HomeInsights,
+  HomeProducts,
+  HomeServices,
+  HomeWork,
+} from '@/components/home/home-sections'
 import { ProcessSection } from '@/components/site/process-section'
 import { SiteFooter } from '@/components/site/site-footer'
 import { SiteHeader } from '@/components/site/site-header'
 import { FEATURES } from '@/lib/features'
 import { defineCopy } from '@/lib/i18n'
-import { createPageSEO, websiteJsonLd } from '@/lib/seo'
+import { appCategory, playApps } from '@/lib/app-stores'
+import { createPageSEO, playAppsJsonLd, websiteJsonLd } from '@/lib/seo'
 
 const copy = defineCopy({
   en: {
@@ -22,13 +29,18 @@ const copy = defineCopy({
 })
 
 export const Route = createFileRoute('/')({
-  head: ({ match: { context } }) =>
-    createPageSEO({
+  head: ({ match: { context } }) => {
+    const apps = playApps(context.locale)
+    return createPageSEO({
       ...copy[context.locale],
       path: '/',
       locale: context.locale,
-      jsonLd: [websiteJsonLd(context.locale)],
-    }),
+      jsonLd: [
+        websiteJsonLd(context.locale),
+        ...(apps.length > 0 ? [playAppsJsonLd(apps, appCategory)] : []),
+      ],
+    })
+  },
   component: Home,
 })
 
@@ -42,6 +54,7 @@ function Home() {
         <HomeProducts tone='ink' />
         <HomeWork tone='paper' />
         <ProcessSection tone='mist' />
+        <HomeApps tone='ink' />
         {FEATURES.blog && <HomeInsights tone='paper' />}
       </main>
       <SiteFooter />

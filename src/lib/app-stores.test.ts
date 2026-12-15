@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'bun:test'
 import type { StoreFeed } from '@/lib/app-stores'
 import fixture from '@/test/fixtures/app-stores-preview.json'
-import { appCategoryIn, platforms, storeLinks, storeLinksIn } from '@/lib/app-stores'
+import {
+  appCategoryIn,
+  platforms,
+  playApps,
+  playAppsIn,
+  playBadge,
+  storeLinks,
+  storeLinksIn,
+} from '@/lib/app-stores'
 import { mobileAppJsonLd } from '@/lib/seo'
 
 const PLAY = fixture.musivo.googlePlay
@@ -78,5 +86,71 @@ describe('mobile app structured data', () => {
     expect(
       mobileAppJsonLd(project, storeLinksIn(testFeed, 'empty'), 'UtilitiesApplication')
     ).toEqual([])
+  })
+})
+
+describe('playAppsIn', () => {
+  const feed = {
+    apps: [
+      {
+        id: 'musivo',
+        product: 'musivo',
+        name: 'Musivo',
+        tagline: 'Songs, artists and albums',
+        taglines: { fr: 'Chansons, artistes et albums' },
+        icon: 'https://jgb.solutions/assets/images/products/musivo.svg',
+        stores: [
+          {
+            store: 'googlePlay',
+            url: 'https://play.google.com/store/apps/details?id=solutions.jgb.musivo',
+          },
+        ],
+      },
+      {
+        id: 'ios-only',
+        product: 'ios-only',
+        name: 'iOS only',
+        tagline: 'No Play page',
+        icon: 'https://jgb.solutions/assets/images/products/x.svg',
+        stores: [{ store: 'appStore', url: 'https://apps.apple.com/app/id1' }],
+      },
+    ],
+  }
+
+  it('lists the apps live on Google Play, with the icon as a local path', () => {
+    expect(playAppsIn(feed, 'en')).toEqual([
+      {
+        id: 'musivo',
+        product: 'musivo',
+        name: 'Musivo',
+        tagline: 'Songs, artists and albums',
+        icon: '/assets/images/products/musivo.svg',
+        googlePlay: 'https://play.google.com/store/apps/details?id=solutions.jgb.musivo',
+      },
+    ])
+  })
+
+  it('uses the tagline in the page language, English when there is none', () => {
+    expect(playAppsIn(feed, 'fr')[0].tagline).toBe('Chansons, artistes et albums')
+  })
+
+  it('is empty without an apps list', () => {
+    expect(playAppsIn({}, 'en')).toEqual([])
+  })
+})
+
+describe('the real feed', () => {
+  it('has at least our five apps on Google Play', () => {
+    const ids = playApps('en').map(app => app.id)
+    for (const id of ['jgb-tools', 'cinetta', 'musivo', 'on-air', 'top-facts']) {
+      expect(ids).toContain(id)
+    }
+  })
+})
+
+describe('playBadge', () => {
+  it('picks the badge by language', () => {
+    expect(playBadge('en').src).toBe('/assets/images/badges/google-play.png')
+    expect(playBadge('fr').src).toBe('/assets/images/badges/google-play-fr.png')
   })
 })

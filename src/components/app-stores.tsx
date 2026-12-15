@@ -1,6 +1,6 @@
 import type { StoreLinks } from '@/lib/app-stores'
-import { platforms } from '@/lib/app-stores'
-import { defineCopy, useCopy } from '@/lib/i18n'
+import { platforms, playBadge } from '@/lib/app-stores'
+import { defineCopy, useCopy, useLocale } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 
 const copy = defineCopy({
@@ -11,6 +11,7 @@ const copy = defineCopy({
     googlePlay: 'Get it on Google Play',
     appStore: 'Download on the App Store',
     getOnGooglePlay: (name: string) => `Get ${name} on Google Play`,
+    trademark: 'Google Play and the Google Play logo are trademarks of Google LLC.',
   },
   fr: {
     availableOn: 'Disponible sur',
@@ -19,6 +20,7 @@ const copy = defineCopy({
     googlePlay: 'Disponible sur Google Play',
     appStore: 'Télécharger dans l’App Store',
     getOnGooglePlay: (name: string) => `Téléchargez ${name} sur Google Play`,
+    trademark: 'Google Play et le logo Google Play sont des marques de commerce de Google LLC.',
   },
 })
 
@@ -67,6 +69,7 @@ export function GooglePlayBadge({
   className?: string
 }) {
   const t = useCopy(copy)
+  const badge = playBadge(useLocale())
   if (!href) return null
   return (
     <a
@@ -80,10 +83,10 @@ export function GooglePlayBadge({
       )}
     >
       <img
-        src='/assets/images/badges/google-play.png'
+        src={badge.src}
         alt=''
-        width={564}
-        height={168}
+        width={badge.width}
+        height={badge.height}
         loading='lazy'
         className='h-12 w-auto'
       />
@@ -98,6 +101,7 @@ export function GooglePlayBadge({
  */
 export function StoreBadges({ links, className }: { links: StoreLinks; className?: string }) {
   const t = useCopy(copy)
+  const badge = playBadge(useLocale())
   if (!links.googlePlay && !links.appStore) return null
   return (
     <ul className={cn('flex flex-wrap items-center gap-3', className)} aria-label={t.getApp}>
@@ -105,10 +109,10 @@ export function StoreBadges({ links, className }: { links: StoreLinks; className
         <li>
           <a href={links.googlePlay} target='_blank' rel='noopener noreferrer' className='block'>
             <img
-              src='/assets/images/badges/google-play.png'
+              src={badge.src}
               alt={t.googlePlay}
-              width={564}
-              height={168}
+              width={badge.width}
+              height={badge.height}
               className='h-16 w-auto'
             />
           </a>
@@ -129,4 +133,10 @@ export function StoreBadges({ links, className }: { links: StoreLinks; className
       )}
     </ul>
   )
+}
+
+/** Google's trademark notice, shown wherever the Google Play badge or logo appears. */
+export function PlayTrademark({ className }: { className?: string }) {
+  const t = useCopy(copy)
+  return <p className={className}>{t.trademark}</p>
 }
