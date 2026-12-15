@@ -149,7 +149,7 @@
         "ios": "solutions.jgb.topfacts",
         "android": "solutions.jgb.topfacts",
         "appStore": null,
-        "googlePlay": null
+        "googlePlay": "https://play.google.com/store/apps/details?id=solutions.jgb.topfacts"
       }
     },
     {
@@ -211,6 +211,23 @@
         {
           "store": "googlePlay",
           "url": "https://play.google.com/store/apps/details?id=solutions.jgb.onair"
+        }
+      ]
+    },
+    {
+      "id": "top-facts",
+      "product": "top-facts",
+      "name": "Top Facts",
+      "tagline": "Top 10 lists from real data",
+      "taglines": {
+        "fr": "Tops 10 sur données réelles",
+        "es": "Top 10 con datos reales"
+      },
+      "icon": "https://jgb.solutions/assets/images/products/top-facts.svg",
+      "stores": [
+        {
+          "store": "googlePlay",
+          "url": "https://play.google.com/store/apps/details?id=solutions.jgb.topfacts"
         }
       ]
     }
