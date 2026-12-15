@@ -111,3 +111,59 @@
     cursor: pointer;
   }
 }
+
+/*
+ * The home hero's soft glow (black on orange, owner 2026-12-15). It sits behind the service cards and drifts slowly; the
+ * weaving lines over it are drawn by `HeroWaves` on a canvas. Only `transform` animates, so it
+ * never shifts the layout. The hero's pause button stops it, and it stays still for anyone who
+ * asked for less motion.
+ */
+@layer components {
+  .hero-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 62rem;
+    height: 62rem;
+    right: -22rem;
+    top: -24rem;
+    border-radius: 9999px;
+    background: radial-gradient(closest-side, rgb(5 7 8 / 0.3), rgb(5 7 8 / 0.12) 55%, transparent);
+    will-change: transform;
+    animation: hero-drift 9s ease-in-out infinite alternate;
+  }
+
+  /* Phones and tablets stack the cards under the text: keep the glow down there too */
+  @media (width < 64rem) {
+    .hero-glow {
+      top: auto;
+      right: -30rem;
+      bottom: -36rem;
+    }
+  }
+
+  .hero-backdrop[data-paused] .hero-glow {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-glow {
+      animation: none;
+    }
+  }
+}
+
+@keyframes hero-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-12rem, 10rem, 0) scale(1.15);
+  }
+}
