@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ArrowRight, Pause, Play } from 'lucide-react'
+import { HeroWaves } from '@/components/home/hero-waves'
 import { Container, SectionLabel, buttonStyles } from '@/components/site/section'
 import { SITE } from '@/lib/constants'
 import { defineCopy, useLocale } from '@/lib/i18n'
@@ -34,8 +35,8 @@ const copy = defineCopy({
 })
 
 /**
- * The home page's opening band: black, with a slowly moving grid-and-glow background (see
- * `.hero-backdrop` in globals.css) and the brand orange as the accent.
+ * The home page's opening band: black, with three orange waves weaving across it (`HeroWaves`),
+ * a soft orange glow (`.hero-backdrop` in globals.css) and the brand orange as the accent.
  */
 export function HomeHero() {
   const locale = useLocale()
@@ -45,9 +46,8 @@ export function HomeHero() {
   return (
     <section className='relative isolate overflow-hidden bg-ink py-16 text-paper md:py-24'>
       <div className='hero-backdrop' data-paused={paused || undefined} aria-hidden>
-        <div className='hero-weave' />
-        <div className='hero-glow hero-glow-a' />
-        <div className='hero-glow hero-glow-b' />
+        <div className='hero-glow' />
+        <HeroWaves color='247, 150, 29' strength={0.45} paused={paused} />
       </div>
 
       <Container className='grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16'>
