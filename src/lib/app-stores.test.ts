@@ -39,7 +39,7 @@ describe('store links', () => {
 
   it('are empty on the live feed until an app is published', () => {
     // The real products.json has no store links yet; update this when the first app goes live.
-    expect(storeLinks('musivo')).toEqual({ googlePlay: null, appStore: null })
+    expect(storeLinks('cinetta')).toEqual({ googlePlay: null, appStore: null })
   })
 })
 

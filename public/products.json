@@ -198,6 +198,23 @@
       ]
     },
     {
+      "id": "musivo",
+      "product": "musivo",
+      "name": "Musivo",
+      "tagline": "Any song, artist or album",
+      "taglines": {
+        "fr": "Chansons, artistes et albums",
+        "es": "Canciones, artistas y álbumes"
+      },
+      "icon": "https://jgb.solutions/assets/images/products/musivo.svg",
+      "stores": [
+        {
+          "store": "googlePlay",
+          "url": "https://play.google.com/store/apps/details?id=solutions.jgb.musivo"
+        }
+      ]
+    },
+    {
       "id": "on-air",
       "product": "on-air",
       "name": "OnAir",
@@ -228,23 +245,6 @@
         {
           "store": "googlePlay",
           "url": "https://play.google.com/store/apps/details?id=solutions.jgb.topfacts"
-        }
-      ]
-    },
-    {
-      "id": "musivo",
-      "product": "musivo",
-      "name": "Musivo",
-      "tagline": "Any song, artist or album",
-      "taglines": {
-        "fr": "Chansons, artistes et albums",
-        "es": "Canciones, artistas y álbumes"
-      },
-      "icon": "https://jgb.solutions/assets/images/products/musivo.svg",
-      "stores": [
-        {
-          "store": "googlePlay",
-          "url": "https://play.google.com/store/apps/details?id=solutions.jgb.musivo"
         }
       ]
     }
