@@ -4,11 +4,13 @@ import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
 import type { SectionTone } from '@/components/site/section'
 import type { Project } from '@/lib/projects'
 import { Section, SectionHeading, buttonStyles, isDark, mutedText } from '@/components/site/section'
+import { PLAY_DEVELOPER_URL, playApps } from '@/lib/app-stores'
 import { defineCopy, useLocale } from '@/lib/i18n'
 import { clientProjectsFor, productsFor } from '@/lib/products'
 import { offeredServices } from '@/lib/services'
 import { cn } from '@/lib/utils'
 import { ResponsiveImage } from '@/components/responsive-image'
+import { PlayTrademark } from '@/components/app-stores'
 
 const copy = defineCopy({
   en: {
@@ -24,6 +26,12 @@ const copy = defineCopy({
       'Alongside client work, we make our own products. Building them keeps our skills sharp and gives clients proof that our work holds up in the real world.',
     allProducts: 'All products',
     visit: (name: string) => `Visit ${name}`,
+    appsLabel: 'Our apps',
+    appsTitle: 'Our apps are on Google Play',
+    appsIntro:
+      'The same products you can use on the web, now as Android apps. Free to install, made by the team that builds your website.',
+    getOnGooglePlay: (name: string) => `Get ${name} on Google Play`,
+    allApps: 'See all our apps on Google Play',
     workLabel: 'Client work',
     workTitle: 'Recent projects',
     workIntro: 'Websites for businesses, organizations and creators.',
@@ -46,6 +54,12 @@ const copy = defineCopy({
       'En parallèle de nos projets clients, nous créons nos propres produits. Ils entretiennent notre savoir-faire et prouvent à nos clients que notre travail tient la route en conditions réelles.',
     allProducts: 'Tous les produits',
     visit: (name: string) => `Visiter ${name}`,
+    appsLabel: 'Nos applications',
+    appsTitle: 'Nos applications sont sur Google Play',
+    appsIntro:
+      'Les mêmes produits que vous utilisez sur le web, maintenant en applications Android. Gratuites à installer, créées par l’équipe qui réalise votre site web.',
+    getOnGooglePlay: (name: string) => `Téléchargez ${name} sur Google Play`,
+    allApps: 'Voir toutes nos applications sur Google Play',
     workLabel: 'Projets clients',
     workTitle: 'Projets récents',
     workIntro: 'Des sites web pour des entreprises, des organismes et des créateurs.',
@@ -228,6 +242,100 @@ function ProductCard({
         )}
       </div>
     </article>
+  )
+}
+
+/**
+ * Our mobile apps that are live on Google Play, read from the products feed (a new app appears by
+ * itself). Each card opens the app's project page; its Google Play badge sits above the card's
+ * stretched link so it opens the store page.
+ */
+export function HomeApps({ tone }: { tone: SectionTone }) {
+  const locale = useLocale()
+  const t = copy[locale]
+  const apps = playApps(locale)
+  if (apps.length === 0) return null
+  const projectSlugs = new Set(productsFor(locale).map(project => project.slug))
+
+  return (
+    <Section tone={tone} id='apps' containerClassName='flex flex-col gap-12'>
+      <div className='flex flex-col justify-between gap-6 md:flex-row md:items-end'>
+        <SectionHeading tone={tone} label={t.appsLabel} title={t.appsTitle} intro={t.appsIntro} />
+        <a
+          href={PLAY_DEVELOPER_URL}
+          target='_blank'
+          rel='noopener noreferrer'
+          className={buttonStyles(
+            isDark(tone) ? 'paper' : 'outline',
+            'shrink-0 self-start md:self-auto'
+          )}
+        >
+          {t.allApps} <ArrowUpRight className='h-4 w-4' aria-hidden />
+        </a>
+      </div>
+      <ul className='grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5'>
+        {apps.map(app => (
+          <li
+            key={app.id}
+            className={cn(
+              'group relative flex flex-col items-start gap-4 border p-6',
+              isDark(tone) ? 'border-ink-line bg-ink-soft' : 'border-ink/10 bg-paper'
+            )}
+          >
+            <img
+              src={app.icon}
+              alt=''
+              width={64}
+              height={64}
+              loading='lazy'
+              className='h-16 w-16 rounded-2xl'
+            />
+            <div className='flex flex-col gap-1.5'>
+              <h3 className='font-display text-xl font-bold'>
+                {projectSlugs.has(app.product) ? (
+                  <Link
+                    to='/projects/$slug'
+                    params={{ slug: app.product }}
+                    className='after:absolute after:inset-0 group-hover:text-brand'
+                  >
+                    {app.name}
+                  </Link>
+                ) : (
+                  <a
+                    href={app.googlePlay}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    className='after:absolute after:inset-0 group-hover:text-brand'
+                  >
+                    {app.name}
+                  </a>
+                )}
+              </h3>
+              <p className={cn('text-balance text-sm leading-relaxed', mutedText[tone])}>
+                {app.tagline}
+              </p>
+            </div>
+            <a
+              href={app.googlePlay}
+              target='_blank'
+              rel='noopener noreferrer'
+              aria-label={t.getOnGooglePlay(app.name)}
+              className='relative z-10 mt-auto inline-block pt-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current'
+            >
+              <img
+                src='/assets/images/badges/google-play.png'
+                alt=''
+                width={564}
+                height={168}
+                loading='lazy'
+                className='h-12 w-auto'
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <PlayTrademark className={cn('text-xs', mutedText[tone])} />
+    </Section>
   )
 }
 

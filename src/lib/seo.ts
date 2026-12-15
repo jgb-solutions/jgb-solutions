@@ -7,7 +7,7 @@ import { OG_IMAGE, SEO, SITE, SOCIAL, X_ACCOUNT } from './constants'
 import { LOCALES, OG_LOCALE, defineCopy, localizePath } from './i18n'
 import { offeredServices } from './services'
 import { shareImagePath } from './share'
-import type { StoreLinks } from './app-stores'
+import type { PlayApp, StoreLinks } from './app-stores'
 import type { Locale } from './i18n'
 import type { Service } from './services'
 
@@ -309,6 +309,33 @@ export function mobileAppJsonLd(
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     publisher: ORGANIZATION_REF,
   }))
+}
+
+/** Our Google Play apps as a list of MobileApplication entries, for the home page. */
+export function playAppsJsonLd(
+  apps: Array<PlayApp>,
+  categoryOf: (product: string) => string
+): JsonLd {
+  return {
+    '@type': 'ItemList',
+    name: SITE.name,
+    itemListElement: apps.map((app, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'MobileApplication',
+        name: app.name,
+        description: app.tagline,
+        image: `${SITE.url}${app.icon}`,
+        operatingSystem: 'Android',
+        applicationCategory: categoryOf(app.product),
+        url: app.googlePlay,
+        installUrl: app.googlePlay,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: ORGANIZATION_REF,
+      },
+    })),
+  }
 }
 
 /** Client work: the site we made, credited to the business. */

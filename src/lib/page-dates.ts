@@ -4,7 +4,7 @@
  * Project pages use the `updated` field in their write-up instead.
  */
 export const PAGE_UPDATED = {
-  '/': '2026-11-11',
+  '/': '2026-12-15',
   '/services': '2026-10-27',
   '/products': '2026-11-11',
   '/projects': '2026-11-11',
@@ -12,7 +12,7 @@ export const PAGE_UPDATED = {
   '/privacy': '2026-11-04',
   '/posts': '2026-10-19',
   /** When the French pages were last translated or changed (every French page but projects). */
-  fr: '2026-12-04',
+  fr: '2026-12-15',
 } as const satisfies Record<string, string>
 
 /** Service pages (/services/$slug) share one date: their text lives in src/lib/services.ts. */
