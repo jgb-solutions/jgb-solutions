@@ -57,7 +57,7 @@ export function HomeHero({ tone }: { tone: SectionTone }) {
       )}
       <Container className='grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16'>
         <div className='flex flex-col gap-7'>
-          <SectionLabel className={isBrand ? '' : 'text-brand-strong opacity-100'}>
+          <SectionLabel className={isBrand ? 'opacity-100' : 'text-brand-strong opacity-100'}>
             {t.label}
           </SectionLabel>
           <h1 className='font-display text-5xl font-extrabold leading-[0.98] tracking-tight text-balance sm:text-6xl lg:text-7xl'>
