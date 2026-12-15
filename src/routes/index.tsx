@@ -49,7 +49,7 @@ function Home() {
     <div className='flex min-h-screen flex-col'>
       <SiteHeader />
       <main id='main' className='flex-1'>
-        <HomeHero tone='brand' />
+        <HomeHero />
         <HomeServices tone='paper' />
         <HomeProducts tone='ink' />
         <HomeWork tone='paper' />

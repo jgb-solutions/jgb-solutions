@@ -111,3 +111,90 @@
     cursor: pointer;
   }
 }
+
+/*
+ * The home hero's moving background (owner, 2026-12-15: a black hero with an animated background
+ * "like Musivo's"): a faint grid and two soft orange glows that drift slowly. Pure CSS, no images:
+ * only `transform` animates, so it runs on the compositor and never shifts the layout. Visitors can
+ * pause it (the button in the hero), and it stays still for anyone who asked for less motion.
+ */
+@layer components {
+  .hero-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.08) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 75% 75% at 70% 45%, #000 20%, transparent 75%);
+  }
+
+  .hero-glow {
+    position: absolute;
+    border-radius: 9999px;
+    will-change: transform;
+    animation: var(--hero-drift) var(--hero-duration) ease-in-out infinite alternate;
+  }
+
+  /* Behind the service cards, where it can't dim the headline */
+  .hero-glow-a {
+    --hero-drift: hero-drift-a;
+    --hero-duration: 19s;
+    width: 62rem;
+    height: 62rem;
+    right: -22rem;
+    top: -24rem;
+    background: radial-gradient(
+      closest-side,
+      rgb(247 150 29 / 0.5),
+      rgb(247 150 29 / 0.16) 55%,
+      transparent
+    );
+  }
+
+  .hero-glow-b {
+    --hero-drift: hero-drift-b;
+    --hero-duration: 25s;
+    width: 48rem;
+    height: 48rem;
+    left: -18rem;
+    bottom: -30rem;
+    background: radial-gradient(closest-side, rgb(247 150 29 / 0.32), transparent);
+  }
+
+  .hero-backdrop[data-paused] .hero-glow {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-glow {
+      animation: none;
+    }
+  }
+}
+
+@keyframes hero-drift-a {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-18rem, 12rem, 0) scale(1.15);
+  }
+}
+
+@keyframes hero-drift-b {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.1);
+  }
+  to {
+    transform: translate3d(30rem, -12rem, 0) scale(0.9);
+  }
+}
