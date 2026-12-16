@@ -57,19 +57,38 @@ export function SectionLabel({ children, className }: { children: ReactNode; cla
 
 export type ButtonTone = 'brand' | 'ink' | 'paper' | 'outline'
 
+/**
+ * Each tone's colours, and the colours its hover sweep brings in (owner, 2026-12-15: buttons get
+ * the hero buttons' animation on hover; filled ones fill from the left, outline ones from the
+ * right). The sweep is a copy of the label on the new colours (`Sweep`), uncovered by a clip, so
+ * every point of the button is one pair or the other and the label stays readable at every frame.
+ */
 const buttonToneClasses: Record<ButtonTone, string> = {
-  brand: 'bg-brand text-ink hover:bg-ink hover:text-paper',
-  ink: 'bg-ink text-paper hover:bg-paper hover:text-ink',
-  paper: 'bg-paper text-ink hover:bg-brand',
-  outline: 'border-2 border-current hover:bg-current/10',
+  brand: 'bg-brand text-ink [--sweep-bg:var(--color-ink)] [--sweep-fg:var(--color-paper)]',
+  ink: 'bg-ink text-paper [--sweep-bg:var(--color-paper)] [--sweep-fg:var(--color-ink)]',
+  paper: 'bg-paper text-ink [--sweep-bg:var(--color-brand)] [--sweep-fg:var(--color-ink)]',
+  // Fills with its own line colour; the label takes the band's colour (--sweep-on, globals.css)
+  outline: 'button-outline border-2 border-current',
 }
 
-/** Square, bold button styles for links and buttons. */
+/** Square, bold button styles for links and buttons. Put the label in `Sweep`. */
 export function buttonStyles(tone: ButtonTone = 'brand', className?: string) {
   return cn(
-    'inline-flex items-center justify-center gap-2 px-6 py-3.5 font-display text-sm font-bold uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
+    'button relative isolate inline-flex items-center justify-center gap-2 px-6 py-3.5 font-display text-sm font-bold uppercase tracking-wider focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
     buttonToneClasses[tone],
     className
+  )
+}
+
+/** A button's label, plus the copy of it that sweeps in on hover and keyboard focus. */
+export function Sweep({ children }: { children: ReactNode }) {
+  return (
+    <>
+      {children}
+      <span aria-hidden className='button-sweep'>
+        <span className='button-sweep-label'>{children}</span>
+      </span>
+    </>
   )
 }
 

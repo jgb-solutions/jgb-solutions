@@ -3,7 +3,7 @@ import { Menu } from 'lucide-react'
 import { Suspense, lazy, useState } from 'react'
 import { LanguageSwitch } from '@/components/site/language-switch'
 import { Logo } from '@/components/site/logo'
-import { Container, buttonStyles } from '@/components/site/section'
+import { Container, Sweep, buttonStyles } from '@/components/site/section'
 import { FEATURES } from '@/lib/features'
 import { defineCopy, useCopy } from '@/lib/i18n'
 
@@ -69,7 +69,7 @@ export function StartProjectLink({
   const t = useCopy(headerCopy)
   return (
     <a href='#contact' className={className} onClick={onClick}>
-      {t.startProject}
+      <Sweep>{t.startProject}</Sweep>
     </a>
   )
 }

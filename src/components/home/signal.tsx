@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent, PointerEvent, ReactNode } from 'react'
 import type { Project } from '@/lib/projects'
-import { Container, SectionLabel, buttonStyles } from '@/components/site/section'
+import { Container, SectionLabel, Sweep, buttonStyles } from '@/components/site/section'
 import { homeCopy } from '@/components/home/home-sections'
 import { useTilt } from '@/components/home/tilt'
 import { processCopy } from '@/components/site/process-section'
@@ -231,7 +231,9 @@ export function SignalProducts() {
               to='/products'
               className={buttonStyles('ink', 'shrink-0 self-start md:self-auto')}
             >
-              {t.allProducts} <ArrowRight className='h-4 w-4' />
+              <Sweep>
+                {t.allProducts} <ArrowRight className='h-4 w-4' />
+              </Sweep>
             </Link>
           }
         />
@@ -405,7 +407,9 @@ export function SignalWork() {
                 to='/projects'
                 className={buttonStyles('paper', 'shrink-0 self-start md:self-auto')}
               >
-                {t.allWork} <ArrowRight className='h-4 w-4' />
+                <Sweep>
+                  {t.allWork} <ArrowRight className='h-4 w-4' />
+                </Sweep>
               </Link>
             }
           />
@@ -544,7 +548,9 @@ export function SignalApps() {
               rel='noopener noreferrer'
               className={buttonStyles('paper', 'shrink-0 self-start md:self-auto')}
             >
-              {t.allApps} <ArrowUpRight className='h-4 w-4' aria-hidden />
+              <Sweep>
+                {t.allApps} <ArrowUpRight className='h-4 w-4' aria-hidden />
+              </Sweep>
             </a>
           }
         />

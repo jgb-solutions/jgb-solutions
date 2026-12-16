@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ArrowRight, Pause, Play } from 'lucide-react'
 import { HeroCycle } from '@/components/home/hero-cycle'
-import { Container, SectionLabel, buttonStyles } from '@/components/site/section'
+import { Container, SectionLabel, Sweep, buttonStyles } from '@/components/site/section'
 import { SITE } from '@/lib/constants'
 import { defineCopy, useLocale } from '@/lib/i18n'
 import { offeredServices } from '@/lib/services'
@@ -78,13 +78,15 @@ export function HomeHero() {
               href='#contact'
               className={buttonStyles(
                 'brand',
-                'group/start relative isolate overflow-hidden hover:bg-paper hover:text-ink'
+                'overflow-hidden [--sweep-bg:var(--color-paper)] [--sweep-fg:var(--color-ink)]'
               )}
             >
-              {t.start} <ArrowRight className='h-4 w-4' />
+              <Sweep>
+                {t.start} <ArrowRight className='h-4 w-4' />
+              </Sweep>
               <span
                 aria-hidden
-                className='hero-start-fill absolute inset-0 flex items-center justify-center gap-2 bg-ink text-paper group-hover/start:hidden'
+                className='hero-start-fill absolute inset-0 flex items-center justify-center gap-2 bg-ink text-paper'
               >
                 {t.start} <ArrowRight className='h-4 w-4' />
               </span>
@@ -97,15 +99,12 @@ export function HomeHero() {
             */}
             <Link
               to='/projects'
-              className={buttonStyles(
-                'outline',
-                'group/work relative isolate border-paper bg-ink text-paper hover:bg-ink-soft'
-              )}
+              className={buttonStyles('outline', 'border-paper bg-ink text-paper')}
             >
-              {t.work}
+              <Sweep>{t.work}</Sweep>
               <span
                 aria-hidden
-                className='hero-work-fill absolute -inset-0.5 flex items-center justify-center border-2 border-ink bg-brand text-ink group-hover/work:bg-[color-mix(in_srgb,var(--color-brand),var(--color-ink)_12%)]'
+                className='hero-work-fill absolute -inset-0.5 flex items-center justify-center border-2 border-ink bg-brand text-ink'
               >
                 {t.work}
               </span>

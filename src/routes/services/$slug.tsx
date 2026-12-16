@@ -6,6 +6,7 @@ import {
   Section,
   SectionHeading,
   SectionLabel,
+  Sweep,
   buttonStyles,
   mutedText,
 } from '@/components/site/section'
@@ -146,11 +147,13 @@ function ServicePage() {
             </p>
             <div className='flex flex-wrap gap-3'>
               <a href='#contact' className={buttonStyles('brand')}>
-                {t.getQuote} <ArrowRight className='h-4 w-4' />
+                <Sweep>
+                  {t.getQuote} <ArrowRight className='h-4 w-4' />
+                </Sweep>
               </a>
               {caseStudy && (
                 <a href='#case-study' className={buttonStyles('outline')}>
-                  {t.seeStore}
+                  <Sweep>{t.seeStore}</Sweep>
                 </a>
               )}
             </div>
@@ -257,7 +260,9 @@ function ServicePage() {
                     params={{ slug: caseStudy.slug }}
                     className={buttonStyles('brand')}
                   >
-                    {t.readCaseStudy} <ArrowRight className='h-4 w-4' />
+                    <Sweep>
+                      {t.readCaseStudy} <ArrowRight className='h-4 w-4' />
+                    </Sweep>
                   </Link>
                   {caseStudy.url && (
                     <a
@@ -266,7 +271,9 @@ function ServicePage() {
                       rel='noopener noreferrer'
                       className={buttonStyles('outline')}
                     >
-                      {t.visitStore} <ArrowUpRight className='h-4 w-4' />
+                      <Sweep>
+                        {t.visitStore} <ArrowUpRight className='h-4 w-4' />
+                      </Sweep>
                     </a>
                   )}
                 </div>

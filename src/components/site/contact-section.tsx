@@ -2,7 +2,7 @@ import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react'
 import { useId, useState } from 'react'
 import type { CSSProperties } from 'react'
 import type { SectionTone } from '@/components/site/section'
-import { Container, buttonStyles } from '@/components/site/section'
+import { Container, Sweep, buttonStyles } from '@/components/site/section'
 import { WhatsAppIcon } from '@/components/site/whatsapp-icon'
 import { SITE } from '@/lib/constants'
 import { defineCopy, useCopy, useLocale } from '@/lib/i18n'
@@ -84,7 +84,9 @@ export function ContactSection({ tone }: { tone: SectionTone }) {
           </p>
           <div className='flex flex-col gap-3 sm:flex-row'>
             <a href={mailto} className={buttonStyles(onBrand ? 'ink' : 'brand')}>
-              <Mail className='h-5 w-5' aria-hidden /> {t.email}
+              <Sweep>
+                <Mail className='h-5 w-5' aria-hidden /> {t.email}
+              </Sweep>
             </a>
             <a
               href={SITE.whatsappHref}
@@ -92,7 +94,9 @@ export function ContactSection({ tone }: { tone: SectionTone }) {
               rel='noopener noreferrer'
               className={buttonStyles('outline')}
             >
-              <WhatsAppIcon className='h-5 w-5' /> {t.whatsapp}
+              <Sweep>
+                <WhatsAppIcon className='h-5 w-5' /> {t.whatsapp}
+              </Sweep>
             </a>
           </div>
           <CopyEmail onBrand={onBrand} />

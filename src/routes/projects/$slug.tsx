@@ -4,7 +4,7 @@ import { allFrenchProjectPages, allProjectPages } from 'content-collections'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import type { Locale } from '@/lib/i18n'
 import { MdxRenderer } from '@/components/mdx-provider'
-import { Container, SectionLabel, buttonStyles } from '@/components/site/section'
+import { Container, SectionLabel, Sweep, buttonStyles } from '@/components/site/section'
 import { SiteFooter } from '@/components/site/site-footer'
 import { SiteHeader } from '@/components/site/site-header'
 import { LOCALES, defineCopy, useLocale } from '@/lib/i18n'
@@ -172,7 +172,9 @@ function ProjectDetailPage() {
                 rel='noopener noreferrer'
                 className={buttonStyles('brand')}
               >
-                {t.visitSite} <ArrowUpRight className='h-4 w-4' aria-hidden />
+                <Sweep>
+                  {t.visitSite} <ArrowUpRight className='h-4 w-4' aria-hidden />
+                </Sweep>
               </a>
             )}
             {(stores.googlePlay || stores.appStore) && (
@@ -233,7 +235,7 @@ function ProjectDetailPage() {
             <div className='flex flex-col gap-3 bg-mist p-6'>
               <p className='font-display text-lg font-bold'>{t.wantThis}</p>
               <a href='#contact' className={buttonStyles('ink', 'self-start')}>
-                {t.startProject}
+                <Sweep>{t.startProject}</Sweep>
               </a>
             </div>
           </aside>

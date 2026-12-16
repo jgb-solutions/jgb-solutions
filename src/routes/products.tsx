@@ -5,6 +5,7 @@ import {
   Container,
   Section,
   SectionLabel,
+  Sweep,
   buttonStyles,
   mutedText,
 } from '@/components/site/section'
@@ -161,7 +162,9 @@ function ProductsPage() {
                         rel='noopener noreferrer'
                         className={buttonStyles('ink')}
                       >
-                        {t.visit(product.title)} <ArrowUpRight className='h-4 w-4' aria-hidden />
+                        <Sweep>
+                          {t.visit(product.title)} <ArrowUpRight className='h-4 w-4' aria-hidden />
+                        </Sweep>
                       </a>
                     )}
                     <Link
@@ -170,7 +173,9 @@ function ProductsPage() {
                       className={buttonStyles('outline')}
                       aria-label={t.howWeBuilt(product.title)}
                     >
-                      {t.howWeBuiltIt} <ArrowRight className='h-4 w-4' aria-hidden />
+                      <Sweep>
+                        {t.howWeBuiltIt} <ArrowRight className='h-4 w-4' aria-hidden />
+                      </Sweep>
                     </Link>
                     <GooglePlayBadge
                       name={product.title}

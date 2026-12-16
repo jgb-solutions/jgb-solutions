@@ -15,7 +15,7 @@ import { SEO, SITE } from '@/lib/constants'
 import { LocaleContext, defineCopy, localeOfPath, useLocale, useRouteLocale } from '@/lib/i18n'
 import { createOrganizationJsonLd, createSEOMeta } from '@/lib/seo'
 import { LanguageSuggestion } from '@/components/site/language-switch'
-import { Container, buttonStyles } from '@/components/site/section'
+import { Container, Sweep, buttonStyles } from '@/components/site/section'
 import { SiteFooter } from '@/components/site/site-footer'
 import { SiteHeader } from '@/components/site/site-header'
 import { VisitorMetrics } from '@/components/site/visitor-metrics'
@@ -132,13 +132,13 @@ function NotFoundPage() {
               <p className='max-w-xl text-lg leading-relaxed text-muted-paper'>{t.notFoundText}</p>
               <div className='flex flex-col gap-3 pt-2 sm:flex-row'>
                 <Link to='/' className={buttonStyles('brand')}>
-                  {t.home}
+                  <Sweep>{t.home}</Sweep>
                 </Link>
                 <Link to='/services' className={buttonStyles('paper')}>
-                  {t.services}
+                  <Sweep>{t.services}</Sweep>
                 </Link>
                 <Link to='/projects' className={buttonStyles('outline')}>
-                  {t.work}
+                  <Sweep>{t.work}</Sweep>
                 </Link>
               </div>
             </div>

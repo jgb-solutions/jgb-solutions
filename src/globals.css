@@ -138,6 +138,65 @@
     clip-path: inset(0 0 0 calc((1 - var(--hero-wipe)) * 100%));
   }
 
+  /*
+   * Every button's hover: a copy of the label on the hover colours (Sweep, section.tsx), uncovered
+   * from the left on filled buttons and from the right on outline ones (owner, 2026-12-15).
+   */
+  .button-sweep {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sweep-bg);
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+    pointer-events: none;
+  }
+
+  .button-sweep-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--sweep-fg);
+  }
+
+  /* Outline buttons fill with their own line colour, over the border too, from the right */
+  .button-outline {
+    --sweep-fg: var(--sweep-on, var(--color-ink));
+  }
+
+  .button-outline .button-sweep {
+    inset: -2px;
+    background: currentColor;
+    clip-path: inset(0 0 0 100%);
+  }
+
+  .button:hover > .button-sweep,
+  .button:focus-visible > .button-sweep {
+    clip-path: inset(0);
+  }
+
+  /* The label colour for an outline button's fill: the band's own colour */
+  .bg-brand,
+  .bg-paper,
+  .bg-mist,
+  .bg-linen {
+    --sweep-on: var(--color-paper);
+  }
+
+  .bg-ink,
+  .bg-ink-soft {
+    --sweep-on: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .button-sweep {
+      transition: none;
+    }
+  }
+
   .hero-cycle[data-tone='light'] {
     --hero-fg: var(--color-ink);
     --hero-accent: var(--color-ink);
