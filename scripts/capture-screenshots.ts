@@ -16,8 +16,10 @@
 import { mkdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { type Page, chromium } from 'playwright-core'
-import { type Shot, screenshotPages } from './screenshot-pages'
+import { chromium } from 'playwright-core'
+import { screenshotPages } from './screenshot-pages'
+import type { Page } from 'playwright-core'
+import type { Shot } from './screenshot-pages'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const OUT = 'public/assets/images/projects'
@@ -97,8 +99,10 @@ try {
       const file = join(dir, `${names[i]}.jpg`)
       try {
         await capture(page, project.base, shot, file)
-        console.log(`✓ ${slug}/${names[i]}  ${shot.path}`)
+        // eslint-disable-next-line no-console -- command-line script output
+        console.info(`✓ ${slug}/${names[i]}  ${shot.path}`)
       } catch (error) {
+        // eslint-disable-next-line no-console -- command-line script output
         console.error(`✗ ${slug}/${names[i]}  ${shot.path}: ${(error as Error).message}`)
         process.exitCode = 1
       }
