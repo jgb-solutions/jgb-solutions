@@ -106,4 +106,17 @@ export const screenshotPages: Record<string, Project> = {
       { path: '/fr' },
     ],
   },
+  'simone-fievre': {
+    base: 'https://www.simonefievre.com',
+    locale: 'fr-CA',
+    shots: [
+      { path: '/' },
+      { path: '/biographie' },
+      { path: '/gallerie' },
+      { path: '/sim-creation' },
+      { path: '/sim-beauty-shop' },
+      { path: '/boutique' },
+      { path: '/blog' },
+    ],
+  },
 }
