@@ -1,0 +1,96 @@
+/**
+ * Captures every project's screenshots from its live site: featured.jpg (the first page in the
+ * list) and screenshot-1.jpg … screenshot-6.jpg, into public/assets/images/projects/<slug>/.
+ * Pages, scroll positions and the bits to hide live in scripts/screenshot-pages.ts.
+ *
+ *   bun scripts/capture-screenshots.ts              every project
+ *   bun scripts/capture-screenshots.ts cinetta race  only these
+ *
+ * Then check every image by eye (AGENTS.md: no visitor IP or location, no empty states or
+ * spinners, blur offensive user content), and run `bun scripts/optimize-images.ts` and
+ * `bun run share-images`.
+ *
+ * It uses the Chromium that Playwright keeps in PLAYWRIGHT_BROWSERS_PATH (shared cache on the
+ * Mac mini); it's a heavy job there, so ask Control Center for the slot first.
+ */
+import { mkdir } from 'node:fs/promises'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { type Page, chromium } from 'playwright-core'
+import { type Shot, screenshotPages } from './screenshot-pages'
+
+const root = fileURLToPath(new URL('..', import.meta.url))
+const OUT = 'public/assets/images/projects'
+/** 4:3 desktop capture at 1.25× (AGENTS.md), JPEG about quality 82. */
+const VIEWPORT = { width: 1280, height: 960 }
+const SCALE = 1.25
+const QUALITY = 82
+
+const only = new Set(process.argv.slice(2))
+const projects = Object.entries(screenshotPages).filter(([slug]) => !only.size || only.has(slug))
+const unknown = [...only].filter(slug => !(slug in screenshotPages))
+if (unknown.length) throw new Error(`No pages listed for: ${unknown.join(', ')}`)
+
+/** Scroll to the bottom and back, so lazy images and scroll reveals have loaded. */
+async function settle(page: Page) {
+  await page.evaluate(async () => {
+    document.documentElement.style.scrollBehavior = 'auto'
+    for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight / 2) {
+      scrollTo(0, y)
+      await new Promise(resolve => setTimeout(resolve, 120))
+    }
+    scrollTo(0, 0)
+  })
+}
+
+async function capture(page: Page, base: string, shot: Shot, file: string) {
+  const url = new URL(shot.path, base).toString()
+  await page.goto(url, { waitUntil: 'networkidle', timeout: 60_000 }).catch(async () => {
+    // Sites with long-polling or analytics never go idle: the load event is enough there
+    await page.goto(url, { waitUntil: 'load', timeout: 60_000 })
+  })
+  // Cookie banners, chat bubbles and the like: hidden with CSS, never clicked (no consent given)
+  if (shot.hide?.length)
+    await page.addStyleTag({ content: `${shot.hide.join(',')} { display: none !important; }` })
+  await settle(page)
+  if (shot.before) await page.evaluate(shot.before)
+  if (shot.scrollTo !== undefined)
+    await page.evaluate(
+      target =>
+        typeof target === 'number'
+          ? scrollTo(0, target)
+          : document.querySelector(target)?.scrollIntoView({ block: 'start' }),
+      shot.scrollTo
+    )
+  await page.waitForTimeout(shot.wait ?? 1200)
+  await page.screenshot({ path: file, type: 'jpeg', quality: QUALITY })
+}
+
+const browser = await chromium.launch()
+try {
+  for (const [slug, project] of projects) {
+    const dir = join(root, OUT, slug)
+    await mkdir(dir, { recursive: true })
+    const context = await browser.newContext({
+      viewport: VIEWPORT,
+      deviceScaleFactor: SCALE,
+      locale: project.locale ?? 'en-CA',
+      colorScheme: project.colorScheme ?? 'light',
+    })
+    const page = await context.newPage()
+    const names = ['featured', ...project.shots.slice(1).map((_, i) => `screenshot-${i + 1}`)]
+    for (const [i, shot] of project.shots.entries()) {
+      const file = join(dir, `${names[i]}.jpg`)
+      try {
+        await capture(page, project.base, shot, file)
+        console.log(`✓ ${slug}/${names[i]}  ${shot.path}`)
+      } catch (error) {
+        console.error(`✗ ${slug}/${names[i]}  ${shot.path}: ${(error as Error).message}`)
+        process.exitCode = 1
+      }
+    }
+    await context.close()
+  }
+} finally {
+  await browser.close()
+}
