@@ -9,7 +9,7 @@ import { defineCopy, frenchTypography as f, formatDate, useLocale } from '@/lib/
 import { createPageSEO } from '@/lib/seo'
 
 // Update this date (YYYY-MM-DD) whenever the policy text changes, in either language.
-const LAST_UPDATED = '2026-11-04'
+const LAST_UPDATED = '2026-12-16'
 
 const copy = defineCopy({
   en: {
@@ -115,11 +115,11 @@ function EnglishPolicy() {
           Our fonts and images are served from our own domains.
         </p>
         <p>
-          <strong className='text-ink'>When you contact us</strong> by email or WhatsApp, we receive
-          what you send: usually your name, your email address or phone number, and your message. We
-          use it only to reply, to prepare a quote and to work on your project. We keep it for as
-          long as we work together and for our business records, and we never sell it or share it
-          for marketing.
+          <strong className='text-ink'>When you contact us</strong> by email or text message, we
+          receive what you send: usually your name, your email address or phone number, and your
+          message. We use it only to reply, to prepare a quote and to work on your project. We keep
+          it for as long as we work together and for our business records, and we never sell it or
+          share it for marketing.
         </p>
       </PolicySection>
 
@@ -163,19 +163,6 @@ function EnglishPolicy() {
             .
           </p>
         )}
-        <p>
-          <strong className='text-ink'>WhatsApp:</strong> if you message us on WhatsApp, your
-          conversation goes through WhatsApp (Meta), and{' '}
-          <a
-            href='https://www.whatsapp.com/legal/privacy-policy'
-            target='_blank'
-            rel='noopener noreferrer'
-            className={linkClass}
-          >
-            WhatsApp's privacy policy
-          </a>{' '}
-          applies.
-        </p>
         <p>
           <strong className='text-ink'>Email:</strong> messages to {SITE.email} are stored by our
           email provider so we can read and answer them.
@@ -246,7 +233,7 @@ function FrenchPolicy() {
         <p>
           <strong className='text-ink'>{f('Quand vous nous contactez')}</strong>{' '}
           {f(
-            'par courriel ou par WhatsApp, nous recevons ce que vous nous envoyez : généralement votre nom, votre adresse courriel ou votre numéro de téléphone, et votre message. Nous nous en servons uniquement pour vous répondre, préparer un devis et travailler sur votre projet. Nous le conservons pendant notre collaboration et pour nos dossiers d’entreprise, et nous ne le vendons jamais ni ne le partageons à des fins de marketing.'
+            'par courriel ou par texto, nous recevons ce que vous nous envoyez : généralement votre nom, votre adresse courriel ou votre numéro de téléphone, et votre message. Nous nous en servons uniquement pour vous répondre, préparer un devis et travailler sur votre projet. Nous le conservons pendant notre collaboration et pour nos dossiers d’entreprise, et nous ne le vendons jamais ni ne le partageons à des fins de marketing.'
           )}
         </p>
       </PolicySection>
@@ -294,21 +281,6 @@ function FrenchPolicy() {
             .
           </p>
         )}
-        <p>
-          <strong className='text-ink'>{f('WhatsApp :')}</strong>{' '}
-          {f(
-            'si vous nous écrivez sur WhatsApp, votre conversation passe par WhatsApp (Meta), et c’est'
-          )}{' '}
-          <a
-            href='https://www.whatsapp.com/legal/privacy-policy'
-            target='_blank'
-            rel='noopener noreferrer'
-            className={linkClass}
-          >
-            {f('la politique de confidentialité de WhatsApp')}
-          </a>{' '}
-          {f('qui s’applique.')}
-        </p>
         <p>
           <strong className='text-ink'>{f('Courriel :')}</strong>{' '}
           {f(

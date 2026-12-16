@@ -58,7 +58,7 @@ export const NAV_LINKS = [
 const navLinkClass =
   'font-display text-sm font-semibold uppercase tracking-wider text-paper/80 transition-colors hover:text-brand data-[status=active]:text-brand'
 
-/** "Start a project" jumps to the contact band that ends every page (email and WhatsApp). */
+/** "Start a project" jumps to the contact band that ends every page (email and text message). */
 export function StartProjectLink({
   className,
   onClick,

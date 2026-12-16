@@ -50,7 +50,7 @@ describe('Site header and footer', () => {
     expect(within(footer).getByRole('link', { name: 'services@jgb.solutions' })).toBeInTheDocument()
     expect(within(footer).getByRole('link', { name: '+1 438 389 5465' })).toHaveAttribute(
       'href',
-      'https://wa.me/14383895465'
+      'sms:+14383895465'
     )
     expect(within(footer).queryByRole('link', { name: 'GitHub' })).not.toBeInTheDocument()
     expect(within(footer).queryByText('Insights')).not.toBeInTheDocument()

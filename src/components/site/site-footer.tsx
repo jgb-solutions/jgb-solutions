@@ -134,12 +134,7 @@ export function SiteFooter({ share = true }: { share?: boolean }) {
                 </a>
               </li>
               <li>
-                <a
-                  href={SITE.whatsappHref}
-                  target='_blank'
-                  rel='noopener noreferrer'
-                  className={linkClass}
-                >
+                <a href={SITE.smsHref} className={linkClass}>
                   {SITE.phone}
                 </a>
               </li>

@@ -1,9 +1,8 @@
-import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react'
+import { ArrowUpRight, Check, Copy, Mail, MessageSquareText } from 'lucide-react'
 import { useId, useState } from 'react'
 import type { CSSProperties } from 'react'
 import type { SectionTone } from '@/components/site/section'
 import { Container, Sweep, buttonStyles } from '@/components/site/section'
-import { WhatsAppIcon } from '@/components/site/whatsapp-icon'
 import { SITE } from '@/lib/constants'
 import { defineCopy, useCopy, useLocale } from '@/lib/i18n'
 import { offeredServices } from '@/lib/services'
@@ -15,7 +14,7 @@ const text = defineCopy({
     text: "Tell us what you need and we'll get back to you with a quote.",
     subject: 'New project',
     email: 'Email us',
-    whatsapp: 'WhatsApp us',
+    sms: 'Text us',
     copy: 'Copy',
     copied: 'Copied',
     talk: 'Let’s talk',
@@ -26,7 +25,7 @@ const text = defineCopy({
     text: 'Dites-nous ce dont vous avez besoin : nous vous répondrons avec un devis.',
     subject: 'Nouveau projet',
     email: 'Écrivez-nous',
-    whatsapp: 'Écrivez-nous sur WhatsApp',
+    sms: 'Envoyez-nous un texto',
     copy: 'Copier',
     copied: 'Copié',
     talk: 'Parlons-en',
@@ -35,7 +34,7 @@ const text = defineCopy({
 })
 
 /**
- * The "Have a project in mind?" band at the foot of every page: email and WhatsApp (no contact
+ * The "Have a project in mind?" band at the foot of every page: email and text message (no contact
  * form, by choice). Owner, 2026-12-15: "be creative with that section". The heading's words rise
  * in as the band scrolls in, a black disc's ring of our services turns with the scroll, and a
  * giant outlined "Let's talk" drifts across the bottom ("Contact band" in globals.css). Motion
@@ -88,14 +87,9 @@ export function ContactSection({ tone }: { tone: SectionTone }) {
                 <Mail className='h-5 w-5' aria-hidden /> {t.email}
               </Sweep>
             </a>
-            <a
-              href={SITE.whatsappHref}
-              target='_blank'
-              rel='noopener noreferrer'
-              className={buttonStyles('outline')}
-            >
+            <a href={SITE.smsHref} className={buttonStyles('outline')}>
               <Sweep>
-                <WhatsAppIcon className='h-5 w-5' /> {t.whatsapp}
+                <MessageSquareText className='h-5 w-5' aria-hidden /> {t.sms}
               </Sweep>
             </a>
           </div>
