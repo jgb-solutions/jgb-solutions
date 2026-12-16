@@ -266,7 +266,6 @@ export function SignalProducts() {
                     } as CSSProperties
                   }
                   aria-hidden={!isActive}
-                  inert={!isActive || undefined}
                   data-hidden={hidden || undefined}
                   data-active={isActive || undefined}
                 >
