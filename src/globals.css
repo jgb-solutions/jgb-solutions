@@ -134,6 +134,11 @@
     clip-path: inset(0 calc((1 - var(--hero-wipe)) * 100%) 0 0);
   }
 
+  /* The outline button's orange-hero layer, uncovered right to left */
+  .hero-work-fill {
+    clip-path: inset(0 0 0 calc((1 - var(--hero-wipe)) * 100%));
+  }
+
   .hero-cycle[data-tone='light'] {
     --hero-fg: var(--color-ink);
     --hero-accent: var(--color-ink);
