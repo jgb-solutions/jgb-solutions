@@ -209,7 +209,9 @@ export function StudioProducts() {
             <li
               key={product.slug}
               className='studio-deck-card sticky'
-              style={{ '--i': index, top: `calc(5.5rem + ${index} * 1.25rem)` } as CSSProperties}
+              style={
+                { '--i': String(index), top: `calc(5.5rem + ${index} * 1.25rem)` } as CSSProperties
+              }
             >
               <DeckCard product={product} visit={t.visit(product.title)} />
             </li>
