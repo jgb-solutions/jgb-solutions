@@ -53,9 +53,9 @@ function Home() {
         <SignalServices />
         <WaveSeam from='ink' to='brand' />
         <SignalProducts />
-        <WaveSeam from='brand' to='ink' />
+        <WaveSeam from='brand' to='linen' />
         <SignalWork />
-        <WaveSeam from='ink' to='brand' />
+        <WaveSeam from='linen' to='brand' />
         <SignalProcess />
         <WaveSeam from='brand' to='ink' />
         <SignalApps />
