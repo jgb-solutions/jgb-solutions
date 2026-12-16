@@ -1,12 +1,12 @@
 import { HeadContent, Link, Outlet, Scripts, createRootRoute } from '@tanstack/react-router'
 // The fonts the first screen needs (headings, body text): preloaded so text doesn't reflow
-import interRegular from '@fontsource/inter/files/inter-latin-400-normal.woff2?url'
+import lexendRegular from '@fontsource/lexend/files/lexend-latin-400-normal.woff2?url'
 import sairaExtraBold from '@fontsource/saira/files/saira-latin-800-normal.woff2?url'
 import type { ReactNode } from 'react'
 import '@/globals.css'
-import '@fontsource/inter/400.css'
-import '@fontsource/inter/500.css'
-import '@fontsource/inter/600.css'
+import '@fontsource/lexend/400.css'
+import '@fontsource/lexend/500.css'
+import '@fontsource/lexend/600.css'
 import '@fontsource/saira/600.css'
 import '@fontsource/saira/700.css'
 import '@fontsource/saira/800.css'
@@ -75,7 +75,7 @@ export const Route = createRootRoute({
       }),
     ],
     links: [
-      ...[sairaExtraBold, interRegular].map(href => ({
+      ...[sairaExtraBold, lexendRegular].map(href => ({
         rel: 'preload',
         as: 'font',
         type: 'font/woff2',
