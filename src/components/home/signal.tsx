@@ -55,9 +55,9 @@ const bandClasses: Record<Band, string> = {
   brand: 'bg-brand text-ink',
 }
 
-/** Secondary text on each band: muted-paper on black (8.7:1), 80% black on orange (6.6:1). */
+/** Secondary text on each band: 80% white on black (12.7:1; owner found muted-paper too dim), 80% black on orange (6.6:1). */
 const softText: Record<Band, string> = {
-  ink: 'text-muted-paper',
+  ink: 'text-paper/80',
   brand: 'text-ink/80',
 }
 
@@ -160,14 +160,14 @@ export function SignalServices() {
                     aria-hidden
                   />
                   <div className='col-span-3 flex flex-col gap-3 md:col-span-1'>
-                    <p className='leading-relaxed text-muted-paper transition-colors group-hover:text-ink group-focus-visible:text-ink'>
+                    <p className='leading-relaxed text-paper/80 transition-colors group-hover:text-ink group-focus-visible:text-ink'>
                       {service.description}
                     </p>
                     <ul className='flex flex-wrap gap-2'>
                       {service.offerings.slice(0, 3).map(offering => (
                         <li
                           key={offering}
-                          className='border border-ink-line px-2.5 py-1 text-xs text-paper/85 transition-colors group-hover:border-ink/30 group-hover:text-ink group-focus-visible:border-ink/30 group-focus-visible:text-ink'
+                          className='border border-paper/25 px-2.5 py-1 text-xs text-paper transition-colors group-hover:border-ink/30 group-hover:text-ink group-focus-visible:border-ink/30 group-focus-visible:text-ink'
                         >
                           {offering}
                         </li>
@@ -338,7 +338,7 @@ function ProductSlide({
         />
       </div>
       <div className='flex flex-col gap-2.5 p-5 md:p-6 lg:justify-center lg:p-8'>
-        <p className='font-mono text-[11px] uppercase tracking-[0.2em] text-muted-paper'>
+        <p className='font-mono text-[11px] uppercase tracking-[0.2em] text-paper/80'>
           {product.category}
         </p>
         <h3 className='font-display text-2xl font-bold md:text-3xl'>
@@ -350,9 +350,7 @@ function ProductSlide({
             product.title
           )}
         </h3>
-        <p className='line-clamp-3 text-sm leading-relaxed text-muted-paper'>
-          {product.description}
-        </p>
+        <p className='line-clamp-3 text-sm leading-relaxed text-paper/80'>{product.description}</p>
         {product.url && (
           <a
             href={product.url}
@@ -434,7 +432,7 @@ export function SignalWork() {
                     <h3 className='font-display text-2xl font-bold group-hover:text-brand md:text-3xl'>
                       {project.title}
                     </h3>
-                    <p className='shrink-0 font-mono text-sm text-muted-paper'>
+                    <p className='shrink-0 font-mono text-sm text-paper/80'>
                       {[project.category, project.year].filter(Boolean).join(' · ')}
                     </p>
                   </div>
@@ -446,7 +444,7 @@ export function SignalWork() {
         {/* Hidden by globals.css while the row is pinned (it needs no controls then) */}
         <Container className='signal-work-nav'>
           <div className='flex items-center justify-between gap-4'>
-            <p className='text-sm text-muted-paper'>{c.swipe}</p>
+            <p className='text-sm text-paper/80'>{c.swipe}</p>
             <div className='flex gap-2'>
               <button
                 type='button'
@@ -559,7 +557,7 @@ export function SignalApps() {
             </li>
           ))}
         </ul>
-        <PlayTrademark className='text-xs text-muted-paper' />
+        <PlayTrademark className='text-xs text-paper/80' />
       </Container>
     </section>
   )
@@ -617,7 +615,7 @@ function AppCard({
             </a>
           )}
         </h3>
-        <p className='text-sm leading-relaxed text-balance text-muted-paper'>{tagline}</p>
+        <p className='text-sm leading-relaxed text-balance text-paper/80'>{tagline}</p>
       </div>
       <a
         href={playUrl}
