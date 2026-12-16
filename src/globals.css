@@ -124,6 +124,8 @@
     --hero-fg: var(--color-paper);
     --hero-accent: var(--color-brand);
     --hero-on-accent: var(--color-ink);
+    --hero-button: var(--color-brand);
+    --hero-button-label: var(--color-ink);
     color: var(--hero-fg);
   }
 

@@ -95,6 +95,25 @@ export function colourMix(t: number) {
 }
 
 /**
+ * The main hero button, the hero's colours inverted: orange with black text on the black hero,
+ * black with white text on the orange one. Its background fades along with the hero's turn
+ * (owner, 2026-12-15: the button colours "need to transition greatly"), and its label switches
+ * where both labels give the same contrast; the frames that would land in between are skipped,
+ * as for the hero text, so the label keeps 4.5:1 on the button at every frame.
+ */
+const BUTTON_WHITE_MIN = 1 - WHITE_MAX_MIX
+const BUTTON_BLACK_MAX = 1 - BLACK_MIN_MIX
+export function buttonColours(mix: number) {
+  let m = mix
+  if (m > BUTTON_BLACK_MAX && m < BUTTON_WHITE_MIN)
+    m = m < (BUTTON_BLACK_MAX + BUTTON_WHITE_MIN) / 2 ? BUTTON_BLACK_MAX : BUTTON_WHITE_MIN
+  return {
+    background: mixColour(ORANGE, INK, m).map(Math.round),
+    label: m >= BUTTON_WHITE_MIN ? ('paper' as const) : ('ink' as const),
+  }
+}
+
+/**
  * How visible the waves and glow are at a given mix: full on plain black or orange, none at the
  * switch. Each side fades over its whole way to the switch, since the background gets closer to
  * the text colour all the way there; on orange they come in late, once it is nearly full.
@@ -166,6 +185,9 @@ export function HeroCycle({
       const light = mix >= SWITCH
 
       section.dataset.tone = light ? 'light' : 'dark'
+      const button = buttonColours(mix)
+      section.style.setProperty('--hero-button', `rgb(${button.background.join(', ')})`)
+      section.style.setProperty('--hero-button-label', `var(--color-${button.label})`)
       flood.style.opacity = String(mix)
       warmGlow.style.opacity = String(light ? 0 : strength)
       darkGlow.style.opacity = String(light ? strength : 0)

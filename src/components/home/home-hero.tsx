@@ -3,7 +3,6 @@ import { Link } from '@tanstack/react-router'
 import { ArrowRight, Pause, Play } from 'lucide-react'
 import { HeroCycle } from '@/components/home/hero-cycle'
 import { Container, SectionLabel, buttonStyles } from '@/components/site/section'
-import { cn } from '@/lib/utils'
 import { SITE } from '@/lib/constants'
 import { defineCopy, useLocale } from '@/lib/i18n'
 import { offeredServices } from '@/lib/services'
@@ -40,13 +39,6 @@ const copy = defineCopy({
  * waves and back (`HeroCycle`); `data-tone` switches the text colours (`.hero-cycle` in
  * globals.css) at the point where both stay readable.
  */
-/**
- * The buttons cross-fade with the hero's black/orange turn (owner, 2026-12-15: the colours
- * "need to transition greatly … it's rough"), instead of Tailwind's 150 ms snap; hover and focus
- * stay quick.
- */
-const toneFade =
-  'duration-1000 ease-in-out hover:duration-150 focus-visible:duration-150 motion-reduce:transition-none'
 
 export function HomeHero() {
   const locale = useLocale()
@@ -80,15 +72,22 @@ export function HomeHero() {
               href='#contact'
               className={buttonStyles(
                 'brand',
-                cn(
-                  'bg-(--hero-accent) text-(--hero-on-accent) hover:bg-paper hover:text-ink',
-                  toneFade
-                )
+                // Colours set each frame by HeroCycle (buttonColours): no CSS fade, which would
+                // pass through a grey where the label can't be read
+                'bg-(--hero-button) text-(--hero-button-label) transition-none hover:bg-paper hover:text-ink'
               )}
             >
               {t.start} <ArrowRight className='h-4 w-4' />
             </a>
-            <Link to='/projects' className={buttonStyles('outline', toneFade)}>
+            <Link
+              to='/projects'
+              // The label switches with the hero text (readable at every frame); only the
+              // border fades
+              className={buttonStyles(
+                'outline',
+                'border-(--hero-fg) transition-[border-color,background-color] duration-1000 hover:duration-150 motion-reduce:transition-none'
+              )}
+            >
               {t.work}
             </Link>
           </div>
