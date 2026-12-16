@@ -14,7 +14,7 @@
   --color-paper: #ffffff;
   --color-mist: #f4f4f3;
   --color-muted-ink: #5b5f63;
-  --color-muted-paper: #a3a7ab;
+  --color-muted-paper: #c8ccd0; /* lighter since 2026-12-15 (owner: "a little bit whiter on black for my reading"), was #a3a7ab */
 
   --font-sans: 'Lexend', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Saira', 'Lexend', ui-sans-serif, system-ui, sans-serif;

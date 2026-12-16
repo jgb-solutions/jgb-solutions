@@ -77,7 +77,7 @@ export function ContactSection({ tone }: { tone: SectionTone }) {
           <p
             className={cn(
               'max-w-xl text-lg leading-relaxed md:text-xl',
-              onBrand ? 'text-ink/85' : 'text-paper/80'
+              onBrand ? 'text-ink/85' : 'text-paper/90'
             )}
           >
             {t.text}
