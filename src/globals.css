@@ -453,7 +453,7 @@
         .signal-work-track {
           animation: signal-work-slide linear both;
           animation-timeline: --signal-work;
-          animation-range: contain 5% contain 95%;
+          animation-range: contain 12% contain 92%;
         }
       }
     }

@@ -444,25 +444,28 @@ export function SignalWork() {
             ))}
           </ul>
         </div>
-        <Container className='signal-work-nav flex items-center justify-between gap-4'>
-          <p className='text-sm text-muted-paper'>{c.swipe}</p>
-          <div className='flex gap-2'>
-            <button
-              type='button'
-              onClick={() => step(-1)}
-              aria-label={c.previousProject}
-              className='flex h-12 w-12 items-center justify-center bg-paper text-ink transition-colors hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand'
-            >
-              <ArrowLeft className='h-5 w-5' aria-hidden />
-            </button>
-            <button
-              type='button'
-              onClick={() => step(1)}
-              aria-label={c.nextProject}
-              className='flex h-12 w-12 items-center justify-center bg-paper text-ink transition-colors hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand'
-            >
-              <ArrowRight className='h-5 w-5' aria-hidden />
-            </button>
+        {/* Hidden by globals.css while the row is pinned (it needs no controls then) */}
+        <Container className='signal-work-nav'>
+          <div className='flex items-center justify-between gap-4'>
+            <p className='text-sm text-muted-paper'>{c.swipe}</p>
+            <div className='flex gap-2'>
+              <button
+                type='button'
+                onClick={() => step(-1)}
+                aria-label={c.previousProject}
+                className='flex h-12 w-12 items-center justify-center bg-paper text-ink transition-colors hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand'
+              >
+                <ArrowLeft className='h-5 w-5' aria-hidden />
+              </button>
+              <button
+                type='button'
+                onClick={() => step(1)}
+                aria-label={c.nextProject}
+                className='flex h-12 w-12 items-center justify-center bg-paper text-ink transition-colors hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand'
+              >
+                <ArrowRight className='h-5 w-5' aria-hidden />
+              </button>
+            </div>
           </div>
         </Container>
       </div>
