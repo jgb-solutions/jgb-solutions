@@ -424,3 +424,5 @@ export function HomeInsights({ tone }: { tone: SectionTone }) {
     </Section>
   )
 }
+
+export { copy as homeCopy }

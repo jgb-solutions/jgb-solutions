@@ -1,16 +1,15 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { HomeHero } from '@/components/home/home-hero'
 import {
-  HomeApps,
-  HomeInsights,
-  HomeProducts,
-  HomeServices,
-  HomeWork,
-} from '@/components/home/home-sections'
-import { ProcessSection } from '@/components/site/process-section'
+  StudioApps,
+  StudioProcess,
+  StudioProducts,
+  StudioServices,
+  StudioTicker,
+  StudioWork,
+} from '@/components/home/studio'
 import { SiteFooter } from '@/components/site/site-footer'
 import { SiteHeader } from '@/components/site/site-header'
-import { FEATURES } from '@/lib/features'
 import { defineCopy } from '@/lib/i18n'
 import { appCategory, playApps } from '@/lib/app-stores'
 import { createPageSEO, playAppsJsonLd, websiteJsonLd } from '@/lib/seo'
@@ -49,13 +48,14 @@ function Home() {
     <div className='flex min-h-screen flex-col'>
       <SiteHeader />
       <main id='main' className='flex-1'>
-        <HomeHero tone='brand' />
-        <HomeServices tone='paper' />
-        <HomeProducts tone='ink' />
-        <HomeWork tone='paper' />
-        <ProcessSection tone='mist' />
-        <HomeApps tone='ink' />
-        {FEATURES.blog && <HomeInsights tone='paper' />}
+        <HomeHero />
+        {/* Homepage option 2, "Studio": a light, editorial studio after the black-and-orange hero */}
+        <StudioTicker />
+        <StudioServices />
+        <StudioProducts />
+        <StudioWork />
+        <StudioProcess />
+        <StudioApps />
       </main>
       <SiteFooter />
     </div>

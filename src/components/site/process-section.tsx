@@ -75,3 +75,5 @@ export function ProcessSection({ tone }: { tone: SectionTone }) {
     </Section>
   )
 }
+
+export { copy as processCopy }
