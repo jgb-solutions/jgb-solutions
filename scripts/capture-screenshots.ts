@@ -66,6 +66,13 @@ async function capture(page: Page, base: string, shot: Shot, file: string) {
           : document.querySelector(target)?.scrollIntoView({ block: 'start' }),
       shot.scrollTo
     )
+  // Images that fall back to another source (when a resizing proxy refuses this machine) arrive late:
+  // wait until every image has loaded or failed, up to 15 s, before the shot.
+  await page
+    .waitForFunction(() => [...document.images].every(image => image.complete), undefined, {
+      timeout: 15_000,
+    })
+    .catch(() => undefined)
   await page.waitForTimeout(shot.wait ?? 1200)
   await page.screenshot({ path: file, type: 'jpeg', quality: QUALITY })
 }
