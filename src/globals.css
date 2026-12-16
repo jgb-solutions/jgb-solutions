@@ -199,3 +199,310 @@
     transform: translate3d(-12rem, 10rem, 0) scale(1.15);
   }
 }
+
+/*
+ * Pointer tilt for cards (useTilt in components/home/tilt.tsx sets the variables). No tilt for
+ * touch or for anyone who asked for less motion.
+ */
+@layer components {
+  .tilt {
+    position: relative;
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.25s ease-out;
+    will-change: transform;
+  }
+
+  .tilt-glare {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      circle at var(--gx, 50%) var(--gy, 50%),
+      rgb(255 255 255 / 0.14),
+      transparent 55%
+    );
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .tilt:hover .tilt-glare {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tilt {
+      transform: none;
+      transition: none;
+    }
+  }
+}
+
+/*
+ * Homepage option 1, "Signal" (components/home/signal.tsx). Below the hero, motion follows the
+ * scroll through CSS scroll-driven animations, so nothing moves on its own; without them, or with
+ * reduced motion, the page is the same, still.
+ */
+@layer components {
+  /* Service rows: the orange floods in from the left on hover or keyboard focus */
+  .signal-row {
+    transition: color 0.3s;
+  }
+
+  .signal-row::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-brand);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .signal-row:hover,
+  .signal-row:focus-visible {
+    color: var(--color-ink);
+  }
+
+  .signal-row:hover::before,
+  .signal-row:focus-visible::before {
+    transform: scaleX(1);
+  }
+
+  .signal-row:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  /* The product carousel: the active card in front, the others turned away behind it */
+  .signal-stage {
+    perspective: 1400px;
+  }
+
+  .signal-slide {
+    transform: translateX(calc(-50% + var(--offset) * 58%)) translateZ(calc(var(--depth) * -220px))
+      rotateY(calc(var(--offset) * -28deg));
+    opacity: calc(1 - var(--depth) * 0.3);
+    z-index: calc(10 - var(--depth));
+    transition:
+      transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.5s;
+  }
+
+  .signal-slide[data-hidden] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Client work: a row you swipe, or a pinned row that slides as you scroll (below) */
+  .signal-work {
+    --pad: 1.5rem;
+    --card: min(82vw, 40rem);
+  }
+
+  .signal-work-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--pad);
+    scrollbar-width: none;
+  }
+
+  .signal-work-track {
+    display: flex;
+    gap: 1.5rem;
+    width: max-content;
+    padding-inline: var(--pad);
+  }
+
+  .signal-work-card {
+    width: var(--card);
+    scroll-snap-align: start;
+  }
+
+  @media (width >= 48rem) {
+    .signal-work {
+      --pad: 2.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .signal-slide {
+      transition: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .signal-reveal {
+        animation: signal-reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 90%;
+      }
+
+      .signal-wave-front {
+        animation: signal-wave-front linear both;
+        animation-timeline: view();
+      }
+
+      .signal-wave-back {
+        animation: signal-wave-back linear both;
+        animation-timeline: view();
+      }
+
+      .signal-float {
+        animation: signal-float linear both;
+        animation-timeline: view();
+      }
+
+      .signal-process {
+        view-timeline-name: --signal-process;
+      }
+
+      .signal-process-line {
+        transform-origin: top;
+        animation: signal-draw-y linear both;
+        animation-timeline: --signal-process;
+        animation-range: cover 25% cover 60%;
+      }
+
+      .signal-step,
+      .signal-step-dot {
+        animation: signal-reveal linear both;
+        animation-timeline: --signal-process;
+      }
+
+      .signal-step-dot {
+        animation-name: signal-pop;
+      }
+
+      .signal-step:nth-child(3),
+      .signal-step:nth-child(3) .signal-step-dot {
+        animation-range: cover 22% cover 32%;
+      }
+
+      .signal-step:nth-child(4),
+      .signal-step:nth-child(4) .signal-step-dot {
+        animation-range: cover 31% cover 41%;
+      }
+
+      .signal-step:nth-child(5),
+      .signal-step:nth-child(5) .signal-step-dot {
+        animation-range: cover 40% cover 50%;
+      }
+
+      .signal-step:nth-child(6),
+      .signal-step:nth-child(6) .signal-step-dot {
+        animation-range: cover 49% cover 59%;
+      }
+
+      @media (width >= 64rem) {
+        .signal-process-line {
+          transform-origin: left;
+          animation-name: signal-draw-x;
+        }
+
+        /* Pinned client work: the section is tall, its content sticks and the row slides */
+        .signal-work {
+          --pad: 2.5rem;
+          --card: min(44vw, calc((100vh - 27rem) * 1.6));
+          height: calc(100vh + var(--count) * 40vh);
+          view-timeline-name: --signal-work;
+        }
+
+        .signal-work-sticky {
+          position: sticky;
+          top: 0;
+          height: 100vh;
+          padding-block: 3rem;
+          overflow: hidden;
+        }
+
+        .signal-work-viewport {
+          overflow: visible;
+          scroll-snap-type: none;
+        }
+
+        .signal-work-track {
+          animation: signal-work-slide linear both;
+          animation-timeline: --signal-work;
+          animation-range: contain 5% contain 95%;
+        }
+      }
+    }
+  }
+}
+
+@keyframes signal-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 3rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes signal-pop {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes signal-wave-front {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-30%, 0, 0);
+  }
+}
+
+@keyframes signal-wave-back {
+  from {
+    transform: translate3d(-30%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes signal-float {
+  from {
+    transform: translate3d(0, calc(var(--lift) * 2.5rem), 0);
+  }
+  to {
+    transform: translate3d(0, calc(var(--lift) * -2.5rem), 0);
+  }
+}
+
+@keyframes signal-draw-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes signal-draw-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes signal-work-slide {
+  to {
+    transform: translate3d(
+      calc(-1 * (var(--count) * (var(--card) + 1.5rem) - 1.5rem + 2 * var(--pad) - 100vw)),
+      0,
+      0
+    );
+  }
+}

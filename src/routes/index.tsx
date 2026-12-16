@@ -1,16 +1,15 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { HomeHero } from '@/components/home/home-hero'
 import {
-  HomeApps,
-  HomeInsights,
-  HomeProducts,
-  HomeServices,
-  HomeWork,
-} from '@/components/home/home-sections'
-import { ProcessSection } from '@/components/site/process-section'
+  SignalApps,
+  SignalProcess,
+  SignalProducts,
+  SignalServices,
+  SignalWork,
+  WaveSeam,
+} from '@/components/home/signal'
 import { SiteFooter } from '@/components/site/site-footer'
 import { SiteHeader } from '@/components/site/site-header'
-import { FEATURES } from '@/lib/features'
 import { defineCopy } from '@/lib/i18n'
 import { appCategory, playApps } from '@/lib/app-stores'
 import { createPageSEO, playAppsJsonLd, websiteJsonLd } from '@/lib/seo'
@@ -50,12 +49,17 @@ function Home() {
       <SiteHeader />
       <main id='main' className='flex-1'>
         <HomeHero />
-        <HomeServices tone='paper' />
-        <HomeProducts tone='ink' />
-        <HomeWork tone='paper' />
-        <ProcessSection tone='mist' />
-        <HomeApps tone='ink' />
-        {FEATURES.blog && <HomeInsights tone='paper' />}
+        {/* Homepage option 1, "Signal": black and orange bands joined by drifting waves */}
+        <SignalServices />
+        <WaveSeam from='ink' to='brand' />
+        <SignalProducts />
+        <WaveSeam from='brand' to='ink' />
+        <SignalWork />
+        <WaveSeam from='ink' to='brand' />
+        <SignalProcess />
+        <WaveSeam from='brand' to='ink' />
+        <SignalApps />
+        <WaveSeam from='ink' to='brand' />
       </main>
       <SiteFooter />
     </div>
