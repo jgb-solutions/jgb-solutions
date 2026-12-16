@@ -21,6 +21,8 @@ export type Shot = {
 
 export type Project = {
   base: string
+  /** One of our own products: the capture may present itself as Chrome (see capture-screenshots.ts). */
+  ownSite?: boolean
   locale?: string
   colorScheme?: 'light' | 'dark'
   shots: Array<Shot>
@@ -32,6 +34,7 @@ const PARAGRAPH =
 /** The order of these entries doesn't matter; each project is captured on its own. */
 export const screenshotPages: Record<string, Project> = {
   'on-air': {
+    ownSite: true,
     base: 'https://on-air.jgb.solutions',
     shots: [
       { path: '/' },
@@ -44,6 +47,7 @@ export const screenshotPages: Record<string, Project> = {
     ],
   },
   'jgb-tools': {
+    ownSite: true,
     base: 'https://tools.jgb.solutions',
     shots: [
       { path: '/' },
@@ -83,6 +87,7 @@ export const screenshotPages: Record<string, Project> = {
     ],
   },
   'top-facts': {
+    ownSite: true,
     base: 'https://top-facts.jgb.solutions',
     shots: [
       { path: '/' },
@@ -95,6 +100,7 @@ export const screenshotPages: Record<string, Project> = {
     ],
   },
   emojiverse: {
+    ownSite: true,
     base: 'https://emojiverse.jgb.solutions',
     shots: [
       { path: '/' },

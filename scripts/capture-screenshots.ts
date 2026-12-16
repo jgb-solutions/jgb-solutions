@@ -69,21 +69,23 @@ async function capture(page: Page, base: string, shot: Shot, file: string) {
 }
 
 const browser = await chromium.launch()
+
+async function chromeUserAgent() {
+  const page = await browser.newPage()
+  const agent = await page.evaluate(() => navigator.userAgent)
+  await page.close()
+  return agent.replace('HeadlessChrome', 'Chrome')
+}
 try {
   for (const [slug, project] of projects) {
     const dir = join(root, OUT, slug)
     await mkdir(dir, { recursive: true })
     const context = await browser.newContext({
       viewport: VIEWPORT,
-      // Our sites turn away "HeadlessChrome" as a crawler on some pages: look like the browser it is
-      userAgent: (
-        await browser.newPage().then(async p => {
-          const ua = await p.evaluate(() => navigator.userAgent)
-          await p.close()
-          return ua
-        })
-      ).replace('HeadlessChrome', 'Chrome'),
       deviceScaleFactor: SCALE,
+      // Some of our own sites turn away "HeadlessChrome" as a crawler; for those only (`ownSite`),
+      // the capture says Chrome. Client and third-party sites get the default, and a block is reported.
+      ...(project.ownSite ? { userAgent: await chromeUserAgent() } : {}),
       locale: project.locale ?? 'en-CA',
       colorScheme: project.colorScheme ?? 'light',
     })
