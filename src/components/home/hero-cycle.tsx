@@ -82,35 +82,23 @@ export const SWITCH = (WHITE_MAX_MIX + BLACK_MIN_MIX) / 2
 const smooth = (t: number) => t * t * (3 - 2 * t)
 const clamp01 = (t: number) => Math.min(Math.max(t, 0), 1)
 
-/** Orange share of the hero at time `t` (seconds), never inside the unreadable gap. */
-export function colourMix(t: number) {
+/**
+ * How far the hero has turned to orange at time `t` (seconds): 0 on black, 1 on orange, an eased
+ * glide between them. The main hero button's fill sweeps across by this much.
+ */
+export function turnProgress(t: number) {
   const s = ((t % CYCLE) + CYCLE) % CYCLE
-  let mix: number
-  if (s < HOLD) mix = 0
-  else if (s < HOLD + TURN) mix = smooth((s - HOLD) / TURN)
-  else if (s < 2 * HOLD + TURN) mix = 1
-  else mix = 1 - smooth((s - 2 * HOLD - TURN) / TURN)
-  if (mix > WHITE_MAX_MIX && mix < BLACK_MIN_MIX) mix = mix < SWITCH ? WHITE_MAX_MIX : BLACK_MIN_MIX
-  return mix
+  if (s < HOLD) return 0
+  if (s < HOLD + TURN) return smooth((s - HOLD) / TURN)
+  if (s < 2 * HOLD + TURN) return 1
+  return 1 - smooth((s - 2 * HOLD - TURN) / TURN)
 }
 
-/**
- * The main hero button, the hero's colours inverted: orange with black text on the black hero,
- * black with white text on the orange one. Its background fades along with the hero's turn
- * (owner, 2026-12-15: the button colours "need to transition greatly"), and its label switches
- * where both labels give the same contrast; the frames that would land in between are skipped,
- * as for the hero text, so the label keeps 4.5:1 on the button at every frame.
- */
-const BUTTON_WHITE_MIN = 1 - WHITE_MAX_MIX
-const BUTTON_BLACK_MAX = 1 - BLACK_MIN_MIX
-export function buttonColours(mix: number) {
-  let m = mix
-  if (m > BUTTON_BLACK_MAX && m < BUTTON_WHITE_MIN)
-    m = m < (BUTTON_BLACK_MAX + BUTTON_WHITE_MIN) / 2 ? BUTTON_BLACK_MAX : BUTTON_WHITE_MIN
-  return {
-    background: mixColour(ORANGE, INK, m).map(Math.round),
-    label: m >= BUTTON_WHITE_MIN ? ('paper' as const) : ('ink' as const),
-  }
+/** Orange share of the hero at time `t` (seconds), never inside the unreadable gap. */
+export function colourMix(t: number) {
+  let mix = turnProgress(t)
+  if (mix > WHITE_MAX_MIX && mix < BLACK_MIN_MIX) mix = mix < SWITCH ? WHITE_MAX_MIX : BLACK_MIN_MIX
+  return mix
 }
 
 /**
@@ -185,9 +173,7 @@ export function HeroCycle({
       const light = mix >= SWITCH
 
       section.dataset.tone = light ? 'light' : 'dark'
-      const button = buttonColours(mix)
-      section.style.setProperty('--hero-button', `rgb(${button.background.join(', ')})`)
-      section.style.setProperty('--hero-button-label', `var(--color-${button.label})`)
+      section.style.setProperty('--hero-wipe', String(still ? 0 : turnProgress(clock)))
       flood.style.opacity = String(mix)
       warmGlow.style.opacity = String(light ? 0 : strength)
       darkGlow.style.opacity = String(light ? strength : 0)

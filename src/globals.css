@@ -125,9 +125,13 @@
     --hero-fg: var(--color-paper);
     --hero-accent: var(--color-brand);
     --hero-on-accent: var(--color-ink);
-    --hero-button: var(--color-brand);
-    --hero-button-label: var(--color-ink);
+    --hero-wipe: 0;
     color: var(--hero-fg);
+  }
+
+  /* The main button's black layer, uncovered left to right as the hero turns orange */
+  .hero-start-fill {
+    clip-path: inset(0 calc((1 - var(--hero-wipe)) * 100%) 0 0);
   }
 
   .hero-cycle[data-tone='light'] {

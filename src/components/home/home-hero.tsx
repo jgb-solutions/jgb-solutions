@@ -68,16 +68,26 @@ export function HomeHero() {
           </h1>
           <p className='max-w-xl text-lg leading-relaxed md:text-xl'>{t.intro}</p>
           <div className='flex flex-col gap-3 sm:flex-row'>
+            {/*
+              The hero's colours inverted: orange with black text on the black hero, black with
+              white text on the orange one. A black layer sweeps across as the hero turns (owner,
+              2026-12-15: the colours must move smoothly). Every point of the button is one pair
+              or the other, never a blend, so the label keeps 4.5:1 at every frame.
+            */}
             <a
               href='#contact'
               className={buttonStyles(
                 'brand',
-                // Colours set each frame by HeroCycle (buttonColours): no CSS fade, which would
-                // pass through a grey where the label can't be read
-                'bg-(--hero-button) text-(--hero-button-label) transition-none hover:bg-paper hover:text-ink'
+                'group/start relative isolate overflow-hidden hover:bg-paper hover:text-ink'
               )}
             >
               {t.start} <ArrowRight className='h-4 w-4' />
+              <span
+                aria-hidden
+                className='hero-start-fill absolute inset-0 flex items-center justify-center gap-2 bg-ink text-paper group-hover/start:hidden'
+              >
+                {t.start} <ArrowRight className='h-4 w-4' />
+              </span>
             </a>
             <Link
               to='/projects'
