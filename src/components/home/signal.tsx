@@ -393,7 +393,7 @@ export function SignalWork() {
       className={cn(bandClasses.ink, 'signal-work')}
       style={{ '--count': String(work.length) } as CSSProperties}
     >
-      <div className='signal-work-sticky flex flex-col justify-center gap-10 py-20 md:py-28'>
+      <div className='signal-work-sticky flex flex-col justify-center gap-10 py-20 md:py-24 lg:justify-start lg:gap-8 lg:pt-28 lg:pb-10'>
         <Container>
           <Heading
             band='ink'
@@ -412,8 +412,12 @@ export function SignalWork() {
         </Container>
         <div className='signal-work-viewport' ref={viewport}>
           <ul className='signal-work-track'>
-            {work.map(project => (
-              <li key={project.slug} className='signal-work-card'>
+            {work.map((project, index) => (
+              <li
+                key={project.slug}
+                className='signal-work-card'
+                style={{ '--i': String(index) } as CSSProperties}
+              >
                 <Link
                   to='/projects/$slug'
                   params={{ slug: project.slug }}
@@ -425,7 +429,7 @@ export function SignalWork() {
                       sizes='(min-width: 1024px) 52vw, 82vw'
                       alt={t.website(project.title)}
                       loading='lazy'
-                      className='h-full w-full object-cover object-top transition-transform duration-700 motion-safe:group-hover:scale-105'
+                      className='signal-work-shot h-full w-full object-cover object-top'
                     />
                   </div>
                   <div className='flex items-baseline justify-between gap-4'>
@@ -441,6 +445,12 @@ export function SignalWork() {
             ))}
           </ul>
         </div>
+        {/* Shown by globals.css only while the row is pinned: fills as the projects pass */}
+        <Container>
+          <div className='signal-work-progress' aria-hidden>
+            <span />
+          </div>
+        </Container>
         {/* Hidden by globals.css while the row is pinned (it needs no controls then) */}
         <Container className='signal-work-nav'>
           <div className='flex items-center justify-between gap-4'>
