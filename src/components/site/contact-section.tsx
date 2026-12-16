@@ -19,6 +19,7 @@ const text = defineCopy({
     copy: 'Copy',
     copied: 'Copied',
     talk: 'Let’s talk',
+    talkEmail: 'Let’s talk by email',
   },
   fr: {
     title: 'Un projet en tête ?',
@@ -29,6 +30,7 @@ const text = defineCopy({
     copy: 'Copier',
     copied: 'Copié',
     talk: 'Parlons-en',
+    talkEmail: 'Parlons-en par courriel',
   },
 })
 
@@ -95,7 +97,7 @@ export function ContactSection({ tone }: { tone: SectionTone }) {
           </div>
           <CopyEmail onBrand={onBrand} />
         </div>
-        <TalkDisc href={mailto} label={t.email} ring={services} onBrand={onBrand} />
+        <TalkDisc href={mailto} label={t.talkEmail} ring={services} onBrand={onBrand} />
       </Container>
 
       {/* A giant outlined "Let's talk" drifting across the foot of the band (decoration) */}
