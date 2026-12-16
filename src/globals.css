@@ -113,12 +113,26 @@
 }
 
 /*
- * The home hero's soft glow (orange on the black hero, owner 2026-12-15). It sits behind the service cards and drifts slowly; the
- * weaving lines over it are drawn by `HeroWaves` on a canvas. Only `transform` animates, so it
- * never shifts the layout. The hero's pause button stops it, and it stays still for anyone who
- * asked for less motion.
+ * The home hero, version C (owner, 2026-12-15): it turns from black to orange and back
+ * (`HeroCycle` sets the flood's opacity and `data-tone`). The tone switches the text colours at the
+ * point where white and black text are equally readable; the waves and glows fade out around it.
+ * The glows drift with `transform` only; the pause button stops them, and they stay still for
+ * anyone who asked for less motion.
  */
 @layer components {
+  .hero-cycle {
+    --hero-fg: var(--color-paper);
+    --hero-accent: var(--color-brand);
+    --hero-on-accent: var(--color-ink);
+    color: var(--hero-fg);
+  }
+
+  .hero-cycle[data-tone='light'] {
+    --hero-fg: var(--color-ink);
+    --hero-accent: var(--color-ink);
+    --hero-on-accent: var(--color-paper);
+  }
+
   .hero-backdrop {
     position: absolute;
     inset: 0;
@@ -127,6 +141,15 @@
     pointer-events: none;
   }
 
+  .hero-flood {
+    position: absolute;
+    inset: 0;
+    background: var(--color-brand);
+    opacity: 0;
+    will-change: opacity;
+  }
+
+  /* Behind the service cards: orange on the black hero, dark on the orange one */
   .hero-glow {
     position: absolute;
     width: 62rem;
@@ -140,8 +163,12 @@
       rgb(247 150 29 / 0.16) 55%,
       transparent
     );
-    will-change: transform;
+    will-change: transform, opacity;
     animation: hero-drift 9s ease-in-out infinite alternate;
+  }
+
+  .hero-glow-dark {
+    background: radial-gradient(closest-side, rgb(5 7 8 / 0.3), rgb(5 7 8 / 0.12) 55%, transparent);
   }
 
   /* Phones and tablets stack the cards under the text: keep the glow down there too */

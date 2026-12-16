@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ArrowRight, Pause, Play } from 'lucide-react'
-import { HeroWaves } from '@/components/home/hero-waves'
+import { HeroCycle } from '@/components/home/hero-cycle'
 import { Container, SectionLabel, buttonStyles } from '@/components/site/section'
 import { SITE } from '@/lib/constants'
 import { defineCopy, useLocale } from '@/lib/i18n'
@@ -35,42 +35,53 @@ const copy = defineCopy({
 })
 
 /**
- * The home page's opening band: black, with three orange waves weaving across it (`HeroWaves`),
- * a soft orange glow (`.hero-backdrop` in globals.css) and the brand orange as the accent.
+ * The home page's opening band. It starts black with orange waves and turns to orange with black
+ * waves and back (`HeroCycle`); `data-tone` switches the text colours (`.hero-cycle` in
+ * globals.css) at the point where both stay readable.
  */
 export function HomeHero() {
   const locale = useLocale()
   const t = copy[locale]
   const [paused, setPaused] = useState(false)
+  const sectionRef = useRef<HTMLElement>(null)
 
   return (
-    <section className='relative isolate overflow-hidden bg-ink py-16 text-paper md:py-24'>
+    <section
+      ref={sectionRef}
+      data-tone='dark'
+      className='hero-cycle relative isolate overflow-hidden bg-ink py-16 md:py-24'
+    >
       <div className='hero-backdrop' data-paused={paused || undefined} aria-hidden>
-        <div className='hero-glow' />
-        <HeroWaves color='247, 150, 29' strength={0.45} paused={paused} />
+        <HeroCycle sectionRef={sectionRef} paused={paused} />
       </div>
 
       <Container className='grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16'>
         <div className='flex flex-col gap-7'>
-          <SectionLabel className='text-paper/85 opacity-100'>{t.label}</SectionLabel>
+          <SectionLabel className='opacity-100'>{t.label}</SectionLabel>
           <h1 className='font-display text-5xl font-extrabold leading-[0.98] tracking-tight text-balance sm:text-6xl lg:text-7xl'>
             {t.titleStart}{' '}
-            <span className='box-decoration-clone underline decoration-brand decoration-[0.12em] underline-offset-[0.12em]'>
+            <span className='box-decoration-clone underline decoration-(--hero-accent) decoration-[0.12em] underline-offset-[0.12em]'>
               {t.titleHighlight}
             </span>
-            <span className='text-brand'>.</span>
+            <span className='text-(--hero-accent)'>.</span>
           </h1>
-          <p className='max-w-xl text-lg leading-relaxed text-paper/85 md:text-xl'>{t.intro}</p>
+          <p className='max-w-xl text-lg leading-relaxed md:text-xl'>{t.intro}</p>
           <div className='flex flex-col gap-3 sm:flex-row'>
-            <a href='#contact' className={buttonStyles('brand', 'hover:bg-paper hover:text-ink')}>
+            <a
+              href='#contact'
+              className={buttonStyles(
+                'brand',
+                'bg-(--hero-accent) text-(--hero-on-accent) hover:bg-paper hover:text-ink'
+              )}
+            >
               {t.start} <ArrowRight className='h-4 w-4' />
             </a>
-            <Link to='/projects' className={buttonStyles('outline', 'hover:border-brand')}>
+            <Link to='/projects' className={buttonStyles('outline')}>
               {t.work}
             </Link>
           </div>
           {/* Each fact on one line: stacked on phones, in a row with dots from the sm width */}
-          <ul className='flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:gap-x-3 font-mono text-xs uppercase tracking-[0.15em] text-paper/80'>
+          <ul className='flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:gap-x-3 font-mono text-xs uppercase tracking-[0.15em]'>
             {t.facts.map((fact, i) => (
               <li key={fact} className='flex gap-3 whitespace-nowrap'>
                 {i > 0 && (
@@ -92,7 +103,7 @@ export function HomeHero() {
                 <Link
                   to='/services/$slug'
                   params={{ slug: service.slug }}
-                  className='group flex items-start gap-5 border border-ink-line bg-ink-soft/80 p-6 transition-colors hover:border-brand'
+                  className='group flex items-start gap-5 border border-ink-line bg-ink-soft p-6 text-paper transition-colors hover:border-brand'
                 >
                   <span className='flex h-12 w-12 shrink-0 items-center justify-center bg-brand text-ink'>
                     <Icon className='h-6 w-6' aria-hidden />
