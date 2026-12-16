@@ -199,3 +199,184 @@
     transform: translate3d(-12rem, 10rem, 0) scale(1.15);
   }
 }
+
+/*
+ * Pointer tilt for cards (useTilt in components/home/tilt.tsx sets the variables). No tilt for
+ * touch or for anyone who asked for less motion.
+ */
+@layer components {
+  .tilt {
+    position: relative;
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.25s ease-out;
+    will-change: transform;
+  }
+
+  .tilt-glare {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      circle at var(--gx, 50%) var(--gy, 50%),
+      rgb(255 255 255 / 0.14),
+      transparent 55%
+    );
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .tilt:hover .tilt-glare {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tilt {
+      transform: none;
+      transition: none;
+    }
+  }
+}
+
+/*
+ * Homepage option 2, "Studio" (components/home/studio.tsx). Motion follows the scroll through CSS
+ * scroll-driven animations, or the pointer; without them, or with reduced motion, the page is the
+ * same, still.
+ */
+@layer components {
+  .studio-outline {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--color-ink);
+  }
+
+  /* Bento cards: a soft orange light follows the pointer (kept light so grey text stays AA) */
+  .studio-spot::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      circle 18rem at var(--sx, 50%) var(--sy, 50%),
+      rgb(247 150 29 / 0.22),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+
+  .studio-spot:hover::before {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .studio-ticker {
+        animation: studio-ticker linear both;
+        animation-timeline: view();
+      }
+
+      /* Product deck: each card shrinks back as the next one slides over it */
+      #products ol {
+        view-timeline-name: --studio-deck;
+      }
+
+      .studio-deck {
+        transform-origin: top center;
+        animation: studio-deck-shrink linear both;
+        animation-timeline: --studio-deck;
+        animation-range: contain calc(var(--i) * 24%) contain calc(var(--i) * 24% + 28%);
+      }
+
+      .studio-deck-card:last-child .studio-deck {
+        animation: none;
+      }
+
+      /* Project shots drift inside their frames */
+      .studio-frame {
+        view-timeline-name: --studio-frame;
+      }
+
+      .studio-drift {
+        scale: 1.16;
+        animation: studio-drift linear both;
+        animation-timeline: --studio-frame;
+      }
+
+      .studio-steps {
+        view-timeline-name: --studio-steps;
+      }
+
+      .studio-steps-bar {
+        transform-origin: top;
+        animation: studio-fill linear both;
+        animation-timeline: --studio-steps;
+        animation-range: cover 20% cover 75%;
+      }
+
+      /* App ring: turns with the scroll while each icon stays upright */
+      #apps {
+        view-timeline-name: --studio-apps;
+      }
+
+      .studio-ring {
+        animation: studio-turn linear both;
+        animation-timeline: --studio-apps;
+      }
+
+      .studio-ring-icon {
+        animation: studio-turn-back linear both;
+        animation-timeline: --studio-apps;
+      }
+    }
+  }
+}
+
+@keyframes studio-ticker {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-33.33%, 0, 0);
+  }
+}
+
+@keyframes studio-deck-shrink {
+  to {
+    transform: scale(0.92);
+  }
+}
+
+@keyframes studio-drift {
+  from {
+    translate: 0 -7%;
+  }
+  to {
+    translate: 0 7%;
+  }
+}
+
+@keyframes studio-fill {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes studio-turn {
+  from {
+    transform: rotate(-60deg);
+  }
+  to {
+    transform: rotate(60deg);
+  }
+}
+
+@keyframes studio-turn-back {
+  from {
+    transform: rotate(60deg);
+  }
+  to {
+    transform: rotate(-60deg);
+  }
+}
