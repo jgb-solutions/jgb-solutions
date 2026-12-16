@@ -14,7 +14,8 @@ const contrast = (a: Array<number>, b: Array<number>) => {
 const ORANGE = [247, 150, 29]
 const INK = [5, 7, 8]
 const WHITE = [255, 255, 255]
-const mix = (a: Array<number>, b: Array<number>, t: number) => a.map((v, i) => v + ((b[i] ?? 0) - v) * t)
+const mix = (a: Array<number>, b: Array<number>, t: number) =>
+  a.map((v, i) => v + ((b[i] ?? 0) - v) * t)
 
 describe('hero colour cycle', () => {
   test('the text keeps 4.5:1 on the plain background at every frame of the cycle', () => {
