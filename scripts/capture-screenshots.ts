@@ -25,6 +25,8 @@ const OUT = 'public/assets/images/projects'
 const VIEWPORT = { width: 1280, height: 960 }
 const SCALE = 1.25
 const QUALITY = 82
+/** Ad slots stay empty in a headless browser: hidden on every site so they don't fill the shots. */
+const ALWAYS_HIDE = ['[data-ad-slot-box]', 'aside[aria-label="Advertisement"]', 'ins.adsbygoogle']
 
 const only = new Set(process.argv.slice(2))
 const projects = Object.entries(screenshotPages).filter(([slug]) => !only.size || only.has(slug))
@@ -50,10 +52,10 @@ async function capture(page: Page, base: string, shot: Shot, file: string) {
     await page.goto(url, { waitUntil: 'load', timeout: 60_000 })
   })
   // Cookie banners, chat bubbles and the like: hidden with CSS, never clicked (no consent given)
-  if (shot.hide?.length)
-    await page.addStyleTag({ content: `${shot.hide.join(',')} { display: none !important; }` })
+  const hide = [...ALWAYS_HIDE, ...(shot.hide ?? [])]
+  await page.addStyleTag({ content: `${hide.join(',')} { display: none !important; }` })
   await settle(page)
-  if (shot.before) await page.evaluate(shot.before)
+  if (shot.act) await shot.act(page)
   if (shot.scrollTo !== undefined)
     await page.evaluate(
       target =>
@@ -73,6 +75,14 @@ try {
     await mkdir(dir, { recursive: true })
     const context = await browser.newContext({
       viewport: VIEWPORT,
+      // Our sites turn away "HeadlessChrome" as a crawler on some pages: look like the browser it is
+      userAgent: (
+        await browser.newPage().then(async p => {
+          const ua = await p.evaluate(() => navigator.userAgent)
+          await p.close()
+          return ua
+        })
+      ).replace('HeadlessChrome', 'Chrome'),
       deviceScaleFactor: SCALE,
       locale: project.locale ?? 'en-CA',
       colorScheme: project.colorScheme ?? 'light',
