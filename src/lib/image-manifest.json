@@ -911,24 +911,6 @@
     "base": "/img/projects/techtalk/screenshot-6-df98b428aa",
     "widths": [640, 1024, 1600]
   },
-  "/assets/images/projects/ti-kwen-pam/featured.jpg": {
-    "width": 1600,
-    "height": 1200,
-    "base": "/img/projects/ti-kwen-pam/featured-966cb6475e",
-    "widths": [640, 1024, 1600]
-  },
-  "/assets/images/projects/ti-kwen-pam/screenshot-1.jpg": {
-    "width": 1275,
-    "height": 958,
-    "base": "/img/projects/ti-kwen-pam/screenshot-1-cf72f08b8c",
-    "widths": [640, 1024]
-  },
-  "/assets/images/projects/ti-kwen-pam/screenshot-2.jpg": {
-    "width": 1211,
-    "height": 957,
-    "base": "/img/projects/ti-kwen-pam/screenshot-2-e964d8bdef",
-    "widths": [640, 1024]
-  },
   "/assets/images/projects/top-facts/featured.jpg": {
     "width": 1600,
     "height": 1200,
