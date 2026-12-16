@@ -13,6 +13,7 @@
   --color-ink-line: #2a2e31;
   --color-paper: #ffffff;
   --color-mist: #f4f4f3;
+  --color-linen: #f6f1e7; /* warm off-white for Signal's one light band (Neon's idea, 2026-12-15) */
   --color-muted-ink: #5b5f63;
   --color-muted-paper: #c8ccd0; /* lighter since 2026-12-15 (owner: "a little bit whiter on black for my reading"), was #a3a7ab */
 
@@ -346,6 +347,10 @@
     display: none;
     height: 3px;
     background: var(--color-ink-line);
+  }
+
+  .signal-work-light .signal-work-progress {
+    background: rgb(5 7 8 / 0.12);
   }
 
   .signal-work-progress span {

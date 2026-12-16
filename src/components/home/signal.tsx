@@ -48,17 +48,22 @@ const carouselCopy = defineCopy({
   },
 })
 
-type Band = 'ink' | 'brand'
+type Band = 'ink' | 'brand' | 'linen'
 
 const bandClasses: Record<Band, string> = {
   ink: 'bg-ink text-paper',
   brand: 'bg-brand text-ink',
+  linen: 'bg-linen text-ink',
 }
 
-/** Secondary text on each band: 90% white on black (16:1; the owner wanted it whiter for reading), 80% black on orange (6.6:1). */
+const bandBg: Record<Band, string> = { ink: 'bg-ink', brand: 'bg-brand', linen: 'bg-linen' }
+const bandFg: Record<Band, string> = { ink: 'text-ink', brand: 'text-brand', linen: 'text-linen' }
+
+/** Secondary text on each band: 90% white on black (16:1; the owner wanted it whiter for reading), 80% black on orange (6.6:1), 80% black on linen (10:1). */
 const softText: Record<Band, string> = {
   ink: 'text-paper/90',
   brand: 'text-ink/80',
+  linen: 'text-ink/80',
 }
 
 /** Two waves drifting sideways with the scroll, from one band's colour into the next. */
@@ -66,11 +71,7 @@ export function WaveSeam({ from, to }: { from: Band; to: Band }) {
   return (
     <div
       aria-hidden
-      className={cn(
-        'relative h-16 overflow-hidden md:h-24',
-        from === 'ink' ? 'bg-ink' : 'bg-brand',
-        to === 'ink' ? 'text-ink' : 'text-brand'
-      )}
+      className={cn('relative z-10 -mb-px h-16 overflow-hidden md:h-24', bandBg[from], bandFg[to])}
     >
       <svg
         className='signal-wave signal-wave-back absolute bottom-0 left-0 h-full w-[200%] opacity-40'
@@ -390,20 +391,20 @@ export function SignalWork() {
   return (
     <section
       id='work'
-      className={cn(bandClasses.ink, 'signal-work')}
+      className={cn(bandClasses.linen, 'signal-work signal-work-light')}
       style={{ '--count': String(work.length) } as CSSProperties}
     >
       <div className='signal-work-sticky flex flex-col justify-center gap-10 py-20 md:py-24 lg:justify-start lg:gap-8 lg:pt-28 lg:pb-10'>
         <Container>
           <Heading
-            band='ink'
+            band='linen'
             label={t.workLabel}
             title={t.workTitle}
             intro={t.workIntro}
             action={
               <Link
                 to='/projects'
-                className={buttonStyles('paper', 'shrink-0 self-start md:self-auto')}
+                className={buttonStyles('brand', 'shrink-0 self-start md:self-auto')}
               >
                 {t.allWork} <ArrowRight className='h-4 w-4' />
               </Link>
@@ -423,7 +424,7 @@ export function SignalWork() {
                   params={{ slug: project.slug }}
                   className='group flex flex-col gap-4'
                 >
-                  <div className='aspect-[16/10] overflow-hidden border border-ink-line'>
+                  <div className='aspect-[16/10] overflow-hidden border border-ink/15 shadow-[0_24px_48px_-24px_rgb(5_7_8/0.35)]'>
                     <ResponsiveImage
                       src={project.image}
                       sizes='(min-width: 1024px) 52vw, 82vw'
@@ -433,10 +434,10 @@ export function SignalWork() {
                     />
                   </div>
                   <div className='flex items-baseline justify-between gap-4'>
-                    <h3 className='font-display text-2xl font-bold group-hover:text-brand md:text-3xl'>
+                    <h3 className='font-display text-2xl font-bold group-hover:text-brand-strong md:text-3xl'>
                       {project.title}
                     </h3>
-                    <p className='shrink-0 font-mono text-sm text-paper/90'>
+                    <p className='shrink-0 font-mono text-sm text-ink/80'>
                       {[project.category, project.year].filter(Boolean).join(' · ')}
                     </p>
                   </div>
@@ -454,13 +455,13 @@ export function SignalWork() {
         {/* Hidden by globals.css while the row is pinned (it needs no controls then) */}
         <Container className='signal-work-nav'>
           <div className='flex items-center justify-between gap-4'>
-            <p className='text-sm text-paper/90'>{c.swipe}</p>
+            <p className='text-sm text-ink/80'>{c.swipe}</p>
             <div className='flex gap-2'>
               <button
                 type='button'
                 onClick={() => step(-1)}
                 aria-label={c.previousProject}
-                className='flex h-12 w-12 items-center justify-center bg-paper text-ink transition-colors hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand'
+                className='flex h-12 w-12 items-center justify-center bg-ink text-paper transition-colors hover:bg-brand hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink'
               >
                 <ArrowLeft className='h-5 w-5' aria-hidden />
               </button>
@@ -468,7 +469,7 @@ export function SignalWork() {
                 type='button'
                 onClick={() => step(1)}
                 aria-label={c.nextProject}
-                className='flex h-12 w-12 items-center justify-center bg-paper text-ink transition-colors hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand'
+                className='flex h-12 w-12 items-center justify-center bg-ink text-paper transition-colors hover:bg-brand hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink'
               >
                 <ArrowRight className='h-5 w-5' aria-hidden />
               </button>
