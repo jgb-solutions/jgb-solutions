@@ -250,7 +250,12 @@ export function SignalProducts() {
                 <div
                   key={product.slug}
                   className='signal-slide absolute top-0 left-1/2 w-[78%] max-w-xl'
-                  style={{ '--offset': offset, '--depth': Math.abs(offset) } as CSSProperties}
+                  style={
+                    {
+                      '--offset': String(offset),
+                      '--depth': String(Math.abs(offset)),
+                    } as CSSProperties
+                  }
                   aria-hidden={!isActive}
                   inert={!isActive || undefined}
                   data-hidden={hidden || undefined}
@@ -365,7 +370,7 @@ export function SignalWork() {
     <section
       id='work'
       className={cn(bandClasses.ink, 'signal-work')}
-      style={{ '--count': work.length } as CSSProperties}
+      style={{ '--count': String(work.length) } as CSSProperties}
     >
       <div className='signal-work-sticky flex flex-col justify-center gap-10 py-20 md:py-28'>
         <Container>
@@ -440,7 +445,7 @@ export function SignalProcess() {
             <li
               key={step.title}
               className='signal-step relative flex flex-col gap-3'
-              style={{ '--step': i } as CSSProperties}
+              style={{ '--step': String(i) } as CSSProperties}
             >
               <span
                 aria-hidden
@@ -493,7 +498,7 @@ export function SignalApps() {
             <li
               key={app.id}
               className='signal-float last:odd:col-span-2 lg:last:odd:col-span-1'
-              style={{ '--lift': index % 2 ? 1 : -1 } as CSSProperties}
+              style={{ '--lift': index % 2 ? '1' : '-1' } as CSSProperties}
             >
               <AppCard
                 name={app.name}
