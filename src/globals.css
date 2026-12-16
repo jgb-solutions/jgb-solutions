@@ -470,9 +470,15 @@
   }
 }
 
+/* The app cards float at two depths, settling level while they sit mid-screen (where people
+   read them) */
 @keyframes signal-float {
   from {
     transform: translate3d(0, calc(var(--lift) * 2.5rem), 0);
+  }
+  40%,
+  60% {
+    transform: none;
   }
   to {
     transform: translate3d(0, calc(var(--lift) * -2.5rem), 0);
