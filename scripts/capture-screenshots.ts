@@ -88,6 +88,8 @@ try {
       ...(project.ownSite ? { userAgent: await chromeUserAgent() } : {}),
       locale: project.locale ?? 'en-CA',
       colorScheme: project.colorScheme ?? 'light',
+      // Animated heroes hold one steady frame for the shot.
+      reducedMotion: project.reducedMotion ? 'reduce' : 'no-preference',
     })
     const page = await context.newPage()
     const names = ['featured', ...project.shots.slice(1).map((_, i) => `screenshot-${i + 1}`)]

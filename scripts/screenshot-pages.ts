@@ -25,6 +25,8 @@ export type Project = {
   ownSite?: boolean
   locale?: string
   colorScheme?: 'light' | 'dark'
+  /** Capture with prefers-reduced-motion, for pages whose animation would land mid-frame. */
+  reducedMotion?: boolean
   shots: Array<Shot>
 }
 
@@ -123,6 +125,20 @@ export const screenshotPages: Record<string, Project> = {
       { path: '/sim-beauty-shop' },
       { path: '/boutique' },
       { path: '/blog' },
+    ],
+  },
+  'jgb-solutions': {
+    base: 'https://jgb.solutions',
+    ownSite: true,
+    reducedMotion: true,
+    shots: [
+      { path: '/' },
+      { path: '/services' },
+      { path: '/products' },
+      { path: '/projects' },
+      { path: '/about' },
+      { path: '/services/websites' },
+      { path: '/projects/top-facts' },
     ],
   },
 }
