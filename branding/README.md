@@ -10,7 +10,7 @@ Every file here is generated from the vector logo in `src/lib/brand.ts` by `bun 
 | Ink    | `#050708` | Black: text, dark backgrounds                                |
 | Paper  | `#FFFFFF` | White backgrounds, text on ink                               |
 
-Fonts (all free, Google Fonts): **Saira** ExtraBold for headings and the logo, **Inter** for text, **JetBrains Mono** for small uppercase labels. Corners are square.
+Fonts (all free, Google Fonts): **Saira** ExtraBold for headings and the logo, **Lexend** for body text (since 2026-12-15; Inter read too thin), **JetBrains Mono** for small uppercase labels. Corners are square.
 
 ## Files
 
