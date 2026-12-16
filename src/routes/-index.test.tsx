@@ -139,7 +139,7 @@ describe('Home Route', () => {
     expect(screen.queryByText(/clients we've worked with/i)).not.toBeInTheDocument()
   })
 
-  it('offers email and WhatsApp to start a project', async () => {
+  it('offers email and a text message to start a project', async () => {
     renderWithRouter({ initialEntries: ['/'] })
 
     const cta = (await screen.findByRole('heading', { name: 'Have a project in mind?' })).closest(
@@ -149,9 +149,9 @@ describe('Home Route', () => {
       'href',
       expect.stringContaining('mailto:services@jgb.solutions')
     )
-    expect(within(cta).getByRole('link', { name: 'WhatsApp us' })).toHaveAttribute(
+    expect(within(cta).getByRole('link', { name: 'Text us' })).toHaveAttribute(
       'href',
-      'https://wa.me/14383895465'
+      'sms:+14383895465'
     )
     expect(within(cta).getByText('services@jgb.solutions')).toBeInTheDocument()
     expect(within(cta).getByRole('button', { name: 'Copy' })).toBeInTheDocument()
