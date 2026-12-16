@@ -153,10 +153,9 @@ function TalkDisc({
         <defs>
           <path id={pathId} d='M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0' />
         </defs>
-        <text
-          className='fill-current font-display font-bold tracking-[0.18em] uppercase'
-          fontSize='11'
-        >
+        {/* Size by class, not fontSize: the prerender wrote fontSize="11" where the browser has
+            font-size, and that made the whole page re-render after load (LCP 0.9 → 3.1 s) */}
+        <text className='fill-current font-display text-[11px] font-bold tracking-[0.18em] uppercase'>
           <textPath href={`#${pathId}`} textLength='488' lengthAdjust='spacing'>
             {line}
           </textPath>
