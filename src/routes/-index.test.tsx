@@ -7,7 +7,7 @@ mock.module('content-collections', () =>
     allProjects: [
       {
         slug: 'jgb-tools',
-        title: 'JGB Tools',
+        title: 'Tools',
         category: 'WEB TOOLS',
         description: 'Free tools.',
         image: '/tools.jpg',
@@ -84,14 +84,14 @@ describe('Home Route', () => {
     const products = (
       await screen.findByRole('heading', { name: 'Apps and media we build and run' })
     ).closest('section') as HTMLElement
-    expect(within(products).getByRole('link', { name: 'JGB Tools' })).toBeInTheDocument()
+    expect(within(products).getByRole('link', { name: 'Tools' })).toBeInTheDocument()
     expect(within(products).queryByText('ENEPH')).not.toBeInTheDocument()
 
     const work = screen
       .getByRole('heading', { name: 'Recent projects' })
       .closest('section') as HTMLElement
     expect(within(work).getByText('ENEPH')).toBeInTheDocument()
-    expect(within(work).queryByText('JGB Tools')).not.toBeInTheDocument()
+    expect(within(work).queryByText('Tools')).not.toBeInTheDocument()
     expect(within(work).queryByText('JGB Solutions')).not.toBeInTheDocument()
     expect(screen.queryByText('Hidden Draft')).not.toBeInTheDocument()
   })
@@ -104,7 +104,7 @@ describe('Home Route', () => {
     ).closest('section') as HTMLElement
     for (const name of ['Top Facts', 'Musivo', 'Tools', 'OnAir', 'Cinetta']) {
       expect(
-        within(apps).getByRole('link', { name: `Get ${name} on Google Play` })
+        within(apps).getByRole('link', { name: `Get the ${name} app on Google Play` })
       ).toHaveAttribute(
         'href',
         expect.stringContaining('https://play.google.com/store/apps/details?id=')
@@ -125,7 +125,7 @@ describe('Home Route', () => {
       await screen.findByRole('heading', { name: 'Nos applications sont sur Google Play' })
     ).closest('section') as HTMLElement
     expect(
-      within(apps).getByRole('link', { name: 'Téléchargez Musivo sur Google Play' })
+      within(apps).getByRole('link', { name: 'Téléchargez l’application Musivo sur Google Play' })
     ).toBeInTheDocument()
     const badges = apps.querySelectorAll('img[src="/assets/images/badges/google-play-fr.png"]')
     expect(badges.length).toBeGreaterThanOrEqual(5)

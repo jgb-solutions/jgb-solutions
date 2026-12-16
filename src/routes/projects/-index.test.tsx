@@ -6,7 +6,7 @@ mock.module('content-collections', () =>
   contentModule({
     allProjects: [
       { slug: 'eneph', title: 'ENEPH', category: 'WEBSITE', image: '/e.jpg', order: 50 },
-      { slug: 'jgb-tools', title: 'JGB Tools', category: 'WEB TOOLS', image: '/t.jpg', order: 10 },
+      { slug: 'jgb-tools', title: 'Tools', category: 'WEB TOOLS', image: '/t.jpg', order: 10 },
       {
         slug: 'jgb-solutions',
         title: 'JGB Solutions',
@@ -38,8 +38,8 @@ describe('Work page', () => {
     renderWithRouter({ initialEntries: ['/projects'] })
 
     expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent(/websites and apps/i)
-    expect(titles()).toEqual(['JGB Tools', 'ENEPH', 'JGB Solutions'])
-    const toolsCard = screen.getByRole('link', { name: /JGB Tools/ })
+    expect(titles()).toEqual(['Tools', 'ENEPH', 'JGB Solutions'])
+    const toolsCard = screen.getByRole('link', { name: /^Tools/ })
     expect(within(toolsCard).getByText('Our product')).toBeInTheDocument()
     expect(screen.queryByText('Draft Project')).not.toBeInTheDocument()
   })
@@ -57,6 +57,6 @@ describe('Work page', () => {
   it('shows only our products', async () => {
     renderWithRouter({ initialEntries: ['/projects?show=products'] })
     await screen.findByRole('heading', { level: 1 })
-    expect(titles()).toEqual(['JGB Tools'])
+    expect(titles()).toEqual(['Tools'])
   })
 })

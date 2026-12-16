@@ -26,7 +26,7 @@ export const SEO = {
     'mobile app development',
     'social media management',
     'JGB Solutions',
-    'JGB Tools',
+    'Tools by JGB Solutions',
     'Laval',
     'Québec',
   ],

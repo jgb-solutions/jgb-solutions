@@ -37,7 +37,7 @@ const copy = defineCopy({
     appsTitle: 'Our apps are on Google Play',
     appsIntro:
       'The same products you can use on the web, now as Android apps. Free to install, made by the team that builds your website.',
-    getOnGooglePlay: (name: string) => `Get ${name} on Google Play`,
+    getOnGooglePlay: (name: string) => `Get the ${name} app on Google Play`,
     allApps: 'See all our apps on Google Play',
     workLabel: 'Client work',
     workTitle: 'Recent projects',
@@ -65,7 +65,7 @@ const copy = defineCopy({
     appsTitle: 'Nos applications sont sur Google Play',
     appsIntro:
       'Les mêmes produits que vous utilisez sur le web, maintenant en applications Android. Gratuites à installer, créées par l’équipe qui réalise votre site web.',
-    getOnGooglePlay: (name: string) => `Téléchargez ${name} sur Google Play`,
+    getOnGooglePlay: (name: string) => `Téléchargez l’application ${name} sur Google Play`,
     allApps: 'Voir toutes nos applications sur Google Play',
     workLabel: 'Projets clients',
     workTitle: 'Projets récents',

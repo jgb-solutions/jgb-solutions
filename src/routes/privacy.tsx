@@ -100,8 +100,8 @@ function EnglishPolicy() {
       <PolicySection title='Who we are'>
         <p>
           JGB Solutions is a web and mobile studio based in {SITE.location}. This policy covers this
-          website, jgb.solutions. Our products (such as JGB Tools) have their own privacy policies
-          on their own sites.
+          website, jgb.solutions. Our products (such as Tools) have their own privacy policies on
+          their own sites.
         </p>
       </PolicySection>
 
@@ -225,7 +225,7 @@ function FrenchPolicy() {
       <PolicySection title='Qui nous sommes'>
         <p>
           {f(
-            `JGB Solutions est un studio web et mobile établi à Laval, au Québec. Cette politique s’applique à ce site, jgb.solutions. Nos produits (comme JGB Tools) ont leur propre politique de confidentialité sur leur site.`
+            `JGB Solutions est un studio web et mobile établi à Laval, au Québec. Cette politique s’applique à ce site, jgb.solutions. Nos produits (comme Tools) ont leur propre politique de confidentialité sur leur site.`
           )}
         </p>
       </PolicySection>

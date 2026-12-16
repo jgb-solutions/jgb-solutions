@@ -90,7 +90,7 @@ export const SERVICES: Array<Service> = [
         text: 'We prepare the listings and screenshots and handle the review process for the App Store and Google Play.',
       },
     ],
-    // No examples yet: the JGB Tools app is still coming to the stores. Add it once it's live.
+    // No examples yet: the Tools app is still coming to the stores. Add it once it's live.
   },
   {
     slug: 'social-media',

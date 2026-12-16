@@ -7,7 +7,7 @@ mock.module('content-collections', () =>
     allProjects: [
       {
         slug: 'jgb-tools',
-        title: 'JGB Tools',
+        title: 'Tools',
         category: 'WEB TOOLS',
         description: 'Free tools.',
         overview: 'Tools that open instantly.',
@@ -50,14 +50,14 @@ describe('Products page', () => {
     expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent(
       /we build our own products too/i
     )
-    expect(screen.getByRole('heading', { level: 2, name: 'JGB Tools' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Tools' })).toBeInTheDocument()
     expect(screen.getByText('Tools that open instantly.')).toBeInTheDocument()
     expect(screen.getByText('Expo (React Native)')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /visit jgb tools/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /visit tools/i })).toHaveAttribute(
       'href',
       'https://tools.jgb.solutions/'
     )
-    expect(screen.getByRole('link', { name: 'How we built JGB Tools' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'How we built Tools' })).toHaveAttribute(
       'href',
       '/projects/jgb-tools'
     )
@@ -69,8 +69,8 @@ describe('Products page', () => {
     renderWithRouter({ initialEntries: ['/products'] })
 
     await screen.findByRole('heading', { level: 1 })
-    // JGB Tools has its Google Play link in public/products.json; Dojo Rivals has no app
-    expect(screen.getByRole('link', { name: 'Get JGB Tools on Google Play' })).toHaveAttribute(
+    // Tools has its Google Play link in public/products.json; Dojo Rivals has no app
+    expect(screen.getByRole('link', { name: 'Get the Tools app on Google Play' })).toHaveAttribute(
       'href',
       expect.stringMatching(/^https:\/\/play\.google\.com\/store\/apps\/details\?id=/)
     )
@@ -82,7 +82,7 @@ describe('Products page', () => {
 
     await screen.findByRole('heading', { level: 1 })
     expect(
-      screen.getByRole('link', { name: 'Téléchargez JGB Tools sur Google Play' })
+      screen.getByRole('link', { name: 'Téléchargez l’application Tools sur Google Play' })
     ).toBeInTheDocument()
   })
 

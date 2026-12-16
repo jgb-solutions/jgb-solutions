@@ -7,11 +7,11 @@ services:
   - React
   - TypeScript
   - Tailwind CSS
-  - Cloudflare Workers
-  - D1
+  - Bun
+  - SQLite
   - Drizzle
   - HLS
-updated: '2026-12-04'
+updated: '2026-12-16'
 ---
 
 ## Présentation du projet
@@ -26,7 +26,7 @@ Les listes publiques de flux sont immenses et beaucoup de leurs liens ne fonctio
 
 ## La solution
 
-Nous avons conçu OnAir avec **TanStack Start** sur **Cloudflare Workers**, avec une base de données **D1** et **Drizzle**.
+Nous avons conçu OnAir avec **TanStack Start**, qui tourne sur **Bun** sur notre propre serveur, avec **SQLite**, **Drizzle** et **Dragonfly** pour les compteurs en direct.
 
 - **Des flux vérifiés :** les chaînes de télévision et les stations de radio sont testées régulièrement, et les écoutes des auditeurs comptent aussi : le site affiche en premier les flux qui se lisent dans le navigateur.
 - **Un seul lecteur :** la télévision en direct est lue en HLS dans le navigateur, aux côtés de la radio et des épisodes de podcasts.

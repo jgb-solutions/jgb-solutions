@@ -9,7 +9,6 @@ import { projectsFor } from '@/lib/projects'
  * build and run). It's served at https://jgb.solutions/products.json, where every product reads it
  * for its "More from JGB Solutions" links, and this site uses it for the Products page. Everything
  * else is client work. The user decides which is which: ask before adding one.
- * Ti Kwen Pam is also ours but hidden (draft) at the user's request, so it isn't in the list.
  * Its shape is checked by src/lib/products.test.ts (kept out of here so zod stays out of the
  * page bundle). PRODUCT_SLUGS: product ids in display order; each is also the slug of the
  * product's project page.
