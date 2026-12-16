@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { SWITCH, colourMix, decorStrength } from './hero-cycle'
+import { SWITCH, buttonColours, colourMix, decorStrength } from './hero-cycle'
 
 const channel = (value: number) => {
   const c = value / 255
@@ -25,6 +25,20 @@ describe('hero colour cycle', () => {
       const text = m >= SWITCH ? INK : WHITE
       expect(contrast(text, background)).toBeGreaterThanOrEqual(4.5)
     }
+  })
+
+  test('the main button label keeps 4.5:1 on the button at every frame of the cycle', () => {
+    let worst = Infinity
+    for (let t = 0; t < 40; t += 0.005) {
+      const { background, label } = buttonColours(colourMix(t))
+      worst = Math.min(worst, contrast(label === 'ink' ? INK : WHITE, background))
+    }
+    expect(worst).toBeGreaterThanOrEqual(4.5)
+  })
+
+  test('the main button is orange on the black hero and black on the orange one', () => {
+    expect(buttonColours(0)).toEqual({ background: ORANGE, label: 'ink' })
+    expect(buttonColours(1)).toEqual({ background: INK, label: 'paper' })
   })
 
   test('starts black and reaches full orange', () => {
