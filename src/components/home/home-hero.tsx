@@ -89,16 +89,26 @@ export function HomeHero() {
                 {t.start} <ArrowRight className='h-4 w-4' />
               </span>
             </a>
+            {/*
+              The outline button sweeps too, the other way (owner, 2026-12-15): its orange-hero
+              look (black border and label on orange) comes in from the right as the hero turns
+              orange. Each layer has its own solid background, so the label never sits on a
+              colour it can't be read on.
+            */}
             <Link
               to='/projects'
-              // The label switches with the hero text (readable at every frame); only the
-              // border fades
               className={buttonStyles(
                 'outline',
-                'border-(--hero-fg) transition-[border-color,background-color] duration-1000 hover:duration-150 motion-reduce:transition-none'
+                'group/work relative isolate border-paper bg-ink text-paper hover:bg-ink-soft'
               )}
             >
               {t.work}
+              <span
+                aria-hidden
+                className='hero-work-fill absolute -inset-0.5 flex items-center justify-center border-2 border-ink bg-brand text-ink group-hover/work:bg-[color-mix(in_srgb,var(--color-brand),var(--color-ink)_12%)]'
+              >
+                {t.work}
+              </span>
             </Link>
           </div>
           {/* Each fact on one line: stacked on phones, in a row with dots from the sm width */}
