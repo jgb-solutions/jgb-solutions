@@ -5,6 +5,7 @@ import {
   Container,
   Section,
   SectionLabel,
+  Sweep,
   buttonStyles,
   mutedText,
 } from '@/components/site/section'
@@ -120,7 +121,9 @@ function ServicesPage() {
                     className={buttonStyles('ink')}
                     aria-label={t.learnMoreAbout(service.title)}
                   >
-                    {t.learnMore} <ArrowRight className='h-4 w-4' />
+                    <Sweep>
+                      {t.learnMore} <ArrowRight className='h-4 w-4' />
+                    </Sweep>
                   </Link>
                 </div>
                 <ul className='flex flex-col self-center border-t border-ink/10'>
@@ -153,7 +156,9 @@ function ServicesPage() {
                 {t.contractText}
               </p>
               <a href='#contact' className={buttonStyles('ink')}>
-                {t.contractCta} <ArrowRight className='h-4 w-4' />
+                <Sweep>
+                  {t.contractCta} <ArrowRight className='h-4 w-4' />
+                </Sweep>
               </a>
             </div>
             <ul className='flex flex-col self-center border-t border-ink/10'>

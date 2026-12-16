@@ -5,6 +5,7 @@ import {
   Section,
   SectionHeading,
   SectionLabel,
+  Sweep,
   buttonStyles,
   mutedText,
 } from '@/components/site/section'
@@ -211,7 +212,9 @@ function AboutPage() {
                   className={buttonStyles('outline')}
                   hrefLang='en'
                 >
-                  <Download className='h-4 w-4' aria-hidden /> {t.resumeEnglish}
+                  <Sweep>
+                    <Download className='h-4 w-4' aria-hidden /> {t.resumeEnglish}
+                  </Sweep>
                 </a>
                 <a
                   href='/assets/resumes/Resume-French.pdf'
@@ -220,7 +223,9 @@ function AboutPage() {
                   className={buttonStyles('outline')}
                   hrefLang='fr'
                 >
-                  <Download className='h-4 w-4' aria-hidden /> {t.resumeFrench}
+                  <Sweep>
+                    <Download className='h-4 w-4' aria-hidden /> {t.resumeFrench}
+                  </Sweep>
                 </a>
               </div>
             </div>
@@ -245,10 +250,14 @@ function AboutPage() {
         <Section tone='paper' className='py-16 md:py-20'>
           <div className='flex flex-col gap-4 sm:flex-row'>
             <Link to='/services' className={buttonStyles('ink')}>
-              {t.ourServices} <ArrowRight className='h-4 w-4' aria-hidden />
+              <Sweep>
+                {t.ourServices} <ArrowRight className='h-4 w-4' aria-hidden />
+              </Sweep>
             </Link>
             <Link to='/products' className={buttonStyles('outline')}>
-              {t.ourProducts} <ArrowRight className='h-4 w-4' aria-hidden />
+              <Sweep>
+                {t.ourProducts} <ArrowRight className='h-4 w-4' aria-hidden />
+              </Sweep>
             </Link>
           </div>
         </Section>

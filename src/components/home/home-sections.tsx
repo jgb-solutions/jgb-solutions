@@ -3,7 +3,14 @@ import { allPosts } from 'content-collections'
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
 import type { SectionTone } from '@/components/site/section'
 import type { Project } from '@/lib/projects'
-import { Section, SectionHeading, buttonStyles, isDark, mutedText } from '@/components/site/section'
+import {
+  Section,
+  SectionHeading,
+  Sweep,
+  buttonStyles,
+  isDark,
+  mutedText,
+} from '@/components/site/section'
 import { PLAY_DEVELOPER_URL, playApps, playBadge } from '@/lib/app-stores'
 import { defineCopy, useLocale } from '@/lib/i18n'
 import { clientProjectsFor, productsFor } from '@/lib/products'
@@ -152,7 +159,9 @@ export function HomeProducts({ tone }: { tone: SectionTone }) {
             'shrink-0 self-start md:self-auto'
           )}
         >
-          {t.allProducts} <ArrowRight className='h-4 w-4' />
+          <Sweep>
+            {t.allProducts} <ArrowRight className='h-4 w-4' />
+          </Sweep>
         </Link>
       </div>
       <div className='flex flex-col gap-6'>
@@ -271,7 +280,9 @@ export function HomeApps({ tone }: { tone: SectionTone }) {
             'shrink-0 self-start md:self-auto'
           )}
         >
-          {t.allApps} <ArrowUpRight className='h-4 w-4' aria-hidden />
+          <Sweep>
+            {t.allApps} <ArrowUpRight className='h-4 w-4' aria-hidden />
+          </Sweep>
         </a>
       </div>
       <ul className='grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-5'>
@@ -354,7 +365,9 @@ export function HomeWork({ tone }: { tone: SectionTone }) {
           to='/projects'
           className={buttonStyles('outline', 'shrink-0 self-start md:self-auto')}
         >
-          {t.allWork} <ArrowRight className='h-4 w-4' />
+          <Sweep>
+            {t.allWork} <ArrowRight className='h-4 w-4' />
+          </Sweep>
         </Link>
       </div>
       <div className='grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2'>
@@ -401,7 +414,9 @@ export function HomeInsights({ tone }: { tone: SectionTone }) {
       <div className='flex flex-col justify-between gap-6 md:flex-row md:items-end'>
         <SectionHeading tone={tone} label={t.insightsLabel} title={t.insightsTitle} />
         <Link to='/posts' className={buttonStyles('outline', 'shrink-0 self-start md:self-auto')}>
-          {t.allPosts} <ArrowRight className='h-4 w-4' />
+          <Sweep>
+            {t.allPosts} <ArrowRight className='h-4 w-4' />
+          </Sweep>
         </Link>
       </div>
       <div className='grid grid-cols-1 gap-6 md:grid-cols-3'>
