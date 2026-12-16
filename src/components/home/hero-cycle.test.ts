@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { SWITCH, buttonColours, colourMix, decorStrength } from './hero-cycle'
+import { SWITCH, colourMix, decorStrength, turnProgress } from './hero-cycle'
 
 const channel = (value: number) => {
   const c = value / 255
@@ -27,18 +27,24 @@ describe('hero colour cycle', () => {
     }
   })
 
-  test('the main button label keeps 4.5:1 on the button at every frame of the cycle', () => {
-    let worst = Infinity
-    for (let t = 0; t < 40; t += 0.005) {
-      const { background, label } = buttonColours(colourMix(t))
-      worst = Math.min(worst, contrast(label === 'ink' ? INK : WHITE, background))
-    }
-    expect(worst).toBeGreaterThanOrEqual(4.5)
+  test('both main button layers keep 4.5:1, so the sweep never shows an unreadable label', () => {
+    expect(contrast(INK, ORANGE)).toBeGreaterThanOrEqual(4.5)
+    expect(contrast(WHITE, INK)).toBeGreaterThanOrEqual(4.5)
   })
 
-  test('the main button is orange on the black hero and black on the orange one', () => {
-    expect(buttonColours(0)).toEqual({ background: ORANGE, label: 'ink' })
-    expect(buttonColours(1)).toEqual({ background: INK, label: 'paper' })
+  test('the button sweep glides with no jumps and follows the hero', () => {
+    let biggest = 0
+    let last = turnProgress(0)
+    for (let t = 0.005; t < 40; t += 0.005) {
+      const now = turnProgress(t)
+      biggest = Math.max(biggest, Math.abs(now - last))
+      last = now
+      // Fully black when the hero is black, fully covered when it is orange
+      if (colourMix(t) === 0) expect(now).toBe(0)
+      if (colourMix(t) === 1) expect(now).toBe(1)
+    }
+    // At most 0.3% of the button per 5 ms (60 fps moves 3.3x that: ~1% per frame)
+    expect(biggest).toBeLessThan(0.004)
   })
 
   test('starts black and reaches full orange', () => {
