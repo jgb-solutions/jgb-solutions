@@ -282,7 +282,6 @@
   .signal-slide {
     transform: translateX(calc(-50% + var(--offset) * 58%)) translateZ(calc(var(--depth) * -220px))
       rotateY(calc(var(--offset) * -28deg));
-    opacity: calc(1 - var(--depth) * 0.3);
     z-index: calc(10 - var(--depth));
     transition:
       transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -292,6 +291,28 @@
   .signal-slide[data-hidden] {
     opacity: 0;
     pointer-events: none;
+  }
+
+  /* Side cards sink toward black (not a wash of the orange behind them) */
+  .signal-shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--color-ink);
+    opacity: calc(var(--depth, 0) * 0.45);
+    transition: opacity 0.5s;
+  }
+
+  /* Phones: only the active product shows, full width, never a sliced side card */
+  @media (width < 48rem) {
+    .signal-slide {
+      transform: translateX(-50%);
+    }
+
+    .signal-slide:not([data-active]) {
+      opacity: 0;
+      pointer-events: none;
+    }
   }
 
   /* Client work: a row you swipe, or a pinned row that slides as you scroll (below) */
@@ -349,9 +370,12 @@
         animation-timeline: view();
       }
 
-      .signal-float {
-        animation: signal-float linear both;
-        animation-timeline: view();
+      /* App cards float at two depths on wider screens; phones keep a level grid */
+      @media (width >= 40rem) {
+        .signal-float {
+          animation: signal-float linear both;
+          animation-timeline: view();
+        }
       }
 
       .signal-process {
@@ -420,6 +444,10 @@
         .signal-work-viewport {
           overflow: visible;
           scroll-snap-type: none;
+        }
+
+        .signal-work-nav {
+          display: none;
         }
 
         .signal-work-track {

@@ -32,6 +32,9 @@ const carouselCopy = defineCopy({
     position: (index: number, total: number) => `Product ${index} of ${total}`,
     carousel: 'Our products',
     show: (name: string) => `Show ${name}`,
+    swipe: 'Swipe or use the arrows to see more',
+    previousProject: 'Previous project',
+    nextProject: 'Next project',
   },
   fr: {
     previous: 'Produit précédent',
@@ -39,6 +42,9 @@ const carouselCopy = defineCopy({
     position: (index: number, total: number) => `Produit ${index} sur ${total}`,
     carousel: 'Nos produits',
     show: (name: string) => `Afficher ${name}`,
+    swipe: 'Balayez ou utilisez les flèches pour en voir plus',
+    previousProject: 'Projet précédent',
+    nextProject: 'Projet suivant',
   },
 })
 
@@ -141,12 +147,12 @@ export function SignalServices() {
                   to='/services/$slug'
                   params={{ slug: service.slug }}
                   aria-label={t.learnMoreAbout(service.title)}
-                  className='signal-row group relative isolate grid grid-cols-[auto_1fr_auto] items-start gap-x-5 gap-y-3 px-2 py-8 md:grid-cols-[auto_minmax(0,1.1fr)_minmax(0,1fr)_auto] md:items-center md:gap-x-8 md:px-4 md:py-10'
+                  className='signal-row group relative isolate grid grid-cols-[auto_1fr_auto] items-start gap-x-5 gap-y-3 px-2 py-7 md:grid-cols-[auto_minmax(0,0.85fr)_minmax(0,1.35fr)_auto] lg:grid-cols-[auto_18rem_minmax(0,1fr)_auto] md:items-center md:gap-x-6 md:px-4 md:py-6'
                 >
                   <span className='flex h-12 w-12 items-center justify-center bg-brand text-ink transition-colors group-hover:bg-ink group-hover:text-brand group-focus-visible:bg-ink group-focus-visible:text-brand md:h-14 md:w-14'>
                     <Icon className='h-6 w-6' aria-hidden />
                   </span>
-                  <h3 className='font-display text-3xl font-extrabold leading-tight tracking-tight md:text-5xl'>
+                  <h3 className='font-display text-3xl font-extrabold leading-tight tracking-tight md:text-4xl'>
                     {service.title}
                   </h3>
                   <ArrowUpRight
@@ -158,10 +164,10 @@ export function SignalServices() {
                       {service.description}
                     </p>
                     <ul className='flex flex-wrap gap-2'>
-                      {service.offerings.slice(0, 4).map(offering => (
+                      {service.offerings.slice(0, 3).map(offering => (
                         <li
                           key={offering}
-                          className='border border-ink-line px-2.5 py-1 text-xs text-muted-paper transition-colors group-hover:border-ink/30 group-hover:text-ink group-focus-visible:border-ink/30 group-focus-visible:text-ink'
+                          className='border border-ink-line px-2.5 py-1 text-xs text-paper/85 transition-colors group-hover:border-ink/30 group-hover:text-ink group-focus-visible:border-ink/30 group-focus-visible:text-ink'
                         >
                           {offering}
                         </li>
@@ -210,8 +216,11 @@ export function SignalProducts() {
   const current = products[active]
 
   return (
-    <section id='products' className={cn(bandClasses.brand, 'overflow-hidden py-20 md:py-28')}>
-      <Container className='flex flex-col gap-12'>
+    <section
+      id='products'
+      className={cn(bandClasses.brand, 'overflow-hidden py-20 md:py-28 lg:py-16')}
+    >
+      <Container className='flex flex-col gap-12 lg:gap-8'>
         <Heading
           band='brand'
           label={t.productsLabel}
@@ -232,10 +241,10 @@ export function SignalProducts() {
           aria-label={c.carousel}
           tabIndex={0}
           onKeyDown={onKeyDown}
-          className='flex flex-col gap-8 focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-ink'
+          className='flex flex-col gap-6 focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-ink'
         >
           <div
-            className='signal-stage relative h-[20rem] touch-pan-y select-none sm:h-[26rem] lg:h-[30rem]'
+            className='signal-stage relative h-[28rem] touch-pan-y select-none sm:h-[34rem] md:h-[33rem] lg:h-[20rem]'
             onPointerDown={onPointerDown}
             onPointerUp={onPointerUp}
             onPointerCancel={() => (drag.current = null)}
@@ -249,7 +258,7 @@ export function SignalProducts() {
               return (
                 <div
                   key={product.slug}
-                  className='signal-slide absolute top-0 left-1/2 w-[78%] max-w-xl'
+                  className='signal-slide absolute top-0 left-1/2 w-full md:w-[72%] lg:w-[74%] lg:max-w-4xl'
                   style={
                     {
                       '--offset': String(offset),
@@ -259,6 +268,7 @@ export function SignalProducts() {
                   aria-hidden={!isActive}
                   inert={!isActive || undefined}
                   data-hidden={hidden || undefined}
+                  data-active={isActive || undefined}
                 >
                   {isActive ? (
                     <div className='tilt' {...tilt}>
@@ -318,17 +328,17 @@ function ProductSlide({
   active?: boolean
 }) {
   return (
-    <article className='relative overflow-hidden bg-ink text-paper shadow-[0_30px_60px_-20px_rgb(5_7_8/0.55)]'>
-      <div className='aspect-[16/10] overflow-hidden'>
+    <article className='relative overflow-hidden bg-ink text-paper shadow-[0_30px_60px_-20px_rgb(5_7_8/0.55)] lg:grid lg:h-[20rem] lg:grid-cols-[1.15fr_1fr]'>
+      <div className='aspect-[16/10] overflow-hidden lg:aspect-auto lg:h-full'>
         <ResponsiveImage
           src={product.image}
-          sizes='(min-width: 1024px) 36rem, 78vw'
+          sizes='(min-width: 1024px) 30rem, (min-width: 768px) 72vw, 100vw'
           alt=''
           loading='lazy'
           className='h-full w-full object-cover object-top'
         />
       </div>
-      <div className='flex flex-col gap-2 p-5 md:p-6'>
+      <div className='flex flex-col gap-2.5 p-5 md:p-6 lg:justify-center lg:p-8'>
         <p className='font-mono text-[11px] uppercase tracking-[0.2em] text-muted-paper'>
           {product.category}
         </p>
@@ -341,17 +351,22 @@ function ProductSlide({
             product.title
           )}
         </h3>
-        {active && product.url && (
+        <p className='line-clamp-3 text-sm leading-relaxed text-muted-paper'>
+          {product.description}
+        </p>
+        {product.url && (
           <a
             href={product.url}
             target='_blank'
             rel='noopener noreferrer'
+            tabIndex={active ? undefined : -1}
             className='inline-flex items-center gap-1.5 pt-1 text-sm font-semibold text-brand'
           >
             {visit} <ArrowUpRight className='h-4 w-4' aria-hidden />
           </a>
         )}
       </div>
+      <span className='signal-shade' aria-hidden />
       <span className='tilt-glare' aria-hidden />
     </article>
   )
@@ -364,8 +379,17 @@ function ProductSlide({
 export function SignalWork() {
   const locale = useLocale()
   const t = homeCopy[locale]
+  const c = carouselCopy[locale]
   const work = clientProjectsFor(locale).slice(0, 4)
+  const viewport = useRef<HTMLDivElement>(null)
   if (work.length === 0) return null
+  const step = (direction: 1 | -1) => {
+    const el = viewport.current
+    const card = el?.querySelector('li')
+    if (!el || !card) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    el.scrollBy({ left: direction * (card.offsetWidth + 24), behavior: reduce ? 'auto' : 'smooth' })
+  }
   return (
     <section
       id='work'
@@ -389,7 +413,7 @@ export function SignalWork() {
             }
           />
         </Container>
-        <div className='signal-work-viewport'>
+        <div className='signal-work-viewport' ref={viewport}>
           <ul className='signal-work-track'>
             {work.map(project => (
               <li key={project.slug} className='signal-work-card'>
@@ -411,7 +435,7 @@ export function SignalWork() {
                     <h3 className='font-display text-2xl font-bold group-hover:text-brand md:text-3xl'>
                       {project.title}
                     </h3>
-                    <p className='shrink-0 font-mono text-xs text-muted-paper'>
+                    <p className='shrink-0 font-mono text-sm text-muted-paper'>
                       {[project.category, project.year].filter(Boolean).join(' · ')}
                     </p>
                   </div>
@@ -420,6 +444,27 @@ export function SignalWork() {
             ))}
           </ul>
         </div>
+        <Container className='signal-work-nav flex items-center justify-between gap-4'>
+          <p className='text-sm text-muted-paper'>{c.swipe}</p>
+          <div className='flex gap-2'>
+            <button
+              type='button'
+              onClick={() => step(-1)}
+              aria-label={c.previousProject}
+              className='flex h-12 w-12 items-center justify-center bg-paper text-ink transition-colors hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand'
+            >
+              <ArrowLeft className='h-5 w-5' aria-hidden />
+            </button>
+            <button
+              type='button'
+              onClick={() => step(1)}
+              aria-label={c.nextProject}
+              className='flex h-12 w-12 items-center justify-center bg-paper text-ink transition-colors hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand'
+            >
+              <ArrowRight className='h-5 w-5' aria-hidden />
+            </button>
+          </div>
+        </Container>
       </div>
     </section>
   )
@@ -444,7 +489,7 @@ export function SignalProcess() {
           {t.steps.map((step, i) => (
             <li
               key={step.title}
-              className='signal-step relative flex flex-col gap-3'
+              className='signal-step relative flex flex-col gap-3 bg-paper p-6 lg:bg-transparent lg:p-0'
               style={{ '--step': String(i) } as CSSProperties}
             >
               <span
