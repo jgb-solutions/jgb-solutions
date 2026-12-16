@@ -5,15 +5,15 @@ description: Top Facts is a record book of top 10 lists, from the tallest mounta
 image: /assets/images/projects/top-facts/featured.jpg
 order: 16
 client: JGB SOLUTIONS
-updated: '2026-11-23'
+updated: '2026-12-16'
 year: '2026'
 services:
   - TanStack Start
   - React
   - TypeScript
   - Tailwind CSS
-  - Cloudflare Workers
-  - D1
+  - Bun
+  - SQLite
   - Drizzle
   - oRPC
 summary: Top 10 lists of everything, ranked from real public data, with a source for every entry.
@@ -39,11 +39,11 @@ Most "top 10" pages online are written once and never updated, or are opinions d
 
 ## The Solution
 
-We built Top Facts with **TanStack Start** on **Cloudflare Workers**, with a **D1** database, **Drizzle** and **oRPC**.
+We built Top Facts with **TanStack Start**, running on **Bun** on our own server, with **SQLite**, **Drizzle** and **oRPC**.
 
 - **Real data only:** one adapter per data source, and every new ranking is checked before it replaces the old one. No AI-written lists: if public data can't rank it, it isn't on the site.
 - **Always fresh:** scheduled jobs check every 30 minutes which lists are due, and each page shows how recently it changed.
 - **What's new:** a page and RSS feeds list the moves and new entries as they happen, and visitors can follow lists to get a notification when the top changes.
 - **Shareable:** every list has its own share card showing its top 3, ready for WhatsApp and social media.
-- **In six languages:** English, Spanish, Portuguese, French, Arabic and Haitian Creole.
+- **In five languages:** English, Spanish, Portuguese, French and Arabic.
 - **Private by design:** page views are counted without cookies or personal data.

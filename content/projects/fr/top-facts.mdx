@@ -7,11 +7,11 @@ services:
   - React
   - TypeScript
   - Tailwind CSS
-  - Cloudflare Workers
-  - D1
+  - Bun
+  - SQLite
   - Drizzle
   - oRPC
-updated: '2026-12-04'
+updated: '2026-12-16'
 ---
 
 ## Présentation du projet
@@ -26,11 +26,11 @@ La plupart des pages « top 10 » en ligne sont écrites une fois et jamais mise
 
 ## La solution
 
-Nous avons conçu Top Facts avec **TanStack Start** sur **Cloudflare Workers**, avec une base de données **D1**, **Drizzle** et **oRPC**.
+Nous avons conçu Top Facts avec **TanStack Start**, qui tourne sur **Bun** sur notre propre serveur, avec **SQLite**, **Drizzle** et **oRPC**.
 
 - **Uniquement des données réelles :** un adaptateur par source de données, et chaque nouveau classement est vérifié avant de remplacer l’ancien. Aucune liste rédigée par l’IA : si les données publiques ne permettent pas de classer quelque chose, il n’est pas sur le site.
 - **Toujours à jour :** des tâches planifiées vérifient toutes les 30 minutes quelles listes doivent être actualisées, et chaque page indique à quand remonte son dernier changement.
 - **Nouveautés :** une page et des flux RSS signalent les changements de position et les nouvelles entrées au fur et à mesure, et les visiteurs peuvent suivre des listes pour être avertis quand le haut du classement change.
 - **Facile à partager :** chaque liste a sa propre image de partage avec son top 3, prête pour WhatsApp et les réseaux sociaux.
-- **En six langues :** anglais, espagnol, portugais, français, arabe et créole haïtien.
+- **En cinq langues :** anglais, espagnol, portugais, français et arabe.
 - **Confidentialité dès la conception :** les pages vues sont comptées sans cookies ni données personnelles.
