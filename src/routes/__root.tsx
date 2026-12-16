@@ -1,12 +1,12 @@
 import { HeadContent, Link, Outlet, Scripts, createRootRoute } from '@tanstack/react-router'
 // The fonts the first screen needs (headings, body text): preloaded so text doesn't reflow
-import interRegular from '@fontsource/inter/files/inter-latin-400-normal.woff2?url'
+import lexendRegular from '@fontsource/lexend/files/lexend-latin-400-normal.woff2?url'
 import sairaExtraBold from '@fontsource/saira/files/saira-latin-800-normal.woff2?url'
 import type { ReactNode } from 'react'
 import '@/globals.css'
-import '@fontsource/inter/400.css'
-import '@fontsource/inter/500.css'
-import '@fontsource/inter/600.css'
+import '@fontsource/lexend/400.css'
+import '@fontsource/lexend/500.css'
+import '@fontsource/lexend/600.css'
 import '@fontsource/saira/600.css'
 import '@fontsource/saira/700.css'
 import '@fontsource/saira/800.css'
@@ -15,7 +15,7 @@ import { SEO, SITE } from '@/lib/constants'
 import { LocaleContext, defineCopy, localeOfPath, useLocale, useRouteLocale } from '@/lib/i18n'
 import { createOrganizationJsonLd, createSEOMeta } from '@/lib/seo'
 import { LanguageSuggestion } from '@/components/site/language-switch'
-import { Container, buttonStyles } from '@/components/site/section'
+import { Container, Sweep, buttonStyles } from '@/components/site/section'
 import { SiteFooter } from '@/components/site/site-footer'
 import { SiteHeader } from '@/components/site/site-header'
 import { VisitorMetrics } from '@/components/site/visitor-metrics'
@@ -75,7 +75,7 @@ export const Route = createRootRoute({
       }),
     ],
     links: [
-      ...[sairaExtraBold, interRegular].map(href => ({
+      ...[sairaExtraBold, lexendRegular].map(href => ({
         rel: 'preload',
         as: 'font',
         type: 'font/woff2',
@@ -132,13 +132,13 @@ function NotFoundPage() {
               <p className='max-w-xl text-lg leading-relaxed text-muted-paper'>{t.notFoundText}</p>
               <div className='flex flex-col gap-3 pt-2 sm:flex-row'>
                 <Link to='/' className={buttonStyles('brand')}>
-                  {t.home}
+                  <Sweep>{t.home}</Sweep>
                 </Link>
                 <Link to='/services' className={buttonStyles('paper')}>
-                  {t.services}
+                  <Sweep>{t.services}</Sweep>
                 </Link>
                 <Link to='/projects' className={buttonStyles('outline')}>
-                  {t.work}
+                  <Sweep>{t.work}</Sweep>
                 </Link>
               </div>
             </div>

@@ -14,10 +14,10 @@
   --color-paper: #ffffff;
   --color-mist: #f4f4f3;
   --color-muted-ink: #5b5f63;
-  --color-muted-paper: #a3a7ab;
+  --color-muted-paper: #c8ccd0; /* lighter since 2026-12-15 (owner: "a little bit whiter on black for my reading"), was #a3a7ab */
 
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Saira', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Lexend', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Saira', 'Lexend', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
 
   --color-background: hsl(var(--background));
@@ -109,5 +109,664 @@
   }
   button {
     cursor: pointer;
+  }
+}
+
+/*
+ * The home hero, version C (owner, 2026-12-15): it turns from black to orange and back
+ * (`HeroCycle` sets the flood's opacity and `data-tone`). The tone switches the text colours at the
+ * point where white and black text are equally readable; the waves and glows fade out around it.
+ * The glows drift with `transform` only; the pause button stops them, and they stay still for
+ * anyone who asked for less motion.
+ */
+@layer components {
+  .hero-cycle {
+    --hero-fg: var(--color-paper);
+    --hero-accent: var(--color-brand);
+    --hero-on-accent: var(--color-ink);
+    --hero-wipe: 0;
+    color: var(--hero-fg);
+  }
+
+  /* The main button's black layer, uncovered left to right as the hero turns orange */
+  .hero-start-fill {
+    clip-path: inset(0 calc((1 - var(--hero-wipe)) * 100%) 0 0);
+  }
+
+  /* The outline button's orange-hero layer, uncovered right to left */
+  .hero-work-fill {
+    clip-path: inset(0 0 0 calc((1 - var(--hero-wipe)) * 100%));
+  }
+
+  /*
+   * Every button's hover: a copy of the label on the hover colours (Sweep, section.tsx), uncovered
+   * from the left on filled buttons and from the right on outline ones (owner, 2026-12-15).
+   */
+  .button-sweep {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sweep-bg);
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+    pointer-events: none;
+  }
+
+  .button-sweep-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--sweep-fg);
+  }
+
+  /* Outline buttons fill with their own line colour, over the border too, from the right */
+  .button-outline {
+    --sweep-fg: var(--sweep-on, var(--color-ink));
+  }
+
+  .button-outline .button-sweep {
+    inset: -2px;
+    background: currentColor;
+    clip-path: inset(0 0 0 100%);
+  }
+
+  .button:hover > .button-sweep,
+  .button:focus-visible > .button-sweep {
+    clip-path: inset(0);
+  }
+
+  /* The label colour for an outline button's fill: the band's own colour */
+  .bg-brand,
+  .bg-paper,
+  .bg-mist,
+  .bg-linen {
+    --sweep-on: var(--color-paper);
+  }
+
+  .bg-ink,
+  .bg-ink-soft {
+    --sweep-on: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .button-sweep {
+      transition: none;
+    }
+  }
+
+  .hero-cycle[data-tone='light'] {
+    --hero-fg: var(--color-ink);
+    --hero-accent: var(--color-ink);
+    --hero-on-accent: var(--color-paper);
+  }
+
+  .hero-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hero-flood {
+    position: absolute;
+    inset: 0;
+    background: var(--color-brand);
+    opacity: 0;
+    will-change: opacity;
+  }
+
+  /* Behind the service cards: orange on the black hero, dark on the orange one */
+  .hero-glow {
+    position: absolute;
+    width: 62rem;
+    height: 62rem;
+    right: -22rem;
+    top: -24rem;
+    border-radius: 9999px;
+    background: radial-gradient(
+      closest-side,
+      rgb(247 150 29 / 0.5),
+      rgb(247 150 29 / 0.16) 55%,
+      transparent
+    );
+    will-change: transform, opacity;
+    animation: hero-drift 9s ease-in-out infinite alternate;
+  }
+
+  .hero-glow-dark {
+    background: radial-gradient(closest-side, rgb(5 7 8 / 0.3), rgb(5 7 8 / 0.12) 55%, transparent);
+  }
+
+  /* Phones and tablets stack the cards under the text: keep the glow down there too */
+  @media (width < 64rem) {
+    .hero-glow {
+      top: auto;
+      right: -30rem;
+      bottom: -36rem;
+    }
+  }
+
+  .hero-backdrop[data-paused] .hero-glow {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-glow {
+      animation: none;
+    }
+  }
+}
+
+@keyframes hero-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-12rem, 10rem, 0) scale(1.15);
+  }
+}
+
+/*
+ * Pointer tilt for cards (useTilt in components/home/tilt.tsx sets the variables). No tilt for
+ * touch or for anyone who asked for less motion.
+ */
+@layer components {
+  .tilt {
+    position: relative;
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.25s ease-out;
+    will-change: transform;
+  }
+
+  .tilt-glare {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      circle at var(--gx, 50%) var(--gy, 50%),
+      rgb(255 255 255 / 0.14),
+      transparent 55%
+    );
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .tilt:hover .tilt-glare {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tilt {
+      transform: none;
+      transition: none;
+    }
+  }
+}
+
+/*
+ * Homepage option 1, "Signal" (components/home/signal.tsx). Below the hero, motion follows the
+ * scroll through CSS scroll-driven animations, so nothing moves on its own; without them, or with
+ * reduced motion, the page is the same, still.
+ */
+@layer components {
+  /* Service rows: the orange floods in from the left on hover or keyboard focus */
+  .signal-row {
+    transition: color 0.3s;
+  }
+
+  .signal-row::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-brand);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .signal-row:hover,
+  .signal-row:focus-visible {
+    color: var(--color-ink);
+  }
+
+  .signal-row:hover::before,
+  .signal-row:focus-visible::before {
+    transform: scaleX(1);
+  }
+
+  .signal-row:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  /* The product carousel: the active card in front, the others turned away behind it */
+  .signal-stage {
+    perspective: 1400px;
+  }
+
+  .signal-slide {
+    transform: translateX(calc(-50% + var(--offset) * 58%)) translateZ(calc(var(--depth) * -220px))
+      rotateY(calc(var(--offset) * -28deg));
+    z-index: calc(10 - var(--depth));
+    transition:
+      transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.5s;
+  }
+
+  .signal-slide[data-hidden] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Side cards sink toward black (not a wash of the orange behind them) */
+  .signal-shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--color-ink);
+    opacity: calc(var(--depth, 0) * 0.45);
+    transition: opacity 0.5s;
+  }
+
+  /* Phones: only the active product shows, full width, never a sliced side card */
+  @media (width < 48rem) {
+    .signal-slide {
+      transform: translateX(-50%);
+    }
+
+    .signal-slide:not([data-active]) {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  /* Client work: a row you swipe, or a pinned row that slides as you scroll (below) */
+  .signal-work {
+    --pad: 1.5rem;
+    --card: min(82vw, 40rem);
+  }
+
+  .signal-work-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--pad);
+    scrollbar-width: none;
+  }
+
+  .signal-work-track {
+    display: flex;
+    gap: 1.5rem;
+    width: max-content;
+    padding-inline: var(--pad);
+  }
+
+  .signal-work-card {
+    width: var(--card);
+    scroll-snap-align: start;
+  }
+
+  .signal-work-progress {
+    display: none;
+    height: 3px;
+    background: var(--color-ink-line);
+  }
+
+  .signal-work-progress span {
+    display: block;
+    height: 100%;
+    background: var(--color-brand);
+    transform-origin: left;
+  }
+
+  @media (width >= 48rem) {
+    .signal-work {
+      --pad: 2.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .signal-slide {
+      transition: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .signal-reveal {
+        animation: signal-reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 90%;
+      }
+
+      .signal-wave-front {
+        animation: signal-wave-front linear both;
+        animation-timeline: view();
+      }
+
+      .signal-wave-back {
+        animation: signal-wave-back linear both;
+        animation-timeline: view();
+      }
+
+      /* App cards float at two depths on wider screens; phones keep a level grid */
+      @media (width >= 40rem) {
+        .signal-float {
+          animation: signal-float linear both;
+          animation-timeline: view();
+        }
+      }
+
+      .signal-process {
+        view-timeline-name: --signal-process;
+      }
+
+      .signal-process-line {
+        transform-origin: top;
+        animation: signal-draw-y linear both;
+        animation-timeline: --signal-process;
+        animation-range: cover 25% cover 60%;
+      }
+
+      .signal-step,
+      .signal-step-dot {
+        animation: signal-reveal linear both;
+        animation-timeline: --signal-process;
+      }
+
+      .signal-step-dot {
+        animation-name: signal-pop;
+      }
+
+      .signal-step:nth-child(3),
+      .signal-step:nth-child(3) .signal-step-dot {
+        animation-range: cover 22% cover 32%;
+      }
+
+      .signal-step:nth-child(4),
+      .signal-step:nth-child(4) .signal-step-dot {
+        animation-range: cover 31% cover 41%;
+      }
+
+      .signal-step:nth-child(5),
+      .signal-step:nth-child(5) .signal-step-dot {
+        animation-range: cover 40% cover 50%;
+      }
+
+      .signal-step:nth-child(6),
+      .signal-step:nth-child(6) .signal-step-dot {
+        animation-range: cover 49% cover 59%;
+      }
+
+      @media (width >= 64rem) {
+        .signal-process-line {
+          transform-origin: left;
+          animation-name: signal-draw-x;
+        }
+
+        /* Pinned client work: the section is tall, its content sticks and the row slides */
+        .signal-work {
+          --pad: 2.5rem;
+          --card: min(60vw, calc((100vh - 26rem) * 1.6));
+          height: calc(100vh + var(--count) * 40vh);
+          view-timeline-name: --signal-work;
+        }
+
+        .signal-work-sticky {
+          position: sticky;
+          top: 0;
+          height: 100vh;
+          overflow: hidden;
+        }
+
+        .signal-work-viewport {
+          overflow: visible;
+          scroll-snap-type: none;
+        }
+
+        .signal-work-nav {
+          display: none;
+        }
+
+        /* Each project rises and straightens as it slides in, its shot panning inside the frame */
+        .signal-work-card {
+          animation: signal-card-in linear both;
+          animation-timeline: --signal-work;
+          animation-range: contain calc(var(--i) * 22% - 8%) contain calc(var(--i) * 22% + 14%);
+        }
+
+        .signal-work-shot {
+          scale: 1.1;
+          animation: signal-work-pan linear both;
+          animation-timeline: --signal-work;
+        }
+
+        .signal-work-progress {
+          display: block;
+        }
+
+        .signal-work-progress span {
+          animation: signal-draw-x linear both;
+          animation-timeline: --signal-work;
+          animation-range: contain 12% contain 92%;
+        }
+
+        .signal-work-track {
+          animation: signal-work-slide linear both;
+          animation-timeline: --signal-work;
+          animation-range: contain 12% contain 92%;
+        }
+      }
+    }
+  }
+}
+
+@keyframes signal-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 3rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes signal-pop {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes signal-wave-front {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-30%, 0, 0);
+  }
+}
+
+@keyframes signal-wave-back {
+  from {
+    transform: translate3d(-30%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* The app cards float at two depths, settling level while they sit mid-screen (where people
+   read them) */
+@keyframes signal-float {
+  from {
+    transform: translate3d(0, calc(var(--lift) * 2.5rem), 0);
+  }
+  40%,
+  60% {
+    transform: none;
+  }
+  to {
+    transform: translate3d(0, calc(var(--lift) * -2.5rem), 0);
+  }
+}
+
+@keyframes signal-draw-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes signal-draw-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes signal-card-in {
+  from {
+    transform: translate3d(0, 3rem, 0) rotate(2.5deg) scale(0.92);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes signal-work-pan {
+  from {
+    translate: 4% 0;
+  }
+  to {
+    translate: -4% 0;
+  }
+}
+
+@keyframes signal-work-slide {
+  to {
+    transform: translate3d(
+      calc(-1 * (var(--count) * (var(--card) + 1.5rem) - 1.5rem + 2 * var(--pad) - 100vw)),
+      0,
+      0
+    );
+  }
+}
+
+/*
+ * Contact band at the foot of every page (components/site/contact-section.tsx). Motion follows
+ * the scroll only; without scroll-driven animations, or with reduced motion, it is the same band,
+ * still.
+ */
+@layer components {
+  .contact-ticker {
+    color: color-mix(in srgb, currentColor 12%, transparent);
+  }
+
+  .contact-outline {
+    color: transparent;
+    -webkit-text-stroke: 2px color-mix(in srgb, var(--color-ink) 35%, transparent);
+  }
+
+  .bg-ink .contact-outline {
+    -webkit-text-stroke-color: color-mix(in srgb, var(--color-paper) 30%, transparent);
+  }
+
+  .contact-email {
+    background: linear-gradient(currentColor, currentColor) left bottom / 100% 3px no-repeat;
+    padding-bottom: 0.15em;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .contact-band {
+        view-timeline-name: --contact;
+      }
+
+      /* The heading's words rise in one after another as the band scrolls in */
+      .contact-word {
+        animation: contact-rise linear both;
+        animation-timeline: --contact;
+        animation-range: entry calc(var(--w) * 6%) entry calc(var(--w) * 6% + 45%);
+      }
+
+      .contact-ring {
+        animation: contact-turn linear both;
+        animation-timeline: --contact;
+      }
+
+      .contact-disc {
+        animation: contact-disc-in linear both;
+        animation-timeline: --contact;
+        animation-range: entry 10% entry 80%;
+      }
+
+      .contact-ticker {
+        animation: contact-drift linear both;
+        animation-timeline: --contact;
+      }
+
+      .contact-email {
+        animation: contact-underline linear both;
+        animation-timeline: --contact;
+        animation-range: entry 45% entry 95%;
+      }
+    }
+  }
+}
+
+@keyframes contact-rise {
+  from {
+    transform: translate3d(0, 0.7em, 0) rotate(4deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes contact-turn {
+  from {
+    transform: rotate(-90deg);
+  }
+  to {
+    transform: rotate(150deg);
+  }
+}
+
+@keyframes contact-disc-in {
+  from {
+    transform: scale(0.7) rotate(-12deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes contact-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-25%, 0, 0);
+  }
+}
+
+@keyframes contact-underline {
+  from {
+    background-size: 0% 3px;
+  }
+  to {
+    background-size: 100% 3px;
   }
 }
