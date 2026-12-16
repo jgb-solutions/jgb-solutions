@@ -1,4 +1,4 @@
-// The JGB Solutions logo as vectors, copied from the JGB Tools repo (packages/core/src/brand.ts,
+// The JGB Solutions logo as vectors, copied from the Tools repo (packages/core/src/brand.ts,
 // logoLayout('horizontal', { word: 'SOLUTIONS', size: 0.427 })). Replace with the shared brand kit
 // once it exists. Used by the Logo component and scripts/generate-brand-images.ts.
 

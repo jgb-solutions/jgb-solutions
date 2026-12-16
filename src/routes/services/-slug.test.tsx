@@ -15,7 +15,7 @@ mock.module('content-collections', () =>
       },
       {
         slug: 'jgb-tools',
-        title: 'JGB Tools',
+        title: 'Tools',
         category: 'WEB TOOLS',
         description: 'Free tools.',
         image: '/tools.jpg',
@@ -66,7 +66,7 @@ describe('Service page', () => {
 
   it.each([
     ['social-media', 'Social Media'],
-    // The JGB Tools app isn't in the stores yet, so Mobile Apps has no examples
+    // The Tools app isn't in the stores yet, so Mobile Apps has no examples
     ['mobile-apps', 'Mobile Apps'],
   ])('hides the examples section on %s, which has none', async (slug, title) => {
     renderWithRouter({ initialEntries: [`/services/${slug}`] })

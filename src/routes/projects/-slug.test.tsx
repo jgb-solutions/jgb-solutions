@@ -21,7 +21,7 @@ mock.module('content-collections', () =>
       },
       {
         slug: 'jgb-tools',
-        title: 'JGB Tools',
+        title: 'Tools',
         category: 'WEB TOOLS',
         description: 'Free tools.',
         client: 'JGB SOLUTIONS',
@@ -63,7 +63,7 @@ describe('Project page', () => {
 
   it('links to the next project, wrapping around', async () => {
     renderWithRouter({ initialEntries: ['/projects/test-project'] })
-    expect(await screen.findByRole('link', { name: 'Next project: JGB Tools' })).toHaveAttribute(
+    expect(await screen.findByRole('link', { name: 'Next project: Tools' })).toHaveAttribute(
       'href',
       '/projects/jgb-tools'
     )

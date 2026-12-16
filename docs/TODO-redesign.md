@@ -22,7 +22,7 @@ Items marked **(you)** need a decision, content or an action from you.
 ## 3. Follow-ups
 
 - [ ] Redeploy the other product sites so their "More from JGB Solutions" footers pick up the new products list (`products.json`: Top Facts and OnAir added 2026-11-01, Cinetta and Musivo under their new names, and the categories and icons).
-- [ ] When the JGB Tools app is in the stores: add it back as an example on the Mobile Apps page.
+- [ ] When the Tools app is in the stores: add it back as an example on the Mobile Apps page.
 
 ## Done
 
@@ -47,4 +47,4 @@ Items marked **(you)** need a decision, content or an action from you.
 - [ ] Turn the blog back on when there are business posts (`FEATURES.blog` in `src/lib/features.ts`), and restyle the post pages then.
 - [ ] Add Fake Jobs, Top Everything and Okap Lakay when they're live (product or client work: you decide).
 - [ ] Bring Ti Kwen Pam back if it gets a redesign.
-- [ ] Shared JGB brand kit to replace the logo copied from JGB Tools.
+- [ ] Shared JGB brand kit to replace the logo copied from the Tools repo.

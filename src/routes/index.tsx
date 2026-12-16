@@ -18,12 +18,12 @@ const copy = defineCopy({
   en: {
     title: 'JGB Solutions - Websites, E-commerce, Mobile Apps & Social Media',
     description:
-      'JGB Solutions designs and builds websites, Shopify online stores, mobile apps and social media for businesses, and makes its own products like JGB Tools. Based in Laval, Québec. Contact us for a quote.',
+      'JGB Solutions designs and builds websites, Shopify online stores, mobile apps and social media for businesses, and makes its own products like Tools and Cinetta. Based in Laval, Québec. Contact us for a quote.',
   },
   fr: {
     title: 'JGB Solutions - Sites web, commerce en ligne, applications mobiles et réseaux sociaux',
     description:
-      'JGB Solutions conçoit et réalise des sites web, des boutiques en ligne Shopify, des applications mobiles et la gestion des réseaux sociaux pour les entreprises, et crée ses propres produits comme JGB Tools. Établie à Laval, au Québec. Contactez-nous pour un devis.',
+      'JGB Solutions conçoit et réalise des sites web, des boutiques en ligne Shopify, des applications mobiles et la gestion des réseaux sociaux pour les entreprises, et crée ses propres produits comme Tools et Cinetta. Établie à Laval, au Québec. Contactez-nous pour un devis.',
   },
 })
 

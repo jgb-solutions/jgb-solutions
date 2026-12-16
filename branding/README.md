@@ -35,6 +35,6 @@ The LinkedIn and X covers keep the text on the right, since those sites put the 
 
 ## Rules
 
-- JGB is always paired with the product or company name (JGB Solutions, JGB Tools…), beside or under it.
+- JGB is always paired with the product or company name (JGB Solutions…), beside or under it.
 - Keep a clear space around the logo of at least the height of the "J".
 - Don't stretch, recolor, outline or add effects to the logo.

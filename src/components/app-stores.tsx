@@ -8,9 +8,9 @@ const copy = defineCopy({
     availableOn: 'Available on',
     web: 'Web',
     getApp: 'Get the app',
-    googlePlay: 'Get it on Google Play',
+    googlePlay: 'Get the it app on Google Play',
     appStore: 'Download on the App Store',
-    getOnGooglePlay: (name: string) => `Get ${name} on Google Play`,
+    getOnGooglePlay: (name: string) => `Get the ${name} app on Google Play`,
     trademark: 'Google Play and the Google Play logo are trademarks of Google LLC.',
   },
   fr: {
@@ -19,7 +19,7 @@ const copy = defineCopy({
     getApp: 'Télécharger l’application',
     googlePlay: 'Disponible sur Google Play',
     appStore: 'Télécharger dans l’App Store',
-    getOnGooglePlay: (name: string) => `Téléchargez ${name} sur Google Play`,
+    getOnGooglePlay: (name: string) => `Téléchargez l’application ${name} sur Google Play`,
     trademark: 'Google Play et le logo Google Play sont des marques de commerce de Google LLC.',
   },
 })

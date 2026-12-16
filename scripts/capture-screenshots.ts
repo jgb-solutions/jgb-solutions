@@ -100,6 +100,9 @@ try {
       // Animated heroes hold one steady frame for the shot.
       reducedMotion: project.reducedMotion ? 'reduce' : 'no-preference',
     })
+    // wsrv.nl refuses this machine's IP: block it here so sites fall back to their original images
+    // at once, instead of sending it requests it will refuse.
+    await context.route('https://wsrv.nl/**', route => route.abort())
     const page = await context.newPage()
     const names = ['featured', ...project.shots.slice(1).map((_, i) => `screenshot-${i + 1}`)]
     for (const [i, shot] of project.shots.entries()) {
