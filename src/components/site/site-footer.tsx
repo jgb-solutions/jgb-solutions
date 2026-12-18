@@ -1,5 +1,4 @@
 import { Link, useRouterState } from '@tanstack/react-router'
-import { PlayTrademark } from '@/components/app-stores'
 import { Instagram, Linkedin } from '@/components/site/brand-icons'
 import { ContactSection } from '@/components/site/contact-section'
 import { LanguageSwitch } from '@/components/site/language-switch'
@@ -193,7 +192,6 @@ export function SiteFooter({ share = true }: { share?: boolean }) {
                   </a>
                 </li>
               </ul>
-              <PlayTrademark className='text-xs text-muted-paper' />
             </Container>
           </div>
         )}
