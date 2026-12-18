@@ -8,11 +8,12 @@ import type { RefObject } from 'react'
  * spring-like surges: fast, a small overshoot, then slow. Every few seconds the hero turns from
  * black with orange waves to orange with black waves, and back.
  *
- * Contrast at every frame: the colours never fade through a grey where neither black nor white
- * text is readable. The text switches colour at the one point where both give the same contrast
- * (about 4.5:1 on the plain background), and the waves and the glow fade out around that point,
- * so nothing behind the text makes it worse. The frames that would land exactly on that point are
- * skipped.
+ * Everything turns as one (owner, 2026-12-18: the text and underline snapped while the background
+ * glided). The flood follows `turnProgress` with no skips, and the same frame sets `--hero-tone`,
+ * a smoothstep of the mix.
+ * The text, underline and dot colours are `color-mix()` of their dark and light values by that
+ * factor, so they fade with the background. The contrast dips briefly in the middle of the turn
+ * (accepted by the owner). The waves and the glow fade out around the middle (`decorStrength`).
  *
  * It draws after the first paint (the server sends the black hero), stops when the hero is off
  * screen, the tab is hidden or the visitor pressed pause, and shows the black hero still for
@@ -94,11 +95,14 @@ export function turnProgress(t: number) {
   return 1 - smooth((s - 2 * HOLD - TURN) / TURN)
 }
 
-/** Orange share of the hero at time `t` (seconds), never inside the unreadable gap. */
-export function colourMix(t: number) {
-  let mix = turnProgress(t)
-  if (mix > WHITE_MAX_MIX && mix < BLACK_MIN_MIX) mix = mix < SWITCH ? WHITE_MAX_MIX : BLACK_MIN_MIX
-  return mix
+/**
+ * How far the text and accents have turned from their dark set (0) to their light set (1) at a
+ * given mix: a smoothstep across the whole turn. The band where both text colours fail 4.5:1 is
+ * only about 4% of the mix wide, so a smoothstep across just that band would still snap in a few
+ * frames; the full range keeps the text turning for as long as the background does.
+ */
+export function toneFactor(mix: number) {
+  return smooth(clamp01(mix))
 }
 
 /**
@@ -168,11 +172,14 @@ export function HeroCycle({
 
     const draw = () => {
       const still = reducedMotion.matches
-      const mix = still ? 0 : colourMix(clock)
+      const mix = still ? 0 : turnProgress(clock)
       const strength = decorStrength(mix)
       const light = mix >= SWITCH
 
+      // Only the wave colour and which glow shows are discrete: `data-tone` names the nearer side.
+      // The text and accent colours use the continuous `--hero-tone`, set in the same frame.
       section.dataset.tone = light ? 'light' : 'dark'
+      section.style.setProperty('--hero-tone', String(toneFactor(mix)))
       section.style.setProperty('--hero-wipe', String(still ? 0 : turnProgress(clock)))
       flood.style.opacity = String(mix)
       warmGlow.style.opacity = String(light ? 0 : strength)

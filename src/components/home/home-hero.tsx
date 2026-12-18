@@ -36,8 +36,8 @@ const copy = defineCopy({
 
 /**
  * The home page's opening band. It starts black with orange waves and turns to orange with black
- * waves and back (`HeroCycle`); `data-tone` switches the text colours (`.hero-cycle` in
- * globals.css) at the point where both stay readable.
+ * waves and back (`HeroCycle`); `--hero-tone` fades the text and accent colours with the
+ * background (`.hero-cycle` in globals.css); `data-tone` only names the nearer side.
  */
 
 export function HomeHero() {

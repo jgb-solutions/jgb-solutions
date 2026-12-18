@@ -114,16 +114,30 @@
 
 /*
  * The home hero, version C (owner, 2026-12-15): it turns from black to orange and back
- * (`HeroCycle` sets the flood's opacity and `data-tone`). The tone switches the text colours at the
- * point where white and black text are equally readable; the waves and glows fade out around it.
+ * (`HeroCycle` sets the flood's opacity and `--hero-tone`, 0 dark … 1 light, in the same frame).
+ * The text, underline and dot colours are `color-mix()` in oklab of the dark and light sets by that
+ * factor, so they fade with the background; the waves and glows fade out around the middle.
  * The glows drift with `transform` only; the pause button stops them, and they stay still for
  * anyone who asked for less motion.
  */
 @layer components {
   .hero-cycle {
-    --hero-fg: var(--color-paper);
-    --hero-accent: var(--color-brand);
-    --hero-on-accent: var(--color-ink);
+    --hero-tone: 0;
+    --hero-fg: color-mix(
+      in oklab,
+      var(--color-ink) calc(var(--hero-tone) * 100%),
+      var(--color-paper)
+    );
+    --hero-accent: color-mix(
+      in oklab,
+      var(--color-ink) calc(var(--hero-tone) * 100%),
+      var(--color-brand)
+    );
+    --hero-on-accent: color-mix(
+      in oklab,
+      var(--color-paper) calc(var(--hero-tone) * 100%),
+      var(--color-ink)
+    );
     --hero-wipe: 0;
     color: var(--hero-fg);
   }
@@ -195,12 +209,6 @@
     .button-sweep {
       transition: none;
     }
-  }
-
-  .hero-cycle[data-tone='light'] {
-    --hero-fg: var(--color-ink);
-    --hero-accent: var(--color-ink);
-    --hero-on-accent: var(--color-paper);
   }
 
   .hero-backdrop {

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { SWITCH, colourMix, decorStrength, turnProgress } from './hero-cycle'
+import { SWITCH, decorStrength, toneFactor, turnProgress } from './hero-cycle'
 
 const channel = (value: number) => {
   const c = value / 255
@@ -18,13 +18,42 @@ const mix = (a: Array<number>, b: Array<number>, t: number) =>
   a.map((v, i) => v + ((b[i] ?? 0) - v) * t)
 
 describe('hero colour cycle', () => {
-  test('the text keeps 4.5:1 on the plain background at every frame of the cycle', () => {
-    for (let t = 0; t < 40; t += 0.005) {
-      const m = colourMix(t)
-      const background = mix(INK, ORANGE, m)
-      const text = m >= SWITCH ? INK : WHITE
-      expect(contrast(text, background)).toBeGreaterThanOrEqual(4.5)
+  test('the text, accents and background all move together, with no jumps between frames', () => {
+    const FG_DARK = WHITE
+    const FG_LIGHT = INK
+    const colours = (t: number) => {
+      const m = turnProgress(t)
+      const tone = toneFactor(m)
+      return [...mix(INK, ORANGE, m), ...mix(FG_DARK, FG_LIGHT, tone), ...mix(ORANGE, INK, tone)]
     }
+    let biggest = 0
+    let last = colours(0)
+    for (let t = 0.016; t < 40; t += 0.016) {
+      const now = colours(t)
+      now.forEach((v, i) => {
+        biggest = Math.max(biggest, Math.abs(v - (last[i] ?? 0)))
+      })
+      last = now
+    }
+    // A channel moves at most 12 of 255 per 16 ms frame (the old skip jumped 100+)
+    expect(biggest).toBeLessThan(12)
+  })
+
+  test('the tone factor is continuous, monotonic in the mix and covers 0 to 1', () => {
+    expect(toneFactor(0)).toBe(0)
+    expect(toneFactor(1)).toBe(1)
+    let last = 0
+    for (let m = 0; m <= 1; m += 0.001) {
+      const tone = toneFactor(m)
+      expect(tone).toBeGreaterThanOrEqual(last)
+      expect(tone - last).toBeLessThan(0.01)
+      last = tone
+    }
+  })
+
+  test('the text is fully readable on plain black and on plain orange', () => {
+    expect(contrast(WHITE, mix(INK, ORANGE, 0))).toBeGreaterThanOrEqual(4.5)
+    expect(contrast(INK, mix(INK, ORANGE, 1))).toBeGreaterThanOrEqual(4.5)
   })
 
   test('both main button layers keep 4.5:1, so the sweep never shows an unreadable label', () => {
@@ -32,25 +61,22 @@ describe('hero colour cycle', () => {
     expect(contrast(WHITE, INK)).toBeGreaterThanOrEqual(4.5)
   })
 
-  test('the button sweep glides with no jumps and follows the hero', () => {
+  test('the button sweep glides with no jumps', () => {
     let biggest = 0
     let last = turnProgress(0)
     for (let t = 0.005; t < 40; t += 0.005) {
       const now = turnProgress(t)
       biggest = Math.max(biggest, Math.abs(now - last))
       last = now
-      // Fully black when the hero is black, fully covered when it is orange
-      if (colourMix(t) === 0) expect(now).toBe(0)
-      if (colourMix(t) === 1) expect(now).toBe(1)
     }
     // At most 0.3% of the button per 5 ms (60 fps moves 3.3x that: ~1% per frame)
     expect(biggest).toBeLessThan(0.004)
   })
 
   test('starts black and reaches full orange', () => {
-    expect(colourMix(0)).toBe(0)
+    expect(turnProgress(0)).toBe(0)
     let max = 0
-    for (let t = 0; t < 20; t += 0.1) max = Math.max(max, colourMix(t))
+    for (let t = 0; t < 20; t += 0.1) max = Math.max(max, turnProgress(t))
     expect(max).toBe(1)
   })
 
