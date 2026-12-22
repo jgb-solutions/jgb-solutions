@@ -8,7 +8,7 @@ const copy = defineCopy({
     availableOn: 'Available on',
     web: 'Web',
     getApp: 'Get the app',
-    googlePlay: 'Get the it app on Google Play',
+    googlePlay: 'Get it on Google Play',
     appStore: 'Download on the App Store',
     getOnGooglePlay: (name: string) => `Get the ${name} app on Google Play`,
     trademark: 'Google Play and the Google Play logo are trademarks of Google LLC.',

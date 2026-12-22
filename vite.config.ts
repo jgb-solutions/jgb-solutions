@@ -93,7 +93,7 @@ export default defineConfig({
 						"x-content-type-options": "nosniff",
 						"x-frame-options": "DENY",
 						"referrer-policy": "strict-origin-when-cross-origin",
-						"permissions-policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+						"permissions-policy": "camera=(), microphone=(), geolocation=()"
 					}
 				},
 				// English slugs under /fr (/fr/about → /fr/a-propos): 301s answered by Vercel's edge,
