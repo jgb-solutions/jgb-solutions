@@ -3,7 +3,6 @@ import { createServerFn } from '@tanstack/react-start'
 import { allFrenchProjectPages, allProjectPages } from 'content-collections'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import type { Locale } from '@/lib/i18n'
-import { MdxRenderer } from '@/components/mdx-provider'
 import { Container, SectionLabel, Sweep, buttonStyles } from '@/components/site/section'
 import { SiteFooter } from '@/components/site/site-footer'
 import { SiteHeader } from '@/components/site/site-header'
@@ -65,7 +64,7 @@ const getProject = createServerFn({ method: 'GET' })
   .handler(({ data: { slug, locale } }) => {
     const ordered = [...projectsFor(locale)].sort((a, b) => a.order - b.order)
     const index = ordered.findIndex(p => p.slug === slug)
-    // The page's write-up (compiled MDX) is read here, on the server only. The French page lays
+    // The page's write-up (its HTML) is read here, on the server only. The French page lays
     // the French write-up over the English project (images, links and dates stay).
     const english = allProjectPages.find(p => p.slug === slug)
     const french = locale === 'fr' ? allFrenchProjectPages.find(p => p.slug === slug) : undefined
@@ -77,7 +76,7 @@ const getProject = createServerFn({ method: 'GET' })
             description: french.description,
             summary: french.summary ?? english.summary,
             services: french.services ?? english.services,
-            mdx: french.mdx,
+            html: french.html,
             beforeAfter: english.beforeAfter?.map((pair, i) => ({
               ...pair,
               label: french.beforeAfterLabels?.[i] ?? pair.label,
@@ -201,9 +200,8 @@ function ProjectDetailPage() {
         </Container>
 
         <Container className='grid grid-cols-1 gap-12 py-12 md:py-16 lg:grid-cols-[1fr_18rem] lg:gap-16'>
-          <article className={proseClasses}>
-            <MdxRenderer code={project.mdx} />
-          </article>
+          {/* Our own write-up, compiled to HTML at build time (content-collections.ts) */}
+          <article className={proseClasses} dangerouslySetInnerHTML={{ __html: project.html }} />
 
           <aside className='flex flex-col gap-8 lg:sticky lg:top-28 lg:self-start'>
             {details.length > 0 && (

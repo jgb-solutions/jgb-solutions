@@ -3,7 +3,6 @@ import { allPostPages } from 'content-collections'
 import { createServerFn } from '@tanstack/react-start'
 import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
-import { MdxRenderer } from '@/components/mdx-provider'
 import { createPageSEO } from '@/lib/seo'
 import { FEATURES } from '@/lib/features'
 
@@ -113,9 +112,10 @@ function PostDetailPage() {
           </div>
 
           {/* Article Content */}
-          <div className='prose prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-headings:mb-2 prose-p:text-muted-foreground prose-li:text-muted-foreground prose-strong:text-foreground prose-img:rounded-2xl prose-img:shadow-lg'>
-            <MdxRenderer code={post.mdx} />
-          </div>
+          <div
+            className='prose prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-headings:mb-2 prose-p:text-muted-foreground prose-li:text-muted-foreground prose-strong:text-foreground prose-img:rounded-2xl prose-img:shadow-lg'
+            dangerouslySetInnerHTML={{ __html: post.html }}
+          />
         </div>
       </article>
 

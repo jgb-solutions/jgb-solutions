@@ -16,7 +16,7 @@ mock.module('content-collections', () =>
         date: '2024-01-01',
         readTime: '5 min',
         image: '/test.png',
-        mdx: 'MDX Content',
+        html: '<h2>Write-up heading</h2>',
       },
     ],
     allProjects: [],
@@ -26,10 +26,6 @@ mock.module('content-collections', () =>
 // Mock Components
 mock.module('@/components/site/site-header', () => ({ SiteHeader: () => <div>Navbar</div> }))
 mock.module('@/components/site/site-footer', () => ({ SiteFooter: () => <div>Footer</div> }))
-mock.module('@/components/mdx-provider', () => ({
-  MdxRenderer: () => <div data-testid='mdx-content'>MDX Rendered</div>,
-}))
-
 // Imported after the mocks above, so they read the mocked modules
 const { renderWithRouter } = await import('@/test/router-utils')
 
@@ -44,6 +40,6 @@ describe('Post Detail Route', () => {
     expect(await screen.findByText('5 min')).toBeInTheDocument()
 
     // Check MDX content
-    expect(await screen.findByTestId('mdx-content')).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Write-up heading' })).toBeInTheDocument()
   })
 })

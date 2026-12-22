@@ -53,6 +53,10 @@ jobs:
       - name: Build
         run: bun run build
 
+      # Every built page has its Content-Security-Policy, matching its inline scripts
+      - name: CSP check
+        run: bun run csp:check
+
       # SEO check: serve a production build and check every page in the sitemap
       # (one h1, titles, descriptions, canonical, Open Graph/X tags, structured data, alt text)
       - name: SEO check
