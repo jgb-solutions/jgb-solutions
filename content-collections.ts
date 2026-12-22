@@ -1,8 +1,20 @@
 import { defineCollection, defineConfig } from '@content-collections/core'
 import { compileMDX } from '@content-collections/mdx'
+import { MDXContent } from '@content-collections/mdx/react'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { z } from 'zod'
 import { frenchTypography } from './src/lib/i18n-typography'
 import { overviewOf } from './src/lib/overview'
+
+/**
+ * Compiles a write-up to HTML at build time. Rendering MDX in the browser runs the compiled code
+ * through `new Function`, which the Content-Security-Policy refuses (no 'unsafe-eval').
+ */
+async function compileToHtml(...args: Parameters<typeof compileMDX>) {
+  const code = await compileMDX(...args)
+  return renderToStaticMarkup(createElement(MDXContent, { code }))
+}
 
 const postSchema = {
   directory: 'content/posts',
@@ -22,7 +34,7 @@ const postSchema = {
 
 /**
  * Posts for lists (cards, the sitemap): no body. Their pages read `allPostPages`, which has the
- * compiled MDX, only on the server, so the browser never downloads every post.
+ * write-up's HTML, only on the server, so the browser never downloads every post.
  */
 const posts = defineCollection({
   name: 'posts',
@@ -34,8 +46,8 @@ const postPages = defineCollection({
   name: 'postPages',
   ...postSchema,
   transform: async (document, context) => {
-    const mdx = await compileMDX(context, document)
-    return { ...document, slug: document._meta.path, mdx }
+    const html = await compileToHtml(context, document)
+    return { ...document, slug: document._meta.path, html }
   },
 })
 
@@ -79,7 +91,7 @@ const projectSchema = {
 
 /**
  * Projects for lists and cards (home, products, services, work, sitemap): the frontmatter plus the
- * overview paragraph, no body. Project pages read `allProjectPages`, which has the compiled MDX,
+ * overview paragraph, no body. Project pages read `allProjectPages`, which has the write-up's HTML,
  * only in their server function, so the browser never downloads every write-up.
  */
 const projects = defineCollection({
@@ -96,8 +108,8 @@ const projectPages = defineCollection({
   name: 'projectPages',
   ...projectSchema,
   transform: async (document, context) => {
-    const mdx = await compileMDX(context, document)
-    return { ...document, slug: document._meta.path, mdx }
+    const html = await compileToHtml(context, document)
+    return { ...document, slug: document._meta.path, html }
   },
 })
 
@@ -159,11 +171,11 @@ const frenchProjectPages = defineCollection({
   name: 'frenchProjectPages',
   ...frenchProjectSchema,
   transform: async (document, context) => {
-    const mdx = await compileMDX(context, {
+    const html = await compileToHtml(context, {
       ...document,
       content: frenchTypography(document.content),
     })
-    return { ...french(document), slug: document._meta.path, mdx }
+    return { ...french(document), slug: document._meta.path, html }
   },
 })
 

@@ -43,12 +43,7 @@ function appStoresPreview(): Plugin | undefined {
 export default defineConfig({
 	// TanStack Redact (smaller React): bundle server dependencies so their React imports are redirected too
 	ssr: {
-		noExternal: true,
-		// The dev server's SSR runner can't run CommonJS. @content-collections/mdx/react imports
-		// mdx-bundler/client, which ships only CommonJS, so dev pre-bundles the pair to ESM
-		// (listing mdx-bundler/client alone isn't enough: its importer kept the raw file).
-		// Production builds convert CommonJS themselves and don't use this.
-		optimizeDeps: { include: ["@content-collections/mdx/react"] }
+		noExternal: true
 	},
 	resolve: {
 		alias: [
@@ -91,8 +86,8 @@ export default defineConfig({
 		nitro({
 			preset: process.env.BUILD_TARGET === "bun" ? "bun" : "vercel",
 			routeRules: {
-				// Security headers on every response (pages, assets, server functions). No CSP yet: the
-				// site has inline scripts and a strict policy needs nonces, so it is a separate change.
+				// Security headers on every response (pages, assets, server functions). The
+				// Content-Security-Policy is per page: scripts/apply-csp.ts and src/start.ts.
 				"/**": {
 					headers: {
 						"x-content-type-options": "nosniff",

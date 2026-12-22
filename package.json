@@ -7,7 +7,8 @@
   "scripts": {
     "audit": "bun audit --audit-level=high",
     "dev": "vite",
-    "build": "bun --bun vite build",
+    "build": "bun --bun vite build && bun scripts/apply-csp.ts",
+    "csp:check": "bun scripts/apply-csp.ts --check",
     "start": "vite preview",
     "lint": "eslint . --fix",
     "lint:check": "eslint .",

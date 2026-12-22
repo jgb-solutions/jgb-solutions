@@ -16,7 +16,7 @@ mock.module('content-collections', () =>
         image: '/featured.jpg',
         services: ['React', 'Node'],
         gallery: ['/img1.png', '/img2.png'],
-        mdx: 'MDX Content',
+        html: '<h2>Write-up heading</h2>',
         order: 1,
       },
       {
@@ -26,17 +26,13 @@ mock.module('content-collections', () =>
         description: 'Free tools.',
         client: 'JGB SOLUTIONS',
         image: '/tools.jpg',
-        mdx: 'MDX Content',
+        html: '<h2>Write-up heading</h2>',
         order: 2,
       },
     ],
     allPosts: [],
   })
 )
-
-mock.module('@/components/mdx-provider', () => ({
-  MdxRenderer: () => <div data-testid='mdx-content'>MDX Rendered</div>,
-}))
 
 // Imported after the mocks above, so they read the mocked modules
 const { renderWithRouter } = await import('@/test/router-utils')
@@ -53,7 +49,7 @@ describe('Project page', () => {
     expect(screen.getByText('Test Client')).toBeInTheDocument()
     expect(screen.getByText('2024')).toBeInTheDocument()
     expect(screen.getByText('React')).toBeInTheDocument()
-    expect(screen.getByTestId('mdx-content')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Write-up heading' })).toBeInTheDocument()
     expect(screen.getByRole('img', { name: 'Test Project screenshot 2' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /visit the site/i })).toHaveAttribute(
       'href',

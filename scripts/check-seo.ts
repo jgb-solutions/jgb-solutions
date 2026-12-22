@@ -4,7 +4,7 @@
  * (business on every page, breadcrumbs on inner pages) and alt text on every image. Every page is
  * checked in both languages: its own lang and og:locale, hreflang links to its English, French and
  * x-default versions, and no English sentences left on French pages. Also checks robots.txt and
- * that unknown pages return a real 404.
+ * that unknown pages return a real 404, and the Content-Security-Policy headers.
  *
  *   bun scripts/check-seo.ts                         # the live site
  *   bun scripts/check-seo.ts http://localhost:3000   # a local production build (CI does this)
@@ -21,7 +21,11 @@ const fail = (page: string, message: string) => problems.push(`${page}: ${messag
 
 async function get(path: string) {
   const response = await fetch(`${base}${path}`, { redirect: 'manual' })
-  return { status: response.status, text: await response.text() }
+  return {
+    status: response.status,
+    text: await response.text(),
+    csp: response.headers.get('content-security-policy') ?? '',
+  }
 }
 
 const attr = (tag: string, name: string) =>
@@ -166,11 +170,18 @@ async function main() {
     const page = await get(path)
     if (page.status !== 200) fail(path, `returned ${page.status}`)
     else checkPage(path, page.text, seen)
+    // Vercel's edge sends the pages' policy, so only the live site can be checked for it here
+    // (`bun run csp:check` checks the build)
+    if (base === SITE_URL && !page.csp.includes("'sha256-"))
+      fail(path, 'no Content-Security-Policy with script hashes')
   }
 
   for (const path of ['/this-page-does-not-exist', '/fr/this-page-does-not-exist']) {
     const missing = await get(path)
     if (missing.status !== 404) fail(path, `should return 404, got ${missing.status}`)
+    const nonce = /'nonce-([^']+)'/.exec(missing.csp)?.[1]
+    if (!nonce || !missing.text.includes(`nonce="${nonce}"`))
+      fail(path, 'no Content-Security-Policy nonce matching its scripts')
   }
   if (!entries.some(([, loc]) => loc === `${SITE_URL}/fr`))
     fail('/sitemap.xml', 'the French pages are missing')
