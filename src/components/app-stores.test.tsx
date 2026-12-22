@@ -28,7 +28,7 @@ describe('PlatformChips', () => {
 describe('StoreBadges', () => {
   it('links the official badges to the store pages', () => {
     render(<StoreBadges links={filled} />)
-    const play = screen.getByRole('img', { name: 'Get the it app on Google Play' })
+    const play = screen.getByRole('img', { name: 'Get it on Google Play' })
     const apple = screen.getByRole('img', { name: 'Download on the App Store' })
     expect(play.getAttribute('src')).toBe('/assets/images/badges/google-play.png')
     expect(apple.getAttribute('src')).toBe('/assets/images/badges/app-store.svg')
@@ -38,7 +38,7 @@ describe('StoreBadges', () => {
 
   it('shows only the stores with a link', () => {
     render(<StoreBadges links={androidOnly} />)
-    expect(screen.getByRole('img', { name: 'Get the it app on Google Play' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Get it on Google Play' })).toBeInTheDocument()
     expect(screen.queryByRole('img', { name: 'Download on the App Store' })).toBeNull()
   })
 
