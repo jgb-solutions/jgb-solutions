@@ -42,6 +42,19 @@
       }
     },
     {
+      "id": "sealedhub",
+      "name": "SealedHub",
+      "tagline": "Apps from official sources",
+      "taglines": {
+        "fr": "Applis de sources officielles",
+        "es": "Apps de fuentes oficiales"
+      },
+      "url": "https://sealedhub.jgb.solutions/",
+      "kind": "web-app",
+      "category": "Tools",
+      "icon": "https://jgb.solutions/assets/images/products/sealedhub.svg"
+    },
+    {
       "id": "cinetta",
       "name": "Cinetta",
       "tagline": "Where to watch any title",
