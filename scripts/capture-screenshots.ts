@@ -95,6 +95,8 @@ try {
       // Some of our own sites turn away "HeadlessChrome" as a crawler; for those only (`ownSite`),
       // the capture says Chrome. Client and third-party sites get the default, and a block is reported.
       ...(project.ownSite ? { userAgent: await chromeUserAgent() } : {}),
+      // Our own strict sites (SealedHub) refuse the style tag that hides banners; only this browser skips it.
+      bypassCSP: project.ownSite ?? false,
       locale: project.locale ?? 'en-CA',
       colorScheme: project.colorScheme ?? 'light',
       // Animated heroes hold one steady frame for the shot.
@@ -102,7 +104,13 @@ try {
     })
     // wsrv.nl refuses this machine's IP: block it here so sites fall back to their original images
     // at once, instead of sending it requests it will refuse.
-    await context.route('https://wsrv.nl/**', route => route.abort())
+    // A site whose icons and pictures come only from wsrv.nl sets `allowWsrv` (it answered on 2026-12-23).
+    if (!project.allowWsrv) await context.route('https://wsrv.nl/**', route => route.abort())
+    // Our own captures aren't visits: keep them out of the statistics.
+    await context.route(
+      /googletagmanager\.com|google-analytics\.com|cloudflareinsights\.com/,
+      route => route.abort()
+    )
     const page = await context.newPage()
     const names = ['featured', ...project.shots.slice(1).map((_, i) => `screenshot-${i + 1}`)]
     for (const [i, shot] of project.shots.entries()) {

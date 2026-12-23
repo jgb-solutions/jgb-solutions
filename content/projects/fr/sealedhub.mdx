@@ -1,0 +1,34 @@
+---
+category: APPLICATION WEB
+description: SealedHub trouve des applications pour Android, Windows, Mac et Linux et vous envoie vers la source officielle de chacune, avec la somme de contrôle et la clé de signature qu’elle publie.
+summary: 'Trouvez des applications pour Android, Windows, Mac et Linux, et téléchargez chacune depuis sa source officielle.'
+services:
+  - SvelteKit
+  - Bun
+  - TypeScript
+  - Tailwind CSS
+  - PostgreSQL
+  - Drizzle ORM
+  - Docker
+updated: '2026-12-23'
+---
+
+## Présentation du projet
+
+SealedHub réunit en une seule recherche les applications de quatre systèmes : Android, Windows, Mac et Linux. Il rassemble les catalogues publics de F-Droid, IzzyOnDroid, winget, Homebrew et Flathub, et y ajoute des pages que nous écrivons nous-mêmes pour des applications Android connues, présentes seulement sur Google Play.
+
+La page de chaque application montre ce que publie sa source : la version, le téléchargement, la somme de contrôle et, pour Android, la clé de signature. Le téléchargement vient toujours de la boutique, ou de l’adresse que la boutique indique pour le développeur. SealedHub ne stocke, ne modifie et ne reconditionne aucune application. Le site est offert en anglais, en français et en espagnol.
+
+## Le défi
+
+Chercher une application sur le Web mène souvent à des copies, sur des sites de téléchargement que personne n’a vérifiés. Les catalogues officiels existent, mais chacun couvre un seul système, a son propre format et s’adresse surtout aux habitués de la ligne de commande. Nous voulions un seul endroit où chacun peut trouver une application et voir d’où vient son fichier, sans promettre plus que ce que nous pouvons vérifier.
+
+## La solution
+
+Nous avons construit SealedHub avec **SvelteKit** sur **Bun**, et **PostgreSQL** pour le catalogue et sa recherche.
+
+- **Cinq catalogues, lus toutes les trois heures :** chacun devient le même genre de page, avec ses versions, ses liens et ses sommes de contrôle.
+- **Un sceau pour chaque fichier :** la somme de contrôle publiée par la boutique est dessinée comme un sceau, donc une nouvelle version a un nouveau sceau. Il aide à reconnaître un fichier ; ce n’est pas une approbation.
+- **Vérifiez votre copie :** choisissez le fichier téléchargé et votre navigateur compare sa somme de contrôle à celle qui est indiquée. Le fichier ne quitte jamais votre appareil.
+- **Les changements sont retenus :** quand un téléchargement passe à un serveur que l’application n’avait jamais utilisé, ou quand une application Android est signée avec une nouvelle clé, il attend une vérification.
+- **Clair sur ses limites :** une page explique ce qui est vérifié et ce qui ne l’est pas. SealedHub n’ouvre pas et n’analyse pas les applications elles-mêmes.

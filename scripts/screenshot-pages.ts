@@ -23,6 +23,8 @@ export type Project = {
   base: string
   /** One of our own products: the capture may present itself as Chrome (see capture-screenshots.ts). */
   ownSite?: boolean
+  /** Its pictures come only through wsrv.nl: don't block it, or they'd be missing. */
+  allowWsrv?: boolean
   locale?: string
   colorScheme?: 'light' | 'dark'
   /** Capture with prefers-reduced-motion, for pages whose animation would land mid-frame. */
@@ -112,6 +114,20 @@ export const screenshotPages: Record<string, Project> = {
       { path: '/emoji/waving-hand' },
       { path: '/category/food-drink', wait: 4000 },
       { path: '/fr' },
+    ],
+  },
+  sealedhub: {
+    ownSite: true,
+    allowWsrv: true,
+    base: 'https://sealedhub.jgb.solutions',
+    shots: [
+      { path: '/', wait: 2500 },
+      { path: '/apps/org.videolan.vlc', wait: 2500 },
+      { path: '/mac', wait: 2500 },
+      { path: '/linux/org.blender.Blender', wait: 2500 },
+      { path: '/categories', wait: 1500 },
+      { path: '/how-we-check' },
+      { path: '/fr', wait: 2500 },
     ],
   },
   'simone-fievre': {

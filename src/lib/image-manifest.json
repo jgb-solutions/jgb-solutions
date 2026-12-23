@@ -3,954 +3,1642 @@
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/anboudou-creations/featured-4087652bc2",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/anboudou-creations/screenshot-1.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/anboudou-creations/screenshot-1-2d7b75ca9f",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/anboudou-creations/screenshot-2.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/anboudou-creations/screenshot-2-e7d9a47e40",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/anboudou-creations/screenshot-3.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/anboudou-creations/screenshot-3-74a5503ba8",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/anboudou-creations/screenshot-4.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/anboudou-creations/screenshot-4-815000456c",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/anboudou-creations/screenshot-5.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/anboudou-creations/screenshot-5-13c6f75e95",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/anboudou-creations/screenshot-6.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/anboudou-creations/screenshot-6-4cba63a507",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/api-playground/featured.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/api-playground/featured-38e7fe39a3",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/api-playground/screenshot-1.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/api-playground/screenshot-1-6f5c6c806b",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/api-playground/screenshot-2.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/api-playground/screenshot-2-c8446351e9",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/api-playground/screenshot-3.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/api-playground/screenshot-3-c6a013477a",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/api-playground/screenshot-4.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/api-playground/screenshot-4-265fc43de2",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/api-playground/screenshot-5.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/api-playground/screenshot-5-69bf905f3d",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/api-playground/screenshot-6.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/api-playground/screenshot-6-d5a6211642",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/athalea/after-catalogue-phone.jpg": {
     "width": 390,
     "height": 844,
     "base": "/img/projects/athalea/after-catalogue-phone-44e1077698",
-    "widths": [390]
+    "widths": [
+      390
+    ]
   },
   "/assets/images/projects/athalea/after-catalogue.jpg": {
     "width": 1440,
     "height": 900,
     "base": "/img/projects/athalea/after-catalogue-9eba9897c7",
-    "widths": [640, 1024]
+    "widths": [
+      640,
+      1024
+    ]
   },
   "/assets/images/projects/athalea/after-home-phone.jpg": {
     "width": 390,
     "height": 844,
     "base": "/img/projects/athalea/after-home-phone-ac98fda989",
-    "widths": [390]
+    "widths": [
+      390
+    ]
   },
   "/assets/images/projects/athalea/after-home.jpg": {
     "width": 1440,
     "height": 900,
     "base": "/img/projects/athalea/after-home-100994c839",
-    "widths": [640, 1024]
+    "widths": [
+      640,
+      1024
+    ]
   },
   "/assets/images/projects/athalea/after-product-phone.jpg": {
     "width": 390,
     "height": 844,
     "base": "/img/projects/athalea/after-product-phone-6897cc64e2",
-    "widths": [390]
+    "widths": [
+      390
+    ]
   },
   "/assets/images/projects/athalea/after-product.jpg": {
     "width": 1440,
     "height": 900,
     "base": "/img/projects/athalea/after-product-d37318f59f",
-    "widths": [640, 1024]
+    "widths": [
+      640,
+      1024
+    ]
   },
   "/assets/images/projects/athalea/before-catalogue-phone.jpg": {
     "width": 390,
     "height": 844,
     "base": "/img/projects/athalea/before-catalogue-phone-066f6083bb",
-    "widths": [390]
+    "widths": [
+      390
+    ]
   },
   "/assets/images/projects/athalea/before-catalogue.jpg": {
     "width": 1440,
     "height": 900,
     "base": "/img/projects/athalea/before-catalogue-bdb0005293",
-    "widths": [640, 1024]
+    "widths": [
+      640,
+      1024
+    ]
   },
   "/assets/images/projects/athalea/before-home-phone.jpg": {
     "width": 390,
     "height": 844,
     "base": "/img/projects/athalea/before-home-phone-cd51a296f3",
-    "widths": [390]
+    "widths": [
+      390
+    ]
   },
   "/assets/images/projects/athalea/before-home.jpg": {
     "width": 1440,
     "height": 900,
     "base": "/img/projects/athalea/before-home-bfd17301de",
-    "widths": [640, 1024]
+    "widths": [
+      640,
+      1024
+    ]
   },
   "/assets/images/projects/athalea/before-product-phone.jpg": {
     "width": 390,
     "height": 844,
     "base": "/img/projects/athalea/before-product-phone-fc850693c2",
-    "widths": [390]
+    "widths": [
+      390
+    ]
   },
   "/assets/images/projects/athalea/before-product.jpg": {
     "width": 1440,
     "height": 900,
     "base": "/img/projects/athalea/before-product-2a167d6151",
-    "widths": [640, 1024]
+    "widths": [
+      640,
+      1024
+    ]
   },
   "/assets/images/projects/athalea/featured.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/athalea/featured-2faef1d15f",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/athalea/screenshot-1.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/athalea/screenshot-1-2faef1d15f",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/athalea/screenshot-2.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/athalea/screenshot-2-25b6722c9e",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/athalea/screenshot-3.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/athalea/screenshot-3-ddc63fe222",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/athalea/screenshot-4.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/athalea/screenshot-4-ef9e4bb930",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/athalea/screenshot-5.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/athalea/screenshot-5-032b9ea511",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/athalea/screenshot-6.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/athalea/screenshot-6-de7ea18b20",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/cinetta/featured.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/cinetta/featured-1740e77b4f",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/cinetta/screenshot-1.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/cinetta/screenshot-1-c63b8fc536",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/cinetta/screenshot-2.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/cinetta/screenshot-2-3eed2532b2",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/cinetta/screenshot-3.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/cinetta/screenshot-3-240018ce14",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/cinetta/screenshot-4.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/cinetta/screenshot-4-994951f3e5",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/cinetta/screenshot-5.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/cinetta/screenshot-5-8d6ed0f95d",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/cinetta/screenshot-6.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/cinetta/screenshot-6-9adbc72180",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/domino-club/featured.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/domino-club/featured-7a373199b7",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/domino-club/screenshot-1.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/domino-club/screenshot-1-092d062751",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/domino-club/screenshot-2.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/domino-club/screenshot-2-a170644c36",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/domino-club/screenshot-3.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/domino-club/screenshot-3-a10bd0fd38",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/domino-club/screenshot-4.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/domino-club/screenshot-4-8b5fadf473",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/domino-club/screenshot-5.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/domino-club/screenshot-5-a53447de39",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/domino-club/screenshot-6.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/domino-club/screenshot-6-3a69d67516",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/emojiverse/featured.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/emojiverse/featured-22cf6f07f9",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/emojiverse/screenshot-1.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/emojiverse/screenshot-1-535eddba23",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/emojiverse/screenshot-2.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/emojiverse/screenshot-2-35d32860a9",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/emojiverse/screenshot-3.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/emojiverse/screenshot-3-bd931285af",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/emojiverse/screenshot-4.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/emojiverse/screenshot-4-d8cece7e9b",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/emojiverse/screenshot-5.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/emojiverse/screenshot-5-57b6eb781a",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/emojiverse/screenshot-6.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/emojiverse/screenshot-6-289262fe4e",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/en-avant/featured.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/en-avant/featured-110651afe2",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/en-avant/screenshot-1.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/en-avant/screenshot-1-a6fbd8986f",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/en-avant/screenshot-2.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/en-avant/screenshot-2-fab8c7c66a",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/en-avant/screenshot-3.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/en-avant/screenshot-3-404cc21187",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/en-avant/screenshot-4.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/en-avant/screenshot-4-84a8f6102a",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/en-avant/screenshot-5.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/en-avant/screenshot-5-baec04fe92",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/en-avant/screenshot-6.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/en-avant/screenshot-6-d141e9aedf",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/eneph/featured.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/eneph/featured-a799fd0db0",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/eneph/screenshot-1.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/eneph/screenshot-1-b548392134",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/eneph/screenshot-2.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/eneph/screenshot-2-79024d5670",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/eneph/screenshot-3.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/eneph/screenshot-3-61ffc5db36",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/eneph/screenshot-4.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/eneph/screenshot-4-546f2363a4",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/eneph/screenshot-5.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/eneph/screenshot-5-07cbaf37e8",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/eneph/screenshot-6.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/eneph/screenshot-6-e6d684ad58",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/experience-exquise/featured.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/experience-exquise/featured-5120e97222",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/experience-exquise/screenshot-1.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/experience-exquise/screenshot-1-50bbde6adb",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/experience-exquise/screenshot-2.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/experience-exquise/screenshot-2-5e210451dd",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/experience-exquise/screenshot-3.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/experience-exquise/screenshot-3-7d6a9d7083",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/experience-exquise/screenshot-4.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/experience-exquise/screenshot-4-9d4ff8e2f3",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/experience-exquise/screenshot-5.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/experience-exquise/screenshot-5-7a44e39844",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/experience-exquise/screenshot-6.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/experience-exquise/screenshot-6-2714c3acd2",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/forum-telecom-haiti/featured.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/forum-telecom-haiti/featured-5990e48647",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/forum-telecom-haiti/screenshot-1.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/forum-telecom-haiti/screenshot-1-8e291e121f",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/forum-telecom-haiti/screenshot-2.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/forum-telecom-haiti/screenshot-2-6d9815ee0a",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/forum-telecom-haiti/screenshot-3.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/forum-telecom-haiti/screenshot-3-7d1e95ed83",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/forum-telecom-haiti/screenshot-4.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/forum-telecom-haiti/screenshot-4-728bdebf0b",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/forum-telecom-haiti/screenshot-5.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/forum-telecom-haiti/screenshot-5-8117a5a312",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/forum-telecom-haiti/screenshot-6.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/forum-telecom-haiti/screenshot-6-006052d597",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/haiti-numerique-2030/featured.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/haiti-numerique-2030/featured-65d3aa7512",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/haiti-numerique-2030/screenshot-1.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/haiti-numerique-2030/screenshot-1-672451efd5",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/haiti-numerique-2030/screenshot-2.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/haiti-numerique-2030/screenshot-2-ddb9b240c0",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/haiti-numerique-2030/screenshot-3.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/haiti-numerique-2030/screenshot-3-f160220831",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/haiti-numerique-2030/screenshot-4.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/haiti-numerique-2030/screenshot-4-bdcec3e61d",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/haiti-numerique-2030/screenshot-5.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/haiti-numerique-2030/screenshot-5-83c1d0f603",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/haiti-numerique-2030/screenshot-6.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/haiti-numerique-2030/screenshot-6-c9408997e4",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/jc-cantave/featured.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/jc-cantave/featured-e5d2fa79ed",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/jc-cantave/screenshot-1.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/jc-cantave/screenshot-1-3ddb37ea6b",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/jc-cantave/screenshot-2.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/jc-cantave/screenshot-2-55c104f272",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/jc-cantave/screenshot-3.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/jc-cantave/screenshot-3-166979ff5a",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/jc-cantave/screenshot-4.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/jc-cantave/screenshot-4-56738eaf6a",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/jc-cantave/screenshot-5.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/jc-cantave/screenshot-5-a0b4eabd87",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/jc-cantave/screenshot-6.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/jc-cantave/screenshot-6-d4c5eaf2d4",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/jgb-solutions/featured.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/jgb-solutions/featured-996cd537b4",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/jgb-solutions/screenshot-1.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/jgb-solutions/screenshot-1-509fb9e0a0",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/jgb-solutions/screenshot-2.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/jgb-solutions/screenshot-2-81133ce3fe",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/jgb-solutions/screenshot-3.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/jgb-solutions/screenshot-3-642e268f0d",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/jgb-solutions/screenshot-4.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/jgb-solutions/screenshot-4-0f437c26b2",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/jgb-solutions/screenshot-5.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/jgb-solutions/screenshot-5-3634067e16",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/jgb-solutions/screenshot-6.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/jgb-solutions/screenshot-6-e12f3c30f6",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/jgb-tools/featured.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/jgb-tools/featured-bf447bb183",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/jgb-tools/screenshot-1.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/jgb-tools/screenshot-1-80f560906e",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/jgb-tools/screenshot-2.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/jgb-tools/screenshot-2-7c35650a85",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/jgb-tools/screenshot-3.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/jgb-tools/screenshot-3-6b26f6bd77",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/jgb-tools/screenshot-4.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/jgb-tools/screenshot-4-1de5ace747",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/jgb-tools/screenshot-5.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/jgb-tools/screenshot-5-709c5c8b67",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/jgb-tools/screenshot-6.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/jgb-tools/screenshot-6-e95db9abf1",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/musivo/featured.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/musivo/featured-7d8ec45fc9",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/musivo/screenshot-1.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/musivo/screenshot-1-b2daca1e4f",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/musivo/screenshot-2.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/musivo/screenshot-2-d5a946c661",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/musivo/screenshot-3.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/musivo/screenshot-3-b1e8c9ecd6",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/musivo/screenshot-4.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/musivo/screenshot-4-960f703aac",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/musivo/screenshot-5.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/musivo/screenshot-5-c3995f8c29",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/musivo/screenshot-6.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/musivo/screenshot-6-c2256262ae",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/on-air/featured.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/on-air/featured-a5326caba8",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/on-air/screenshot-1.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/on-air/screenshot-1-769d7908b5",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/on-air/screenshot-2.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/on-air/screenshot-2-9941b2f395",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/on-air/screenshot-3.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/on-air/screenshot-3-1483ebb94c",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/on-air/screenshot-4.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/on-air/screenshot-4-8c1778e5c3",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/on-air/screenshot-5.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/on-air/screenshot-5-e8fc0b0a64",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/on-air/screenshot-6.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/on-air/screenshot-6-2684a02b09",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/race/featured.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/race/featured-6d4fafcca4",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/race/screenshot-1.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/race/screenshot-1-ea885ec931",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/race/screenshot-2.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/race/screenshot-2-0a1c0df2de",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/race/screenshot-3.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/race/screenshot-3-8ed221e7c7",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/race/screenshot-4.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/race/screenshot-4-6e7f663b8b",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/race/screenshot-5.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/race/screenshot-5-b1c6bc3a1a",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/race/screenshot-6.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/race/screenshot-6-fcf594cc9a",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
+  },
+  "/assets/images/projects/sealedhub/featured.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "base": "/img/projects/sealedhub/featured-02229e071a",
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
+  },
+  "/assets/images/projects/sealedhub/screenshot-1.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "base": "/img/projects/sealedhub/screenshot-1-09342075b2",
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
+  },
+  "/assets/images/projects/sealedhub/screenshot-2.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "base": "/img/projects/sealedhub/screenshot-2-9a9ed70a12",
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
+  },
+  "/assets/images/projects/sealedhub/screenshot-3.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "base": "/img/projects/sealedhub/screenshot-3-f195738deb",
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
+  },
+  "/assets/images/projects/sealedhub/screenshot-4.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "base": "/img/projects/sealedhub/screenshot-4-6c5c582e29",
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
+  },
+  "/assets/images/projects/sealedhub/screenshot-5.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "base": "/img/projects/sealedhub/screenshot-5-74082c66dc",
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
+  },
+  "/assets/images/projects/sealedhub/screenshot-6.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "base": "/img/projects/sealedhub/screenshot-6-9f0baa9b9e",
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/simone-fievre/featured.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/simone-fievre/featured-beb3e40dfa",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/simone-fievre/screenshot-1.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/simone-fievre/screenshot-1-33f30fd908",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/simone-fievre/screenshot-2.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/simone-fievre/screenshot-2-2c3ab776e8",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/simone-fievre/screenshot-3.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/simone-fievre/screenshot-3-c2e7e66874",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/simone-fievre/screenshot-4.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/simone-fievre/screenshot-4-b80a97384d",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/simone-fievre/screenshot-5.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/simone-fievre/screenshot-5-b3376aacc9",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/simone-fievre/screenshot-6.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/simone-fievre/screenshot-6-341afec9c8",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/street-brawl/featured.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/street-brawl/featured-266d1b1544",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/street-brawl/screenshot-1.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/street-brawl/screenshot-1-fc33b889c0",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/street-brawl/screenshot-2.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/street-brawl/screenshot-2-cb643b0a7c",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/street-brawl/screenshot-3.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/street-brawl/screenshot-3-54a1f9a212",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/street-brawl/screenshot-4.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/street-brawl/screenshot-4-b7b8bbd97d",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/street-brawl/screenshot-5.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/street-brawl/screenshot-5-918d35a394",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/street-brawl/screenshot-6.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/street-brawl/screenshot-6-ce66635e52",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/techtalk/featured.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/techtalk/featured-04b71a1e7e",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/techtalk/screenshot-1.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/techtalk/screenshot-1-420209cbb8",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/techtalk/screenshot-2.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/techtalk/screenshot-2-8a4bb90c07",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/techtalk/screenshot-3.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/techtalk/screenshot-3-4e0a7a5904",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/techtalk/screenshot-4.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/techtalk/screenshot-4-fcd02a1c7f",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/techtalk/screenshot-5.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/techtalk/screenshot-5-51c55d9525",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/techtalk/screenshot-6.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/techtalk/screenshot-6-df98b428aa",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/top-facts/featured.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/top-facts/featured-2f6cb4b295",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/top-facts/screenshot-1.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/top-facts/screenshot-1-cd5be23f57",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/top-facts/screenshot-2.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/top-facts/screenshot-2-ddedc4471e",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/top-facts/screenshot-3.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/top-facts/screenshot-3-5d2679d045",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/top-facts/screenshot-4.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/top-facts/screenshot-4-f662e108ed",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/top-facts/screenshot-5.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/top-facts/screenshot-5-cd9b27e865",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "/assets/images/projects/top-facts/screenshot-6.jpg": {
     "width": 1600,
     "height": 1200,
     "base": "/img/projects/top-facts/screenshot-6-3eb80bb7b4",
-    "widths": [640, 1024, 1600]
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   }
 }
