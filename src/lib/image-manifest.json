@@ -785,6 +785,48 @@
     "base": "/img/projects/race/screenshot-6-fcf594cc9a",
     "widths": [640, 1024, 1600]
   },
+  "/assets/images/projects/sealedhub/featured.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "base": "/img/projects/sealedhub/featured-02229e071a",
+    "widths": [640, 1024, 1600]
+  },
+  "/assets/images/projects/sealedhub/screenshot-1.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "base": "/img/projects/sealedhub/screenshot-1-09342075b2",
+    "widths": [640, 1024, 1600]
+  },
+  "/assets/images/projects/sealedhub/screenshot-2.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "base": "/img/projects/sealedhub/screenshot-2-9a9ed70a12",
+    "widths": [640, 1024, 1600]
+  },
+  "/assets/images/projects/sealedhub/screenshot-3.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "base": "/img/projects/sealedhub/screenshot-3-f195738deb",
+    "widths": [640, 1024, 1600]
+  },
+  "/assets/images/projects/sealedhub/screenshot-4.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "base": "/img/projects/sealedhub/screenshot-4-6c5c582e29",
+    "widths": [640, 1024, 1600]
+  },
+  "/assets/images/projects/sealedhub/screenshot-5.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "base": "/img/projects/sealedhub/screenshot-5-74082c66dc",
+    "widths": [640, 1024, 1600]
+  },
+  "/assets/images/projects/sealedhub/screenshot-6.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "base": "/img/projects/sealedhub/screenshot-6-9f0baa9b9e",
+    "widths": [640, 1024, 1600]
+  },
   "/assets/images/projects/simone-fievre/featured.jpg": {
     "width": 1600,
     "height": 1200,
