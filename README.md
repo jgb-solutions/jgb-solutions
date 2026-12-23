@@ -85,7 +85,7 @@ We don't just build for clients. We build and run our own apps, games and media 
     <td width="50%" valign="top">
       <a href="https://sealedhub.jgb.solutions"><img src="public/assets/images/projects/sealedhub/featured.jpg" alt="SealedHub" /></a>
       <h3><a href="https://sealedhub.jgb.solutions">SealedHub</a> <sup>🆕</sup></h3>
-      Apps for Android, Windows, Mac and Linux, each from its official source. Our AI system helps you find the right one.
+      Apps for Android, Windows, Mac and Linux, each from its official source. Powered by our AI system.
       <br /><sub>Web · AI</sub>
     </td>
     <td width="50%" valign="top">
