@@ -9,12 +9,15 @@ updated: '2026-12-23'
 year: '2026'
 services:
   - SvelteKit
-  - Bun
+  - Svelte
   - TypeScript
   - Tailwind CSS
+  - Bun
+  - Effect
   - PostgreSQL
-  - Drizzle ORM
-  - Docker
+  - Drizzle
+  - oRPC
+  - Claude (Anthropic)
 summary: 'Apps for Android, Windows, Mac and Linux, each from its official source.'
 url: 'https://sealedhub.jgb.solutions/'
 gallery:
@@ -38,10 +41,20 @@ Searching the web for an app often leads to copies on download sites nobody has 
 
 ## The Solution
 
-We built SealedHub with **SvelteKit** on **Bun**, with **PostgreSQL** for the catalog and its search.
+We built SealedHub with **SvelteKit**, running on **Bun** on our own server behind Cloudflare's cache, with **PostgreSQL** for the catalog and its search, and **Effect** for the jobs that keep it up to date.
 
 - **Five catalogs, read every three hours:** each one is turned into the same kind of page, with its versions, links and checksums.
 - **A seal for every file:** the checksum a store publishes is drawn as a seal, so a new version gets a new seal. It helps you recognise a file; it isn't an approval.
 - **Check your copy:** choose the file you downloaded and your browser compares its checksum with the one listed. The file never leaves your device.
 - **Changes are held back:** when a download moves to a server that app hadn't used before, or an Android app is signed with a new key, it waits for a review.
 - **Clear about its limits:** a page explains what is checked and what isn't. SealedHub doesn't open or scan the apps themselves.
+
+## How AI Helps
+
+SealedHub uses **Claude**, the AI made by Anthropic, for three jobs. It only reads what the stores publish, never anything about visitors.
+
+- **App of the week:** our own rules make a shortlist of well-kept apps, and AI chooses one and says why.
+- **Apps by need:** every week, AI picks apps from our catalog for everyday needs, such as reading, maps, passwords or podcasts, with a sentence about each.
+- **Short descriptions:** when a store says very little about an app, AI writes one sentence about it in English, French and Spanish.
+
+AI never decides whether a file is safe. Checksums, signing keys and Google Web Risk do the checking.

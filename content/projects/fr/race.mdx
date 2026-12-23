@@ -10,7 +10,9 @@ services:
   - Cloudflare Workers
   - Durable Objects
   - D1
-updated: '2026-12-09'
+  - Drizzle
+  - oRPC
+updated: '2026-12-23'
 ---
 
 ## Présentation du projet
@@ -25,7 +27,7 @@ Une course doit se dérouler de la même façon pour tous les joueurs de la sall
 
 ## La solution
 
-Nous avons construit Race avec **TanStack Start** et **React** sur **Cloudflare Workers**.
+Nous avons construit Race avec **TanStack Start** et **React** sur **Cloudflare Workers**, avec une base de données **D1**, **Drizzle** et **oRPC**.
 
 - **Une salle, un Durable Object :** chaque salle d’amis tourne dans son propre Durable Object Cloudflare. Les joueurs se connectent par WebSockets, donc chaque voiture avance en temps réel, et la salle ne coûte rien quand personne n’y est.
 - **Entraînement contre des bots et un fantôme :** les trois bots tapent à vitesse fixe, et votre meilleure course est enregistrée sur votre appareil et rejouée comme une voiture fantôme à vos côtés.
