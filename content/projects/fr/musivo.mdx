@@ -3,15 +3,16 @@ category: APPLICATION WEB
 description: Musivo permet de trouver n’importe quelle chanson, artiste ou album, d’écouter l’extrait officiel, de regarder le clip et de savoir où l’écouter, l’acheter ou réserver des billets de concert.
 summary: Trouvez n’importe quelle chanson, artiste ou album, écoutez l’extrait officiel, regardez le clip et voyez où l’écouter ou réserver vos billets.
 services:
-  - TanStack Start
-  - React
+  - SvelteKit
+  - Svelte
   - TypeScript
-  - Tailwind CSS
-  - Cloudflare Workers
-  - D1
+  - Bun
+  - SQLite
   - Drizzle
   - oRPC
-updated: '2026-12-04'
+  - Meilisearch
+  - Expo
+updated: '2026-12-23'
 ---
 
 ## Présentation du projet
@@ -26,7 +27,7 @@ Les gens veulent un seul endroit pour trouver une chanson et toutes les façons 
 
 ## La solution
 
-Nous avons conçu Musivo avec **TanStack Start** sur **Cloudflare Workers**, avec une base de données **D1**, **Drizzle** et **oRPC**.
+Nous avons conçu Musivo avec **SvelteKit**, qui tourne sur **Bun** sur notre propre serveur, derrière le cache de Cloudflare, avec **SQLite**, **Drizzle**, **oRPC** et **Meilisearch** pour la recherche. L’application Android est faite avec **Expo** (React Native).
 
 - **Palmarès par pays :** les chansons les plus écoutées dans le monde et dans 10 pays, tirées des palmarès de Deezer, avec un bouton de lecture sur chaque morceau et les chansons qui grimpent cette semaine.
 - **Explorer :** nouveaux albums, EP et singles, chaque genre avec ses chansons phares, les artistes les plus suivis dans le monde et par pays, et les derniers clips officiels.

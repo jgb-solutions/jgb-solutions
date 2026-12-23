@@ -5,7 +5,7 @@ description: Race is a free typing race game in the browser. Every word you type
 image: /assets/images/projects/race/featured.jpg
 order: 19
 client: JGB SOLUTIONS
-updated: '2026-12-09'
+updated: '2026-12-23'
 year: '2026'
 services:
   - TanStack Start
@@ -15,6 +15,8 @@ services:
   - Cloudflare Workers
   - Durable Objects
   - D1
+  - Drizzle
+  - oRPC
 summary: 'Free typing races in the browser: practice against bots and your own ghost, or race friends live in a room.'
 url: 'https://race.jgb.solutions/'
 gallery:
@@ -38,7 +40,7 @@ A race has to feel the same for everyone in the room: the cars must move as each
 
 ## The Solution
 
-We built Race with **TanStack Start** and **React** on **Cloudflare Workers**.
+We built Race with **TanStack Start** and **React** on **Cloudflare Workers**, with a **D1** database, **Drizzle** and **oRPC**.
 
 - **One room, one Durable Object:** each friend room runs in its own Cloudflare Durable Object. Players connect over WebSockets, so every car moves in real time, and the room costs nothing while nobody is in it.
 - **Practice against bots and a ghost:** the three bots type at set speeds, and your best run is saved on your device and replays as a ghost car next to you.

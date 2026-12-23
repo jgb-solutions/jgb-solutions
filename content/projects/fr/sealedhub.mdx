@@ -4,12 +4,15 @@ description: SealedHub trouve des applications pour Android, Windows, Mac et Lin
 summary: 'Applications Android, Windows, Mac et Linux, de sources officielles.'
 services:
   - SvelteKit
-  - Bun
+  - Svelte
   - TypeScript
   - Tailwind CSS
+  - Bun
+  - Effect
   - PostgreSQL
-  - Drizzle ORM
-  - Docker
+  - Drizzle
+  - oRPC
+  - Claude (Anthropic)
 updated: '2026-12-23'
 ---
 
@@ -25,10 +28,20 @@ Chercher une application sur le Web mène souvent à des copies, sur des sites d
 
 ## La solution
 
-Nous avons construit SealedHub avec **SvelteKit** sur **Bun**, et **PostgreSQL** pour le catalogue et sa recherche.
+Nous avons construit SealedHub avec **SvelteKit**, qui tourne sur **Bun** sur notre propre serveur, derrière le cache de Cloudflare, avec **PostgreSQL** pour le catalogue et sa recherche, et **Effect** pour les tâches qui le tiennent à jour.
 
 - **Cinq catalogues, lus toutes les trois heures :** chacun devient le même genre de page, avec ses versions, ses liens et ses sommes de contrôle.
 - **Un sceau pour chaque fichier :** la somme de contrôle publiée par la boutique est dessinée comme un sceau, donc une nouvelle version a un nouveau sceau. Il aide à reconnaître un fichier ; ce n’est pas une approbation.
 - **Vérifiez votre copie :** choisissez le fichier téléchargé et votre navigateur compare sa somme de contrôle à celle qui est indiquée. Le fichier ne quitte jamais votre appareil.
 - **Les changements sont retenus :** quand un téléchargement passe à un serveur que l’application n’avait jamais utilisé, ou quand une application Android est signée avec une nouvelle clé, il attend une vérification.
 - **Clair sur ses limites :** une page explique ce qui est vérifié et ce qui ne l’est pas. SealedHub n’ouvre pas et n’analyse pas les applications elles-mêmes.
+
+## Le rôle de l’IA
+
+SealedHub utilise **Claude**, l’IA d’Anthropic, pour trois tâches. Elle ne lit que ce que publient les boutiques, jamais rien sur les visiteurs.
+
+- **L’application de la semaine :** nos propres règles préparent une liste d’applications bien entretenues, et l’IA en choisit une et dit pourquoi.
+- **Des applications selon le besoin :** chaque semaine, l’IA choisit dans notre catalogue des applications pour des besoins courants, comme la lecture, les cartes, les mots de passe ou les podcasts, avec une phrase sur chacune.
+- **De courtes descriptions :** quand une boutique dit très peu de chose sur une application, l’IA écrit une phrase à son sujet en anglais, en français et en espagnol.
+
+L’IA ne décide jamais si un fichier est sûr. Ce sont les sommes de contrôle, les clés de signature et Google Web Risk qui servent aux vérifications.

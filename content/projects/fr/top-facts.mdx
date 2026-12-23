@@ -11,7 +11,8 @@ services:
   - SQLite
   - Drizzle
   - oRPC
-updated: '2026-12-16'
+  - Expo
+updated: '2026-12-23'
 ---
 
 ## Présentation du projet
@@ -26,7 +27,7 @@ La plupart des pages « top 10 » en ligne sont écrites une fois et jamais mise
 
 ## La solution
 
-Nous avons conçu Top Facts avec **TanStack Start**, qui tourne sur **Bun** sur notre propre serveur, avec **SQLite**, **Drizzle** et **oRPC**.
+Nous avons conçu Top Facts avec **TanStack Start**, qui tourne sur **Bun** sur notre propre serveur, avec **SQLite**, **Drizzle** et **oRPC**. L’application Android est faite avec **Expo** (React Native).
 
 - **Uniquement des données réelles :** un adaptateur par source de données, et chaque nouveau classement est vérifié avant de remplacer l’ancien. Aucune liste rédigée par l’IA : si les données publiques ne permettent pas de classer quelque chose, il n’est pas sur le site.
 - **Toujours à jour :** des tâches planifiées vérifient toutes les 30 minutes quelles listes doivent être actualisées, et chaque page indique à quand remonte son dernier changement.

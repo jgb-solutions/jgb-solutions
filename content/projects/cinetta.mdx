@@ -5,17 +5,19 @@ description: Cinetta helps people find any movie or TV show, watch the official 
 image: /assets/images/projects/cinetta/featured.jpg
 order: 11
 client: JGB SOLUTIONS
-updated: '2026-11-23'
+updated: '2026-12-23'
 year: '2026'
 services:
-  - TanStack Start
-  - React
+  - SvelteKit
+  - Svelte
   - TypeScript
   - Tailwind CSS
-  - Cloudflare Workers
-  - D1
+  - Bun
+  - SQLite
   - Drizzle
   - oRPC
+  - Meilisearch
+  - Expo
 summary: Every movie and show, its trailer, and where to watch it.
 url: 'https://cinetta.app/'
 gallery:
@@ -39,7 +41,7 @@ Information about movies and shows is spread across many open sources, each with
 
 ## The Solution
 
-We built Cinetta with **TanStack Start** on **Cloudflare Workers**, with a **D1** database, **Drizzle** and **oRPC**.
+We built Cinetta with **SvelteKit**, running on **Bun** on our own server behind Cloudflare's cache, with **SQLite**, **Drizzle**, **oRPC** and **Meilisearch** for search. The Android app is built with **Expo** (React Native).
 
 - **Open data, combined:** titles, people and filmographies come from Wikidata and Wikipedia, shows with their seasons and episodes from TVmaze, images from Wikimedia Commons, TVmaze and TMDB, and streaming availability from JustWatch through TMDB. Every source is credited on the About page.
 - **Pages for everything:** a page for each movie, show, season, episode and person, with the story, cast, crew, details and where to watch.
