@@ -85,8 +85,8 @@ We don't just build for clients. We build and run our own apps, games and media 
     <td width="50%" valign="top">
       <a href="https://sealedhub.jgb.solutions"><img src="public/assets/images/projects/sealedhub/featured.jpg" alt="SealedHub" /></a>
       <h3><a href="https://sealedhub.jgb.solutions">SealedHub</a> <sup>🆕</sup></h3>
-      Apps for Android, Windows, Mac and Linux, each from its official source. AI picks apps for everyday needs from the catalog.
-      <br /><sub>Web · AI by Claude</sub>
+      Apps for Android, Windows, Mac and Linux, each from its official source. Our AI system helps you find the right one.
+      <br /><sub>Web · AI</sub>
     </td>
     <td width="50%" valign="top">
       <a href="https://race.jgb.solutions"><img src="https://race.jgb.solutions/og/home.png" alt="Race" /></a>
@@ -192,7 +192,6 @@ We don't just build for clients. We build and run our own apps, games and media 
   <img src="https://img.shields.io/badge/Cloudflare_Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white" alt="Cloudflare Workers" />
   <img src="https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite" />
   <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-  <img src="https://img.shields.io/badge/Claude-D97757?style=flat-square&logo=claude&logoColor=white" alt="Claude" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-0F172A?style=flat-square&logo=tailwindcss&logoColor=38BDF8" alt="Tailwind CSS" />
   <img src="https://img.shields.io/badge/Expo-000020?style=flat-square&logo=expo&logoColor=white" alt="Expo" />
   <img src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go" />
