@@ -49,6 +49,13 @@ async function press(page: Page, name: string) {
   await page.getByRole('button', { name }).first().click()
 }
 
+/** Domino Club: plays the first of our tiles that fits, then lets the others at the table answer. */
+async function playTile(page: Page) {
+  await page.waitForTimeout(3000)
+  await page.locator('.your-hand button:enabled').first().click({ timeout: 5000 })
+  await page.waitForTimeout(6000)
+}
+
 /** The order of these entries doesn't matter; each project is captured on its own. */
 export const screenshotPages: Record<string, Project> = {
   'on-air': {
@@ -208,22 +215,11 @@ export const screenshotPages: Record<string, Project> = {
     ownSite: true,
     base: 'https://domino.jgb.solutions',
     shots: [
-      { path: '/', wait: 4000 },
-      { path: '/', scrollTo: 520, wait: 4000 },
+      { path: '/', act: playTile, scrollTo: 0, wait: 1500 },
+      { path: '/', act: playTile, scrollTo: 520, wait: 1500 },
       { path: '/', act: async page => press(page, 'How to play') },
       { path: '/', act: async page => press(page, 'Play with friends') },
-      {
-        path: '/',
-        act: async page => {
-          // The first of our tiles that fits, then the others at the table answer
-          await page.waitForTimeout(3000)
-          await page
-            .locator('button:enabled[aria-label*="tile" i]')
-            .first()
-            .click({ timeout: 5000 })
-          await page.waitForTimeout(6000)
-        },
-      },
+      { path: '/', wait: 4000 },
       {
         path: '/',
         act: async page => {
@@ -256,6 +252,7 @@ export const screenshotPages: Record<string, Project> = {
   },
   techtalk: {
     ownSite: true,
+    allowWsrv: true,
     base: 'https://techtalk.jgb.solutions',
     locale: 'fr-CA',
     shots: [
@@ -271,13 +268,14 @@ export const screenshotPages: Record<string, Project> = {
   'anboudou-creations': {
     base: 'https://anboudoucreations.ca',
     shots: [
-      { path: '/en' },
-      { path: '/en/collections' },
+      // The first slide's words come in one after the other
+      { path: '/en', wait: 6000 },
+      { path: '/en', scrollTo: 720, wait: 2000 },
       { path: '/en/collections/sacs-a-main' },
       { path: '/en/collections/pochettes' },
       { path: '/en/collections/collection-metus' },
       { path: '/en/products/pochette-marabou' },
-      { path: '/en/pages/a-propos' },
+      { path: '/en/pages/a-propos', scrollTo: 760, wait: 2000 },
     ],
   },
   'experience-exquise': {
@@ -301,22 +299,23 @@ export const screenshotPages: Record<string, Project> = {
       { path: '/programmes' },
       { path: '/objectifs' },
       { path: '/gallerie', wait: 2000 },
-      { path: '/cat/medias', wait: 2000 },
+      { path: '/equipe', wait: 2000 },
       { path: '/2021/08/09/atelier-de-formation-en-secourisme-18-mai-2021', wait: 2000 },
-      { path: '/blog', wait: 2000 },
+      { path: '/cat/medias', wait: 2000 },
     ],
   },
   'jc-cantave': {
     base: 'https://jccantave.com',
     locale: 'fr-CA',
+    // Every page opens with the same picture: a little further down each one shows its own content
     shots: [
       { path: '/', wait: 2500 },
-      { path: '/services/' },
-      { path: '/services/photographie-aerienne/' },
-      { path: '/services/photographie-sportive/' },
-      { path: '/services/imagerie-sig/' },
-      { path: '/galerie/', wait: 2000 },
-      { path: '/a-propos/' },
+      { path: '/a-propos/', scrollTo: 300, wait: 2000 },
+      { path: '/services/', scrollTo: 300, wait: 2000 },
+      { path: '/services/photographie-aerienne/', scrollTo: 200, wait: 2000 },
+      { path: '/galerie/', scrollTo: 300, wait: 2000 },
+      { path: '/contact/', scrollTo: 300, wait: 2000 },
+      { path: '/en/', scrollTo: 760, wait: 2000 },
     ],
   },
   'simone-fievre': {
