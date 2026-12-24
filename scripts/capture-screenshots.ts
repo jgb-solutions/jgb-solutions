@@ -111,6 +111,11 @@ try {
       /googletagmanager\.com|google-analytics\.com|cloudflareinsights\.com/,
       route => route.abort()
     )
+    // Nor ad views: no ad is ever loaded by a capture.
+    await context.route(
+      /googlesyndication\.com|doubleclick\.net|googleadservices\.com|adtrafficquality\.google/,
+      route => route.abort()
+    )
     const page = await context.newPage()
     const names = ['featured', ...project.shots.slice(1).map((_, i) => `screenshot-${i + 1}`)]
     for (const [i, shot] of project.shots.entries()) {
