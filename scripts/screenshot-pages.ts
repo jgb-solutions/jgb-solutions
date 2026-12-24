@@ -35,6 +35,27 @@ export type Project = {
 const PARAGRAPH =
   'Tools is a set of free online tools that work in the browser, with no sign-up. Count words, check spelling, make a QR code, get a video thumbnail, preview how a link looks when shared, or check whether a site is down. Everything you type stays in the address, so a link brings it back.'
 
+/** Race's practice page: types this share of the passage at a human pace. */
+async function typePassage(page: Page, share: number) {
+  const input = page.getByLabel('Type the passage here')
+  await input.click()
+  const text = (await page.locator('.passage').textContent()) ?? ''
+  await input.pressSequentially(text.slice(0, Math.ceil(text.length * share)), { delay: 90 })
+}
+
+/** Presses the first button with this name, once the page is ready. */
+async function press(page: Page, name: string) {
+  await page.waitForTimeout(2500)
+  await page.getByRole('button', { name }).first().click()
+}
+
+/** Domino Club: plays the first of our tiles that fits, then lets the others at the table answer. */
+async function playTile(page: Page) {
+  await page.waitForTimeout(3000)
+  await page.locator('.your-hand button:enabled').first().click({ timeout: 5000 })
+  await page.waitForTimeout(6000)
+}
+
 /** The order of these entries doesn't matter; each project is captured on its own. */
 export const screenshotPages: Record<string, Project> = {
   'on-air': {
@@ -128,6 +149,173 @@ export const screenshotPages: Record<string, Project> = {
       { path: '/categories', wait: 1500 },
       { path: '/how-we-check' },
       { path: '/fr', wait: 2500 },
+    ],
+  },
+  cinetta: {
+    ownSite: true,
+    allowWsrv: true,
+    base: 'https://cinetta.app',
+    colorScheme: 'dark',
+    shots: [
+      { path: '/', wait: 3000 },
+      { path: '/trending', wait: 2500 },
+      { path: '/movie/dune-part-three-Q124714245', wait: 3000 },
+      { path: '/streaming', wait: 2500 },
+      { path: '/charts', wait: 2500 },
+      { path: '/genres', wait: 2500 },
+      { path: '/calendar', wait: 2500 },
+    ],
+  },
+  musivo: {
+    ownSite: true,
+    allowWsrv: true,
+    base: 'https://musivo.app',
+    colorScheme: 'dark',
+    shots: [
+      { path: '/', wait: 3000 },
+      { path: '/artists', wait: 2500 },
+      { path: '/genres', wait: 2500 },
+      { path: '/new', wait: 2500 },
+      { path: '/videos', wait: 2500 },
+      { path: '/artist/olivia-rodrigo-11152580', wait: 3000 },
+      { path: '/concerts', wait: 2000 },
+    ],
+  },
+  race: {
+    ownSite: true,
+    base: 'https://race.jgb.solutions',
+    shots: [
+      { path: '/' },
+      { path: '/', scrollTo: 620 },
+      { path: '/practice' },
+      { path: '/practice', act: async page => typePassage(page, 0.5) },
+      { path: '/practice', act: async page => typePassage(page, 1), wait: 2500 },
+      { path: '/race' },
+      {
+        path: '/practice',
+        act: async page => page.getByRole('button', { name: 'Change the look' }).click(),
+      },
+    ],
+  },
+  'street-brawl': {
+    ownSite: true,
+    base: 'https://dojorivals.jgb.solutions',
+    colorScheme: 'dark',
+    shots: [
+      { path: '/', wait: 2500 },
+      { path: '/fighters', wait: 2000 },
+      { path: '/guide' },
+      { path: '/controls' },
+      { path: '/menu', wait: 2500 },
+      { path: '/leaderboard', wait: 2000 },
+      { path: '/fr', wait: 2500 },
+    ],
+  },
+  'domino-club': {
+    ownSite: true,
+    base: 'https://domino.jgb.solutions',
+    shots: [
+      { path: '/', act: playTile, scrollTo: 0, wait: 1500 },
+      { path: '/', act: playTile, scrollTo: 520, wait: 1500 },
+      { path: '/', act: async page => press(page, 'How to play') },
+      { path: '/', act: async page => press(page, 'Play with friends') },
+      { path: '/', wait: 4000 },
+      {
+        path: '/',
+        act: async page => {
+          await page.getByRole('combobox').first().selectOption({ label: 'Français' })
+        },
+        wait: 3500,
+      },
+      {
+        path: '/',
+        act: async page => {
+          await page.getByRole('combobox').first().selectOption({ label: 'Español' })
+        },
+        wait: 3500,
+      },
+    ],
+  },
+  'api-playground': {
+    ownSite: true,
+    base: 'https://playground.jgb.solutions',
+    colorScheme: 'dark',
+    shots: [
+      { path: '/' },
+      { path: '/', scrollTo: 960 },
+      { path: '/', scrollTo: 1900 },
+      { path: '/', scrollTo: 2700 },
+      { path: '/docs' },
+      { path: '/docs', scrollTo: 900 },
+      { path: '/docs', scrollTo: 1800 },
+    ],
+  },
+  techtalk: {
+    ownSite: true,
+    allowWsrv: true,
+    base: 'https://techtalk.jgb.solutions',
+    locale: 'fr-CA',
+    shots: [
+      { path: '/', wait: 2500 },
+      { path: '/panelis', wait: 2000 },
+      { path: '/epizod/13o648t30w81ide', wait: 3000 },
+      { path: '/panelis/54722z8254k8rqq', wait: 2500 },
+      { path: '/kontak' },
+      { path: '/', scrollTo: 960, wait: 2500 },
+      { path: '/epizod/56dv8ws2v54nh7s', wait: 3000 },
+    ],
+  },
+  'anboudou-creations': {
+    base: 'https://anboudoucreations.ca',
+    shots: [
+      // The first slide's words come in one after the other
+      { path: '/en', wait: 6000 },
+      { path: '/en', scrollTo: 720, wait: 2000 },
+      { path: '/en/collections/sacs-a-main' },
+      { path: '/en/collections/pochettes' },
+      { path: '/en/collections/collection-metus' },
+      { path: '/en/products/pochette-marabou' },
+      { path: '/en/pages/a-propos', scrollTo: 760, wait: 2000 },
+    ],
+  },
+  'experience-exquise': {
+    base: 'https://www.experienceexquise.ca',
+    locale: 'fr-CA',
+    shots: [
+      { path: '/', wait: 2500 },
+      { path: '/galerie', wait: 2000 },
+      { path: '/produits', wait: 2000 },
+      { path: '/services/cake-design', wait: 2000 },
+      { path: '/services/evenementiel', wait: 2000 },
+      { path: '/produits/gateau-de-mariage', wait: 2000 },
+      { path: '/produits/sweet-table', wait: 2000 },
+    ],
+  },
+  eneph: {
+    base: 'https://eneph.org',
+    locale: 'fr-CA',
+    shots: [
+      { path: '/', wait: 2500 },
+      { path: '/programmes' },
+      { path: '/objectifs' },
+      { path: '/gallerie', wait: 2000 },
+      { path: '/equipe', wait: 2000 },
+      { path: '/2021/08/09/atelier-de-formation-en-secourisme-18-mai-2021', wait: 2000 },
+      { path: '/cat/medias', wait: 2000 },
+    ],
+  },
+  'jc-cantave': {
+    base: 'https://jccantave.com',
+    locale: 'fr-CA',
+    // Every page opens with the same picture: a little further down each one shows its own content
+    shots: [
+      { path: '/', wait: 2500 },
+      { path: '/a-propos/', scrollTo: 300, wait: 2000 },
+      { path: '/services/', scrollTo: 300, wait: 2000 },
+      { path: '/services/photographie-aerienne/', scrollTo: 200, wait: 2000 },
+      { path: '/galerie/', scrollTo: 300, wait: 2000 },
+      { path: '/contact/', scrollTo: 300, wait: 2000 },
+      { path: '/en/', scrollTo: 760, wait: 2000 },
     ],
   },
   'simone-fievre': {

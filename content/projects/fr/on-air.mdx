@@ -11,9 +11,10 @@ services:
   - SQLite
   - Drizzle
   - oRPC
+  - Meilisearch
   - HLS
   - Expo
-updated: '2026-12-23'
+updated: '2026-12-24'
 ---
 
 ## Présentation du projet
@@ -28,10 +29,11 @@ Les listes publiques de flux sont immenses et beaucoup de leurs liens ne fonctio
 
 ## La solution
 
-Nous avons conçu OnAir avec **TanStack Start**, qui tourne sur **Bun** sur notre propre serveur, avec **SQLite**, **Drizzle**, **oRPC** et **Dragonfly** pour les compteurs en direct. L’application Android est faite avec **Expo** (React Native).
+Nous avons conçu OnAir avec **TanStack Start**, qui tourne sur **Bun**, avec **SQLite**, **Drizzle**, **oRPC** et **Meilisearch** pour la recherche. L’application Android est faite avec **Expo** (React Native).
 
 - **Des flux vérifiés :** les chaînes de télévision et les stations de radio sont testées régulièrement, et les écoutes des auditeurs comptent aussi : le site affiche en premier les flux qui se lisent dans le navigateur.
 - **Un seul lecteur :** la télévision en direct est lue en HLS dans le navigateur, aux côtés de la radio et des épisodes de podcasts.
 - **On Air Now :** les chaînes et stations en direct les plus populaires, avec des aperçus qui démarrent tout seuls, sans le son.
 - **Télévision et radio en direct par pays, langue et genre :** des milliers de chaînes et des dizaines de milliers de stations, chacune avec sa propre page.
 - **Podcasts :** les émissions tendance d’Apple Podcasts dans 20 pays, réunies dans un même classement, avec une recherche parmi des millions de podcasts.
+- **Ajoutez la vôtre :** toute personne qui a un compte gratuit peut proposer une radio, une chaîne de télévision ou un podcast. Nous vérifions chaque proposition avant de la publier.

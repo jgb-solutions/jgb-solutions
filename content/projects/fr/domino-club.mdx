@@ -9,7 +9,7 @@ services:
   - Cloudflare Workers
   - Durable Objects
   - WebSockets
-updated: '2026-12-04'
+updated: '2026-12-24'
 ---
 
 ## Présentation du projet
@@ -26,7 +26,7 @@ Un jeu en direct doit synchroniser la table de chaque joueur en temps réel, ré
 
 Nous avons construit Domino Club avec **TanStack Start** sur **Cloudflare Workers**.
 
-- **Une table, un Durable Object :** chaque table tourne dans son propre Durable Object Cloudflare, avec son propre stockage. Les joueurs se connectent par WebSockets, et la table se met en veille quand personne ne joue : elle ne coûte rien au repos.
+- **Une table, un Durable Object :** chaque table tourne dans son propre Durable Object Cloudflare, avec son propre stockage. Les joueurs se connectent par WebSockets, et la table se met en veille quand personne ne joue.
 - **Salles privées et entraînement :** invitez vos amis avec un lien, ou entraînez-vous contre trois bots gérés par le serveur.
 - **Une table qui s’agrandit :** le plateau est un espace ouvert où les dominos déjà posés ne bougent jamais. Faites glisser ou pincez pour vous déplacer et zoomer ; la vue suit les nouveaux coups jusqu’à ce que vous en preniez le contrôle.
 - **Agréable à jouer :** les dominos joués décrivent un arc de la main du joueur jusqu’au plateau, ceux qu’on pioche partent de la pioche, et les animations respectent le réglage de réduction des mouvements.

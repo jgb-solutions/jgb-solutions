@@ -5,7 +5,7 @@ description: SealedHub finds apps for Android, Windows, Mac and Linux and sends 
 image: /assets/images/projects/sealedhub/featured.jpg
 order: 20
 client: JGB SOLUTIONS
-updated: '2026-12-23'
+updated: '2026-12-24'
 year: '2026'
 services:
   - SvelteKit
@@ -41,14 +41,15 @@ Searching the web for an app often leads to copies on download sites nobody has 
 
 ## The Solution
 
-We built SealedHub with **SvelteKit**, running on **Bun** on our own server behind Cloudflare's cache, with **PostgreSQL** for the catalog and its search, and **Effect** for the jobs that keep it up to date.
+We built SealedHub with **SvelteKit**, running on **Bun**, with **PostgreSQL** for the catalog and its search, and **Effect** for the jobs that keep it up to date.
 
-- **Five catalogs, read every three hours:** each one is turned into the same kind of page, with its versions, links and checksums.
+- **Five catalogs, read all day long:** each one is turned into the same kind of page, with its versions, links and checksums.
 - **A seal for every file:** the checksum a store publishes is drawn as a seal, so a new version gets a new seal. It helps you recognise a file; it isn't an approval.
 - **Check your copy:** choose the file you downloaded and your browser compares its checksum with the one listed. The file never leaves your device.
+- **Free, with or without an account:** browse and download without signing in. A free account keeps your list of apps and tells you about their updates.
 - **Changes are held back:** when a download moves to a server that app hadn't used before, or an Android app is signed with a new key, it waits for a review.
 - **Clear about its limits:** a page explains what is checked and what isn't. SealedHub doesn't open or scan the apps themselves.
 
 ## How AI Helps
 
-**Powered by our AI system, SealedHub finds the right apps for what you need,** picks a new favorite every week and explains apps in plain words. All on its own, day and night.
+**Powered by our AI system, SealedHub finds the right apps for what you need** and picks a new favorite every week. All on its own, day and night.

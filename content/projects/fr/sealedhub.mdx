@@ -13,7 +13,7 @@ services:
   - Drizzle
   - oRPC
   - IA
-updated: '2026-12-23'
+updated: '2026-12-24'
 ---
 
 ## Présentation du projet
@@ -28,14 +28,15 @@ Chercher une application sur le Web mène souvent à des copies, sur des sites d
 
 ## La solution
 
-Nous avons construit SealedHub avec **SvelteKit**, qui tourne sur **Bun** sur notre propre serveur, derrière le cache de Cloudflare, avec **PostgreSQL** pour le catalogue et sa recherche, et **Effect** pour les tâches qui le tiennent à jour.
+Nous avons construit SealedHub avec **SvelteKit**, qui tourne sur **Bun**, avec **PostgreSQL** pour le catalogue et sa recherche, et **Effect** pour les tâches qui le tiennent à jour.
 
-- **Cinq catalogues, lus toutes les trois heures :** chacun devient le même genre de page, avec ses versions, ses liens et ses sommes de contrôle.
+- **Cinq catalogues, lus tout au long de la journée :** chacun devient le même genre de page, avec ses versions, ses liens et ses sommes de contrôle.
 - **Un sceau pour chaque fichier :** la somme de contrôle publiée par la boutique est dessinée comme un sceau, donc une nouvelle version a un nouveau sceau. Il aide à reconnaître un fichier ; ce n’est pas une approbation.
 - **Vérifiez votre copie :** choisissez le fichier téléchargé et votre navigateur compare sa somme de contrôle à celle qui est indiquée. Le fichier ne quitte jamais votre appareil.
+- **Gratuit, avec ou sans compte :** parcourez et téléchargez sans vous connecter. Un compte gratuit conserve la liste de vos applications et vous signale leurs mises à jour.
 - **Les changements sont retenus :** quand un téléchargement passe à un serveur que l’application n’avait jamais utilisé, ou quand une application Android est signée avec une nouvelle clé, il attend une vérification.
 - **Clair sur ses limites :** une page explique ce qui est vérifié et ce qui ne l’est pas. SealedHub n’ouvre pas et n’analyse pas les applications elles-mêmes.
 
 ## Le rôle de l’IA
 
-**Propulsé par notre système d’IA, SealedHub trouve les bonnes applications selon vos besoins,** choisit un nouveau coup de cœur chaque semaine et explique les applications avec des mots simples. Tout cela automatiquement, jour et nuit.
+**Propulsé par notre système d’IA, SealedHub trouve les bonnes applications selon vos besoins** et choisit un nouveau coup de cœur chaque semaine. Tout cela automatiquement, jour et nuit.

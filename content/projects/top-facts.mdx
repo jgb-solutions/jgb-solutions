@@ -5,7 +5,7 @@ description: Top Facts is a record book of top 10 lists, from the tallest mounta
 image: /assets/images/projects/top-facts/featured.jpg
 order: 16
 client: JGB SOLUTIONS
-updated: '2026-12-23'
+updated: '2026-12-24'
 year: '2026'
 services:
   - TanStack Start
@@ -36,15 +36,16 @@ Every list is tied to one public data source, such as the World Bank, Wikipedia 
 
 ## The Challenge
 
-Most "top 10" pages online are written once and never updated, or are opinions dressed up as facts. Top Facts had to rank things only from data anyone can check, keep the rankings fresh on their own, and stay fast and cheap to run as the number of lists grows.
+Most "top 10" pages online are written once and never updated, or are opinions dressed up as facts. Top Facts had to rank things only from data anyone can check, keep the rankings fresh on their own, and stay fast as the number of lists grows.
 
 ## The Solution
 
-We built Top Facts with **TanStack Start**, running on **Bun** on our own server, with **SQLite**, **Drizzle** and **oRPC**. The Android app is built with **Expo** (React Native).
+We built Top Facts with **TanStack Start**, running on **Bun**, with **SQLite**, **Drizzle** and **oRPC**. The Android app is built with **Expo** (React Native).
 
 - **Real data only:** one adapter per data source, and every new ranking is checked before it replaces the old one. No AI-written lists: if public data can't rank it, it isn't on the site.
-- **Always fresh:** scheduled jobs check every 30 minutes which lists are due, and each page shows how recently it changed.
+- **Always fresh:** scheduled jobs check all day long which lists are due, and each page shows how recently it changed.
 - **What's new:** a page and RSS feeds list the moves and new entries as they happen, and visitors can follow lists to get a notification when the top changes.
 - **Shareable:** every list has its own share card showing its top 3, ready for WhatsApp and social media.
-- **In five languages:** English, Spanish, Portuguese, French and Arabic.
+- **In three languages:** the site is in English, French and Spanish.
+- **Light or dark:** choose the theme you prefer, or follow your device.
 - **Private by design:** page views are counted without cookies or personal data.

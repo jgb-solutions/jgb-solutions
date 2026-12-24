@@ -9,7 +9,7 @@ services:
   - Tailwind CSS
   - Bun
   - Unicode CLDR
-updated: '2026-12-16'
+updated: '2026-12-24'
 ---
 
 ## Présentation du projet
@@ -20,15 +20,16 @@ Chaque emoji a sa propre page, avec sa signification en termes simples, les mots
 
 ## Le défi
 
-Beaucoup de sites d’emoji sont lents et pauvres en explications, et certains affichent des images d’emoji sur lesquelles ils n’ont aucun droit. Emojiverse devait être rapide sur n’importe quel téléphone, expliquer clairement chaque emoji et n’utiliser que des données et des images autorisées, tout en restant peu coûteux à faire fonctionner, puisque le site est gratuit.
+Beaucoup de sites d’emoji sont lents et pauvres en explications, et certains affichent des images d’emoji sur lesquelles ils n’ont aucun droit. Emojiverse devait être rapide sur n’importe quel téléphone, expliquer clairement chaque emoji et n’utiliser que des données et des images autorisées.
 
 ## La solution
 
-Nous avons conçu Emojiverse avec **SvelteKit**, qui tourne sur **Bun** sur notre propre serveur, derrière le cache de Cloudflare : chaque page se charge instantanément. Le site n’a pas besoin de base de données : les données des emoji sont livrées avec lui.
+Nous avons conçu Emojiverse avec **SvelteKit**, qui tourne sur **Bun**. Les données des emoji sont livrées avec le site : chaque page se charge instantanément.
 
 - **Données ouvertes :** les noms et les mots-clés proviennent du CLDR d’Unicode, et toutes les images sont les Noto Emoji de Google (Apache 2.0), tons de peau et drapeaux des pays compris.
 - **Copie en un clic :** cliquez sur n’importe quel emoji, dans une grille ou sur sa page, pour le copier dans le presse-papiers.
 - **Une page par emoji :** sa signification, ses mots-clés, les emoji apparentés et les codes pour les développeurs, chacune avec son propre titre et sa propre description pour qu’on la trouve depuis les moteurs de recherche.
 - **À vous de créer :** un mélangeur qui combine deux emoji en un nouveau, un créateur d’autocollants pour WhatsApp, Telegram et Discord, et une page d’art textuel (kaomoji et combinaisons de symboles) à copier.
+- **Emoji du jour :** activez les notifications pour en recevoir un chaque jour, et un autre les jours de fête.
 - **En trois langues :** anglais, français et espagnol.
 - **Léger et rapide :** les pages sont en HTML simple, avec de petites images optimisées, et le site ne demande aucun compte.

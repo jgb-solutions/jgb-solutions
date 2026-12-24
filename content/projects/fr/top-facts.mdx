@@ -12,7 +12,7 @@ services:
   - Drizzle
   - oRPC
   - Expo
-updated: '2026-12-23'
+updated: '2026-12-24'
 ---
 
 ## Présentation du projet
@@ -23,15 +23,16 @@ Chaque liste repose sur une source de données publique, comme la Banque mondial
 
 ## Le défi
 
-La plupart des pages « top 10 » en ligne sont écrites une fois et jamais mises à jour, ou présentent des opinions comme des faits. Top Facts devait classer uniquement à partir de données que tout le monde peut vérifier, tenir ses classements à jour sans intervention, et rester rapide et peu coûteux à faire tourner à mesure que le nombre de listes augmente.
+La plupart des pages « top 10 » en ligne sont écrites une fois et jamais mises à jour, ou présentent des opinions comme des faits. Top Facts devait classer uniquement à partir de données que tout le monde peut vérifier, tenir ses classements à jour sans intervention, et rester rapide à mesure que le nombre de listes augmente.
 
 ## La solution
 
-Nous avons conçu Top Facts avec **TanStack Start**, qui tourne sur **Bun** sur notre propre serveur, avec **SQLite**, **Drizzle** et **oRPC**. L’application Android est faite avec **Expo** (React Native).
+Nous avons conçu Top Facts avec **TanStack Start**, qui tourne sur **Bun**, avec **SQLite**, **Drizzle** et **oRPC**. L’application Android est faite avec **Expo** (React Native).
 
 - **Uniquement des données réelles :** un adaptateur par source de données, et chaque nouveau classement est vérifié avant de remplacer l’ancien. Aucune liste rédigée par l’IA : si les données publiques ne permettent pas de classer quelque chose, il n’est pas sur le site.
-- **Toujours à jour :** des tâches planifiées vérifient toutes les 30 minutes quelles listes doivent être actualisées, et chaque page indique à quand remonte son dernier changement.
+- **Toujours à jour :** des tâches planifiées vérifient tout au long de la journée quelles listes doivent être actualisées, et chaque page indique à quand remonte son dernier changement.
 - **Nouveautés :** une page et des flux RSS signalent les changements de position et les nouvelles entrées au fur et à mesure, et les visiteurs peuvent suivre des listes pour être avertis quand le haut du classement change.
 - **Facile à partager :** chaque liste a sa propre image de partage avec son top 3, prête pour WhatsApp et les réseaux sociaux.
-- **En cinq langues :** anglais, espagnol, portugais, français et arabe.
+- **En trois langues :** le site est en anglais, en français et en espagnol.
+- **Clair ou sombre :** choisissez le thème que vous préférez, ou suivez celui de votre appareil.
 - **Confidentialité dès la conception :** les pages vues sont comptées sans cookies ni données personnelles.
