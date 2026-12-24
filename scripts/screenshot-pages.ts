@@ -32,9 +32,6 @@ export type Project = {
   shots: Array<Shot>
 }
 
-const PARAGRAPH =
-  'Tools is a set of free online tools that work in the browser, with no sign-up. Count words, check spelling, make a QR code, get a video thumbnail, preview how a link looks when shared, or check whether a site is down. Everything you type stays in the address, so a link brings it back.'
-
 /** Race's practice page: types this share of the passage at a human pace. */
 async function typePassage(page: Page, share: number) {
   const input = page.getByLabel('Type the passage here')
@@ -47,6 +44,41 @@ async function typePassage(page: Page, share: number) {
 async function press(page: Page, name: string) {
   await page.waitForTimeout(2500)
   await page.getByRole('button', { name }).first().click()
+}
+
+/** A small PDF to show in the PDF tools: a title and a few lines on each page. */
+function samplePdf(pages: number): Buffer {
+  const line = (size: number, y: number, text: string) =>
+    `BT /F1 ${size} Tf 60 ${y} Td (${text}) Tj ET`
+  const objects = [
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    `<< /Type /Pages /Count ${pages} /Kids [${Array.from({ length: pages }, (_, i) => `${4 + i * 2} 0 R`).join(' ')}] >>`,
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+  ]
+  for (let i = 0; i < pages; i++) {
+    const text = [
+      line(26, 720, pages === 1 ? 'Service agreement' : `Chapter ${i + 1}`),
+      ...Array.from({ length: 14 }, (_, n) =>
+        line(12, 670 - n * 24, 'A sample line, so the page has something to show here.')
+      ),
+      ...(pages === 1 ? [line(13, 250, 'Signature:'), line(13, 210, 'Date:')] : []),
+    ].join('\n')
+    objects.push(
+      `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents ${5 + i * 2} 0 R >>`,
+      `<< /Length ${text.length} >>\nstream\n${text}\nendstream`
+    )
+  }
+  let file = '%PDF-1.4\n'
+  const offsets = objects.map((object, i) => {
+    const at = file.length
+    file += `${i + 1} 0 obj\n${object}\nendobj\n`
+    return at
+  })
+  const xref = file.length
+  file += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n${offsets.map(at => `${String(at).padStart(10, '0')} 00000 n \n`).join('')}`
+  return Buffer.from(
+    `${file}trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`
+  )
 }
 
 /** Domino Club: plays the first of our tiles that fits, then lets the others at the table answer. */
@@ -83,7 +115,17 @@ export const screenshotPages: Record<string, Project> = {
           await page.waitForTimeout(1500)
         },
       },
-      { path: '/password-generator' },
+      {
+        path: '/sign-pdf',
+        act: async page => {
+          await page.setInputFiles('input[type="file"]', {
+            name: 'agreement.pdf',
+            mimeType: 'application/pdf',
+            buffer: samplePdf(1),
+          })
+          await page.waitForTimeout(3000)
+        },
+      },
       {
         path: '/proofreader',
         act: async page => {
@@ -92,7 +134,17 @@ export const screenshotPages: Record<string, Project> = {
           await page.waitForTimeout(4000)
         },
       },
-      { path: '/word-counter', act: async page => page.fill('#wc-text', PARAGRAPH) },
+      {
+        path: '/organize-pdf',
+        act: async page => {
+          await page.setInputFiles('input[type="file"]', {
+            name: 'report.pdf',
+            mimeType: 'application/pdf',
+            buffer: samplePdf(8),
+          })
+          await page.waitForTimeout(3500)
+        },
+      },
       {
         path: '/thumbnail',
         act: async page => {
