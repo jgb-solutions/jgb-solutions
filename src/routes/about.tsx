@@ -25,7 +25,7 @@ const copy = defineCopy({
     jobTitle: 'Founder',
     headingStart: "Software that's fast, simple and",
     headingHighlight: 'made to last',
-    intro: `JGB Solutions is a web and mobile studio in ${SITE.location}. We design and build websites, mobile apps and social media for businesses, and we make products of our own.`,
+    intro: `JGB Solutions is a web and mobile studio in ${SITE.location}. We design and build websites, Shopify online stores, mobile apps and social media for businesses, and we make products of our own.`,
     stats: {
       years: { value: '10+', label: 'years building for the web' },
       clients: { value: 'Dozens', label: 'of clients and projects' },
@@ -70,7 +70,7 @@ const copy = defineCopy({
     jobTitle: 'Fondateur',
     headingStart: 'Des logiciels rapides, simples et',
     headingHighlight: 'faits pour durer',
-    intro: `JGB Solutions est un studio web et mobile établi à Laval, au Québec. Nous concevons et réalisons des sites web, des applications mobiles et la présence sur les réseaux sociaux des entreprises, et nous créons nos propres produits.`,
+    intro: `JGB Solutions est un studio web et mobile établi à Laval, au Québec. Nous concevons et réalisons des sites web, des boutiques en ligne Shopify, des applications mobiles et la présence sur les réseaux sociaux des entreprises, et nous créons nos propres produits.`,
     stats: {
       years: { value: '10+', label: 'ans à créer pour le web' },
       clients: { value: 'Des dizaines', label: 'de clients et de projets' },

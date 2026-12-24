@@ -10,7 +10,7 @@ services:
   - Cloudflare Workers
   - Durable Objects
   - D1
-updated: '2026-12-04'
+updated: '2026-12-24'
 ---
 
 ## Présentation du projet
@@ -27,6 +27,7 @@ Les jeux de combat sont exigeants : chaque frame compte, les deux joueurs doiven
 
 - **Simulation déterministe :** le combat est un ensemble de données mis à jour 60 fois par seconde, uniquement avec des calculs sur des nombres entiers, sans hasard ni horloge, si bien que deux machines recevant les mêmes commandes obtiennent toujours le même résultat. Chaque coup a ses propres frame data (frames de démarrage, actives et de récupération, dégâts, hitboxes).
 - **Netcode à rollback :** les matchs en ligne utilisent un rollback de type GGPO. Le jeu prédit les commandes de l’adversaire et, lorsque la commande réelle diffère, revient en arrière et rejoue les images : les commandes locales n’attendent jamais le réseau.
+- **Défiez un ami :** ouvrez une salle privée et envoyez son lien.
 - **Multijoueur sans serveur :** chaque match est un Durable Object Cloudflare qui relaie les commandes par WebSockets, un salon associe les joueurs pour des matchs rapides, et les résultats sont enregistrés dans une base de données D1 pour le classement.
 - **Dessiné en code :** aucun fichier image pour les combattants ni pour les arènes. Les graphismes sont dessinés avec l’API Canvas et animés avec un squelette 2D, puis affichés avec PixiJS (WebGL).
 - **Toutes les manettes :** clavier, manette, stick arcade et commandes tactiles, avec un testeur de manette et la réattribution des boutons.

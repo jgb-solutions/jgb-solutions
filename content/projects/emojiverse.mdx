@@ -5,7 +5,7 @@ description: Emojiverse is an emoji website to search, copy and paste any of 1,9
 image: /assets/images/projects/emojiverse/featured.jpg
 order: 18
 client: JGB SOLUTIONS
-updated: '2026-12-16'
+updated: '2026-12-24'
 year: '2026'
 services:
   - SvelteKit
@@ -33,15 +33,16 @@ Every emoji has its own page with a plain-English meaning, the words people sear
 
 ## The Challenge
 
-Many emoji sites are slow and thin on explanations, and some show emoji images they don't have the rights to. Emojiverse had to be fast on any phone, explain every emoji clearly, and use only data and images it's allowed to use, while staying cheap to run as a free site.
+Many emoji sites are slow and thin on explanations, and some show emoji images they don't have the rights to. Emojiverse had to be fast on any phone, explain every emoji clearly, and use only data and images it's allowed to use.
 
 ## The Solution
 
-We built Emojiverse with **SvelteKit**, running on **Bun** on our own server behind Cloudflare's cache, so every page loads instantly. It needs no database: the emoji data ships with the site.
+We built Emojiverse with **SvelteKit**, running on **Bun**. The emoji data ships with the site, so every page loads instantly.
 
 - **Open data:** names and keywords come from Unicode's CLDR, and every image is Google's Noto Emoji (Apache 2.0), including skin tones and country flags.
 - **One-click copy:** click any emoji, in a grid or on its page, to copy it to the clipboard.
 - **A page per emoji:** its meaning, keywords, related emoji and developer codes, each with its own title and description so people find it from search engines.
 - **Make your own:** an emoji mixer that combines two emoji into a new one, a sticker maker for WhatsApp, Telegram and Discord, and a page of text art (kaomoji and symbol combos) to copy.
+- **Emoji of the day:** turn on notifications to get one every day, and another on big days.
 - **In three languages:** English, French and Spanish.
 - **Light and fast:** pages are plain HTML with small optimized images, and the site needs no account.

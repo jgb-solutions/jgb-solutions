@@ -212,7 +212,7 @@ We don't just build for clients. We build and run our own apps, games and media 
   <tr>
     <td width="50%" valign="top">
       <strong>🧪 Tested before it ships</strong><br />
-      Type checks, unit and end-to-end tests, a security review and a production check on every change, on our own CI servers.
+      Type checks, unit and end-to-end tests, a security review and a production check on every change.
     </td>
     <td width="50%" valign="top">
       <strong>🌍 Built for everyone</strong><br />

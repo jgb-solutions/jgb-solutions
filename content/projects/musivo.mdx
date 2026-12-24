@@ -5,7 +5,7 @@ description: Musivo helps people find any song, artist or album, play the offici
 image: /assets/images/projects/musivo/featured.jpg
 order: 30
 client: JGB SOLUTIONS
-updated: '2026-12-23'
+updated: '2026-12-24'
 year: '2026'
 services:
   - SvelteKit
@@ -15,7 +15,6 @@ services:
   - SQLite
   - Drizzle
   - oRPC
-  - Meilisearch
   - Expo
 summary: Find any song, artist or album, play the official preview, watch the video, and see where to listen or get tickets.
 url: 'https://musivo.app/'
@@ -30,7 +29,7 @@ gallery:
 
 ## Project Overview
 
-Musivo is a music discovery site: search any song, artist or album, from any country or genre, play the official preview, watch the music video, and go straight to where you can listen to the full track, buy it, or get tickets to a show. The home page shows the top songs worldwide and by country, from the United States and the United Kingdom to Brazil, Nigeria, Japan and South Korea.
+Musivo is a music discovery site: search any song, artist or album, from any country or genre, play the official preview, watch the music video, and go straight to where you can listen to the full track, buy it, or get tickets to a show. The home page shows the top songs worldwide and by country, from the United States and the United Kingdom to Brazil, Mexico, Nigeria and Japan.
 
 Musivo first launched in 2022 as MP3Pam, a site for sharing audio. In 2026 we rebuilt it from scratch around a simple rule: no audio is hosted on the site. It took its new name, Musivo, and its new address, musivo.app, in October 2026. Every preview comes from the platform that provides it, and every link goes to a licensed service.
 
@@ -40,12 +39,13 @@ People want one place to find a song and every legal way to hear it, but music d
 
 ## The Solution
 
-We built Musivo with **SvelteKit**, running on **Bun** on our own server behind Cloudflare's cache, with **SQLite**, **Drizzle**, **oRPC** and **Meilisearch** for search. The Android app is built with **Expo** (React Native).
+We built Musivo with **SvelteKit**, running on **Bun**, with **SQLite** (its full-text search included), **Drizzle** and **oRPC**. The Android app is built with **Expo** (React Native).
 
-- **Charts by country:** the top songs worldwide and in 10 countries, from Deezer's charts, with a play button on every track and the songs climbing the chart this week.
+- **Charts by country:** the top songs worldwide and in 9 countries, from Deezer's charts, with a play button on every track and the songs climbing the chart this week.
 - **Explore:** new albums, EPs and singles, every genre with its top songs, the most-followed artists worldwide and by country, and the newest official music videos.
 - **Artist and release pages:** top songs, albums, music videos and where to listen, for each artist and each album or single.
 - **Official previews and videos:** about 30 seconds of each song, streamed from the platform that provides it, and official music videos from YouTube.
 - **Upcoming concerts:** shows from the artists on the charts, soonest first, with links to buy tickets.
+- **Accounts, if you want one:** sign in with Google or a password to keep the songs, albums and artists you like on the site and in the app.
 - **Where to listen, buy or get tickets:** links to streaming services, music stores and ticket sellers. Some are affiliate links, and the site says so.
 - **Fast and searchable:** pages are rendered on the server and cached at the edge, so they load quickly and search engines can read them.

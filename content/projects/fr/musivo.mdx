@@ -10,14 +10,13 @@ services:
   - SQLite
   - Drizzle
   - oRPC
-  - Meilisearch
   - Expo
-updated: '2026-12-23'
+updated: '2026-12-24'
 ---
 
 ## Présentation du projet
 
-Musivo est un site de découverte musicale : cherchez n’importe quelle chanson, artiste ou album, de tous les pays et de tous les genres, écoutez l’extrait officiel, regardez le clip et accédez directement aux services où écouter le morceau complet, l’acheter ou réserver des billets de concert. La page d’accueil présente les chansons les plus écoutées dans le monde et par pays, des États-Unis et du Royaume-Uni au Brésil, au Nigeria, au Japon et à la Corée du Sud.
+Musivo est un site de découverte musicale : cherchez n’importe quelle chanson, artiste ou album, de tous les pays et de tous les genres, écoutez l’extrait officiel, regardez le clip et accédez directement aux services où écouter le morceau complet, l’acheter ou réserver des billets de concert. La page d’accueil présente les chansons les plus écoutées dans le monde et par pays, des États-Unis et du Royaume-Uni au Brésil, au Mexique, au Nigeria et au Japon.
 
 Musivo a été lancé en 2022 sous le nom de MP3Pam, un site de partage audio. En 2026, nous l’avons entièrement reconstruit autour d’une règle simple : aucun fichier audio n’est hébergé sur le site. Il a pris son nouveau nom, Musivo, et sa nouvelle adresse, musivo.app, en octobre 2026. Chaque extrait provient de la plateforme qui le fournit, et chaque lien mène à un service sous licence.
 
@@ -27,12 +26,13 @@ Les gens veulent un seul endroit pour trouver une chanson et toutes les façons 
 
 ## La solution
 
-Nous avons conçu Musivo avec **SvelteKit**, qui tourne sur **Bun** sur notre propre serveur, derrière le cache de Cloudflare, avec **SQLite**, **Drizzle**, **oRPC** et **Meilisearch** pour la recherche. L’application Android est faite avec **Expo** (React Native).
+Nous avons conçu Musivo avec **SvelteKit**, qui tourne sur **Bun**, avec **SQLite** (dont sa recherche plein texte), **Drizzle** et **oRPC**. L’application Android est faite avec **Expo** (React Native).
 
-- **Palmarès par pays :** les chansons les plus écoutées dans le monde et dans 10 pays, tirées des palmarès de Deezer, avec un bouton de lecture sur chaque morceau et les chansons qui grimpent cette semaine.
+- **Palmarès par pays :** les chansons les plus écoutées dans le monde et dans 9 pays, tirées des palmarès de Deezer, avec un bouton de lecture sur chaque morceau et les chansons qui grimpent cette semaine.
 - **Explorer :** nouveaux albums, EP et singles, chaque genre avec ses chansons phares, les artistes les plus suivis dans le monde et par pays, et les derniers clips officiels.
 - **Pages d’artistes et de sorties :** chansons phares, albums, clips et services d’écoute, pour chaque artiste et chaque album ou single.
 - **Extraits et clips officiels :** environ 30 secondes de chaque chanson, diffusées en continu depuis la plateforme qui les fournit, et les clips officiels de YouTube.
 - **Concerts à venir :** les spectacles des artistes du palmarès, les plus proches d’abord, avec des liens pour acheter des billets.
+- **Un compte, si vous le voulez :** connectez-vous avec Google ou un mot de passe pour retrouver les chansons, albums et artistes que vous aimez sur le site et dans l’application.
 - **Où écouter, acheter ou réserver :** des liens vers les services de streaming, les boutiques de musique et les billetteries. Certains sont des liens d’affiliation, et le site l’indique.
 - **Rapide et visible dans les moteurs de recherche :** les pages sont générées sur le serveur et mises en cache en périphérie du réseau, pour qu’elles se chargent vite et que les moteurs de recherche puissent les lire.
