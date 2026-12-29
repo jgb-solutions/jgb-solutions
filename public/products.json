@@ -12,6 +12,24 @@
       "alt": "Download on the App Store",
       "width": 120,
       "height": 40
+    },
+    "amazonAppstore": {
+      "image": "https://jgb.solutions/assets/images/badges/amazon-appstore-black.png",
+      "alt": "Available at Amazon Appstore",
+      "width": 572,
+      "height": 168,
+      "sizes": [
+        {
+          "image": "https://jgb.solutions/assets/images/badges/amazon-appstore-black-256.png",
+          "width": 256,
+          "height": 75
+        },
+        {
+          "image": "https://jgb.solutions/assets/images/badges/amazon-appstore-black-384.png",
+          "width": 384,
+          "height": 113
+        }
+      ]
     }
   },
   "categories": {
@@ -259,7 +277,8 @@
         {
           "store": "googlePlay",
           "url": "https://play.google.com/store/apps/details?id=solutions.jgb.onair"
-        }
+        },
+        { "store": "amazonAppstore", "url": "https://www.amazon.com/dp/B0HXT5TVJM" }
       ]
     },
     {

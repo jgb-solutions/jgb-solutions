@@ -22,11 +22,16 @@ describe('overviewOf', () => {
 
 /** The shape every product reads from https://jgb.solutions/products.json (version 1). */
 /** An official store badge, hosted here, for product footers to show next to a store link. */
-const storeBadge = z.strictObject({
+const badgeImage = {
   image: z.url({ protocol: /^https$/ }).startsWith('https://jgb.solutions/assets/images/badges/'),
-  alt: z.string().min(1),
   width: z.number().int().positive(),
   height: z.number().int().positive(),
+}
+/** `sizes` (optional): smaller copies of the same artwork, scaled only. */
+const storeBadge = z.strictObject({
+  ...badgeImage,
+  alt: z.string().min(1),
+  sizes: z.array(z.strictObject(badgeImage)).min(1).optional(),
 })
 
 /** A tagline fits one line on a phone (docs/PRODUCTS-FEED.md): about 30 characters, no final period. */
@@ -48,7 +53,14 @@ const STORE_PREFIXES: Record<(typeof STORES)[number], ReadonlyArray<string>> = {
 const productsFeed = z.object({
   version: z.literal(1),
   /** Added 2026-11-22 (optional, so older readers ignore it): the official store badges. */
-  badges: z.strictObject({ googlePlay: storeBadge, appStore: storeBadge }).optional(),
+  badges: z
+    .strictObject({
+      googlePlay: storeBadge,
+      appStore: storeBadge,
+      /** Added 2026-12-29. */
+      amazonAppstore: storeBadge.optional(),
+    })
+    .optional(),
   /**
    * Added 2026-12-04 (optional, so older readers ignore it): each footer column's name in the other
    * languages every app speaks, keyed by the English `category`. Readers fall back to the English name.
@@ -176,8 +188,21 @@ describe('store badges in the feed', () => {
     const { badges } = productsFeed.parse(feed)
     expect(badges).toBeDefined()
     for (const badge of Object.values(badges ?? {})) {
-      const path = `public${new URL(badge.image).pathname}`
-      expect(existsSync(path), path).toBe(true)
+      for (const { image } of [badge, ...(badge.sizes ?? [])]) {
+        const path = `public${new URL(image).pathname}`
+        expect(existsSync(path), path).toBe(true)
+      }
+    }
+  })
+
+  it('state the real size of each PNG', async () => {
+    const { badges } = productsFeed.parse(feed)
+    for (const badge of Object.values(badges ?? {})) {
+      for (const { image, width, height } of [badge, ...(badge.sizes ?? [])]) {
+        if (!image.endsWith('.png')) continue
+        const size = await new Bun.Image(`public${new URL(image).pathname}`).metadata()
+        expect([size.width, size.height], image).toEqual([width, height])
+      }
     }
   })
 })
@@ -185,13 +210,16 @@ describe('store badges in the feed', () => {
 describe('apps in the feed', () => {
   it('list exactly the products whose app is live in a store, with the same store links', () => {
     const { apps = [], products } = productsFeed.parse(feed)
-    const live = products.filter(p => p.app && (p.app.googlePlay || p.app.appStore))
+    const live = products.filter(
+      p => p.app && (p.app.googlePlay || p.app.appStore || p.app.amazonAppstore)
+    )
     expect(apps.map(a => a.product)).toEqual(live.map(p => p.id))
     for (const app of apps) {
       const product = live.find(p => p.id === app.product)
       const url = (store: string) => app.stores.find(s => s.store === store)?.url ?? null
       expect(url('googlePlay'), app.id).toBe(product?.app?.googlePlay ?? null)
       expect(url('appStore'), app.id).toBe(product?.app?.appStore ?? null)
+      expect(url('amazonAppstore'), app.id).toBe(product?.app?.amazonAppstore ?? null)
     }
   })
 
