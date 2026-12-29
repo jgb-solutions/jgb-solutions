@@ -128,6 +128,12 @@ const productsFeed = z.object({
             .url({ protocol: /^https$/ })
             .startsWith('https://play.google.com/store/apps/details?id=')
             .nullable(),
+          /** Added 2026-12-29 (optional): the US store page; absent or null until published there. */
+          amazonAppstore: z
+            .url({ protocol: /^https$/ })
+            .startsWith('https://www.amazon.com/dp/')
+            .nullable()
+            .optional(),
         })
         .optional(),
     })

@@ -9,7 +9,7 @@ import { useTilt } from '@/components/home/tilt'
 import { processCopy } from '@/components/site/process-section'
 import { PlayTrademark } from '@/components/app-stores'
 import { ResponsiveImage } from '@/components/responsive-image'
-import { PLAY_DEVELOPER_URL, playApps, playBadge } from '@/lib/app-stores'
+import { AMAZON_BADGE, PLAY_DEVELOPER_URL, playApps, playBadge } from '@/lib/app-stores'
 import { defineCopy, useLocale } from '@/lib/i18n'
 import { clientProjectsFor, productsFor } from '@/lib/products'
 import { offeredServices } from '@/lib/services'
@@ -566,6 +566,7 @@ export function SignalApps() {
                 tagline={app.tagline}
                 icon={app.icon}
                 playUrl={app.googlePlay}
+                amazonUrl={app.amazonAppstore}
                 projectSlug={projectSlugs.has(app.product) ? app.product : undefined}
                 badge={badge}
                 getLabel={t.getOnGooglePlay(app.name)}
@@ -584,6 +585,7 @@ function AppCard({
   tagline,
   icon,
   playUrl,
+  amazonUrl,
   projectSlug,
   badge,
   getLabel,
@@ -592,6 +594,7 @@ function AppCard({
   tagline: string
   icon: string
   playUrl: string
+  amazonUrl: string | null
   projectSlug?: string
   badge: { src: string; width: number; height: number }
   getLabel: string
@@ -633,22 +636,38 @@ function AppCard({
         </h3>
         <p className='text-sm leading-relaxed text-balance text-paper/90'>{tagline}</p>
       </div>
-      <a
-        href={playUrl}
-        target='_blank'
-        rel='noopener noreferrer'
-        aria-label={getLabel}
-        className='relative z-10 mt-auto inline-block pt-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current'
-      >
-        <img
-          src={badge.src}
-          alt=''
-          width={badge.width}
-          height={badge.height}
-          loading='lazy'
-          className='h-auto w-full max-w-36 sm:h-12 sm:w-auto sm:max-w-none'
-        />
-      </a>
+      <div className='mt-auto flex w-full flex-col items-start gap-3 pt-2'>
+        <a
+          href={playUrl}
+          target='_blank'
+          rel='noopener noreferrer'
+          aria-label={getLabel}
+          className='relative z-10 inline-block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current'
+        >
+          <img
+            src={badge.src}
+            alt=''
+            width={badge.width}
+            height={badge.height}
+            loading='lazy'
+            className='h-auto w-full max-w-36 sm:h-12 sm:w-auto sm:max-w-none'
+          />
+        </a>
+        {amazonUrl && (
+          <a
+            href={amazonUrl}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='relative z-10 inline-block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current'
+          >
+            <img
+              {...AMAZON_BADGE}
+              loading='lazy'
+              className='h-auto w-full max-w-36 sm:h-12 sm:w-auto sm:max-w-none'
+            />
+          </a>
+        )}
+      </div>
       <span className='tilt-glare' aria-hidden />
     </div>
   )

@@ -3,12 +3,13 @@ import type { Locale } from '@/lib/i18n'
 
 /**
  * A product's mobile app store pages, read from public/products.json (`app.googlePlay`,
- * `app.appStore`). Both stay null until the app is live in that store (the owner's rule: no store
+ * `app.appStore`, `app.amazonAppstore`). Each stays null (or is absent) until the app is live in that store (the owner's rule: no store
  * links before then), and nothing about the app shows on the site until one is filled in.
  */
 export interface StoreLinks {
   googlePlay: string | null
   appStore: string | null
+  amazonAppstore: string | null
 }
 
 export type Platform = 'Web' | 'Android' | 'iOS'
@@ -18,14 +19,21 @@ export interface StoreFeed {
   products: ReadonlyArray<{
     id: string
     category?: string
-    app?: { googlePlay: string | null; appStore: string | null } | null
+    app?: {
+      googlePlay: string | null
+      appStore: string | null
+      amazonAppstore?: string | null
+    } | null
   }>
 }
 
 const PLAY_PREFIX = 'https://play.google.com/store/apps/details?id='
 const APP_STORE_PREFIX = 'https://apps.apple.com/'
 
-const NO_STORES: StoreLinks = { googlePlay: null, appStore: null }
+// Amazon's badge may only link to the app's US store page.
+const AMAZON_PREFIX = 'https://www.amazon.com/dp/'
+
+const NO_STORES: StoreLinks = { googlePlay: null, appStore: null, amazonAppstore: null }
 
 export function storeLinksIn(source: StoreFeed, slug: string): StoreLinks {
   const app = source.products.find(product => product.id === slug)?.app
@@ -33,13 +41,15 @@ export function storeLinksIn(source: StoreFeed, slug: string): StoreLinks {
   return {
     googlePlay: app.googlePlay?.startsWith(PLAY_PREFIX) ? app.googlePlay : null,
     appStore: app.appStore?.startsWith(APP_STORE_PREFIX) ? app.appStore : null,
+    amazonAppstore: app.amazonAppstore?.startsWith(AMAZON_PREFIX) ? app.amazonAppstore : null,
   }
 }
 
 /** This site's store links for a product (empty for client work). */
 export const storeLinks = (slug: string) => storeLinksIn(feed, slug)
 
-export const hasStoreLink = (links: StoreLinks) => Boolean(links.googlePlay || links.appStore)
+export const hasStoreLink = (links: StoreLinks) =>
+  Boolean(links.googlePlay || links.appStore || links.amazonAppstore)
 
 /**
  * Where a product runs: the web (every product), plus Android and iOS once their store links are in.
@@ -49,7 +59,7 @@ export function platforms(links: StoreLinks): Array<Platform> {
   if (!hasStoreLink(links)) return []
   return [
     'Web',
-    ...(links.googlePlay ? (['Android'] as const) : []),
+    ...(links.googlePlay || links.amazonAppstore ? (['Android'] as const) : []),
     ...(links.appStore ? (['iOS'] as const) : []),
   ]
 }
@@ -73,6 +83,8 @@ export const appCategory = (slug: string) => appCategoryIn(feed, slug)
 
 /** The part of the feed's `apps` list this reads, so tests can pass their own. */
 export interface AppsFeed {
+  /** Where each app's Amazon Appstore link is read from. */
+  products?: StoreFeed['products']
   apps?: ReadonlyArray<{
     id: string
     product: string
@@ -94,6 +106,7 @@ export interface PlayApp {
   /** The icon's path on this site (the feed holds a full jgb.solutions address). */
   icon: string
   googlePlay: string
+  amazonAppstore: string | null
 }
 
 /** Where we list all our apps on Google Play. */
@@ -115,6 +128,8 @@ export function playAppsIn(source: AppsFeed, locale: Locale): Array<PlayApp> {
         tagline: app.taglines?.[locale] ?? app.tagline,
         icon: new URL(app.icon).pathname,
         googlePlay: url,
+        amazonAppstore: storeLinksIn({ products: source.products ?? [] }, app.product)
+          .amazonAppstore,
       },
     ]
   })
@@ -127,4 +142,16 @@ export function playBadge(locale: Locale): { src: string; width: number; height:
   return locale === 'fr'
     ? { src: '/assets/images/badges/google-play-fr.png', width: 646, height: 250 }
     : { src: '/assets/images/badges/google-play.png', width: 564, height: 168 }
+}
+
+/**
+ * Amazon's official US "Available at Amazon Appstore" badge, used as is: the black version on every
+ * background (it has its own grey edge, and is no louder than Google's beside it). English in every
+ * language, as it links to the US store.
+ */
+export const AMAZON_BADGE = {
+  src: '/assets/images/badges/amazon-appstore-black.png',
+  width: 572,
+  height: 168,
+  alt: 'Available at Amazon Appstore',
 }

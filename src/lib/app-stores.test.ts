@@ -34,19 +34,31 @@ const project = {
 
 describe('store links', () => {
   it('read the filled links', () => {
-    expect(storeLinksIn(testFeed, 'both')).toEqual({ googlePlay: PLAY, appStore: APP_STORE })
-    expect(storeLinksIn(testFeed, 'android')).toEqual({ googlePlay: PLAY, appStore: null })
+    expect(storeLinksIn(testFeed, 'both')).toEqual({
+      googlePlay: PLAY,
+      appStore: APP_STORE,
+      amazonAppstore: null,
+    })
+    expect(storeLinksIn(testFeed, 'android')).toEqual({
+      googlePlay: PLAY,
+      appStore: null,
+      amazonAppstore: null,
+    })
   })
 
   it('are empty for null links, web-only products, client work and other hosts', () => {
-    const none = { googlePlay: null, appStore: null }
+    const none = { googlePlay: null, appStore: null, amazonAppstore: null }
     for (const slug of ['empty', 'web-only', 'client-site', 'wrong-host']) {
       expect(storeLinksIn(testFeed, slug)).toEqual(none)
     }
   })
 
   it('are empty on the live feed for a product with no app', () => {
-    expect(storeLinks('emojiverse')).toEqual({ googlePlay: null, appStore: null })
+    expect(storeLinks('emojiverse')).toEqual({
+      googlePlay: null,
+      appStore: null,
+      amazonAppstore: null,
+    })
   })
 })
 
@@ -126,6 +138,7 @@ describe('playAppsIn', () => {
         tagline: 'Songs, artists and albums',
         icon: '/assets/images/products/musivo.svg',
         googlePlay: 'https://play.google.com/store/apps/details?id=solutions.jgb.musivo',
+        amazonAppstore: null,
       },
     ])
   })
@@ -152,5 +165,24 @@ describe('playBadge', () => {
   it('picks the badge by language', () => {
     expect(playBadge('en').src).toBe('/assets/images/badges/google-play.png')
     expect(playBadge('fr').src).toBe('/assets/images/badges/google-play-fr.png')
+  })
+})
+
+describe('Amazon Appstore links', () => {
+  it('are read from the feed, and only a US store page counts', () => {
+    const app = (amazonAppstore: string) => ({
+      products: [{ id: 'a', app: { googlePlay: null, appStore: null, amazonAppstore } }],
+    })
+    const url = 'https://www.amazon.com/dp/B000000000'
+    expect(storeLinksIn(app(url), 'a').amazonAppstore).toBe(url)
+    expect(
+      storeLinksIn(app('https://www.amazon.co.uk/dp/B000000000'), 'a').amazonAppstore
+    ).toBeNull()
+  })
+
+  it('are live for OnAir only', () => {
+    expect(storeLinks('on-air').amazonAppstore).toBe('https://www.amazon.com/dp/B0HXT5TVJM')
+    expect(storeLinks('musivo').amazonAppstore).toBeNull()
+    expect(playApps('en').find(a => a.product === 'on-air')?.amazonAppstore).not.toBeNull()
   })
 })

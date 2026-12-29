@@ -1,11 +1,21 @@
 import { describe, expect, it } from 'bun:test'
 import { render, screen } from '@testing-library/react'
 import fixture from '@/test/fixtures/app-stores-preview.json'
-import { GooglePlayBadge, PlatformChips, StoreBadges } from '@/components/app-stores'
+import {
+  AmazonAppstoreBadge,
+  GooglePlayBadge,
+  PlatformChips,
+  StoreBadges,
+} from '@/components/app-stores'
 
-const filled = { googlePlay: fixture.musivo.googlePlay, appStore: fixture.musivo.appStore }
-const androidOnly = { googlePlay: fixture.musivo.googlePlay, appStore: null }
-const empty = { googlePlay: null, appStore: null }
+const filled = {
+  googlePlay: fixture.musivo.googlePlay,
+  appStore: fixture.musivo.appStore,
+  amazonAppstore: null,
+}
+const androidOnly = { googlePlay: fixture.musivo.googlePlay, appStore: null, amazonAppstore: null }
+const AMAZON = 'https://www.amazon.com/dp/B000000000'
+const empty = { googlePlay: null, appStore: null, amazonAppstore: null }
 
 describe('PlatformChips', () => {
   it('shows Web, Android and iOS when both store links are filled', () => {
@@ -42,6 +52,13 @@ describe('StoreBadges', () => {
     expect(screen.queryByRole('img', { name: 'Download on the App Store' })).toBeNull()
   })
 
+  it("shows Amazon's black badge, linked to the US store page", () => {
+    render(<StoreBadges links={{ ...androidOnly, amazonAppstore: AMAZON }} />)
+    const badge = screen.getByRole('img', { name: 'Available at Amazon Appstore' })
+    expect(badge.getAttribute('src')).toBe('/assets/images/badges/amazon-appstore-black.png')
+    expect(badge.closest('a')?.getAttribute('href')).toBe(AMAZON)
+  })
+
   it('renders nothing without a store link', () => {
     const { container } = render(<StoreBadges links={empty} />)
     expect(container.innerHTML).toBe('')
@@ -61,6 +78,16 @@ describe('GooglePlayBadge', () => {
 
   it('renders nothing without a Google Play link', () => {
     const { container } = render(<GooglePlayBadge name='Musivo' href={null} />)
+    expect(container.innerHTML).toBe('')
+  })
+})
+
+describe('AmazonAppstoreBadge', () => {
+  it('links to the store page and renders nothing without a link', () => {
+    render(<AmazonAppstoreBadge href={AMAZON} />)
+    const link = screen.getByRole('link', { name: 'Available at Amazon Appstore' })
+    expect(link.getAttribute('rel')).toBe('noopener noreferrer')
+    const { container } = render(<AmazonAppstoreBadge href={null} />)
     expect(container.innerHTML).toBe('')
   })
 })

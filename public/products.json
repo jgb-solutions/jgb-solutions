@@ -102,7 +102,8 @@
         "ios": "solutions.jgb.onair",
         "android": "solutions.jgb.onair",
         "appStore": null,
-        "googlePlay": "https://play.google.com/store/apps/details?id=solutions.jgb.onair"
+        "googlePlay": "https://play.google.com/store/apps/details?id=solutions.jgb.onair",
+        "amazonAppstore": "https://www.amazon.com/dp/B0HXT5TVJM"
       }
     },
     {
