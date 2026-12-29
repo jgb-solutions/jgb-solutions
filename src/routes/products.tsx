@@ -17,7 +17,7 @@ import { productKind, productsFor } from '@/lib/products'
 import { createPageSEO, productJsonLd } from '@/lib/seo'
 import { cn } from '@/lib/utils'
 import { ResponsiveImage } from '@/components/responsive-image'
-import { GooglePlayBadge, PlatformChips } from '@/components/app-stores'
+import { AmazonAppstoreBadge, GooglePlayBadge, PlatformChips } from '@/components/app-stores'
 
 const copy = defineCopy({
   en: {
@@ -181,6 +181,7 @@ function ProductsPage() {
                       name={product.title}
                       href={storeLinks(product.slug).googlePlay}
                     />
+                    <AmazonAppstoreBadge href={storeLinks(product.slug).amazonAppstore} />
                   </div>
                 </div>
               </article>

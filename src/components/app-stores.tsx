@@ -1,5 +1,5 @@
 import type { StoreLinks } from '@/lib/app-stores'
-import { platforms, playBadge } from '@/lib/app-stores'
+import { amazonBadge, hasStoreLink, platforms, playBadge } from '@/lib/app-stores'
 import { defineCopy, useCopy, useLocale } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 
@@ -99,12 +99,22 @@ export function GooglePlayBadge({
  * shown at the same height as the guidelines ask: 64 px, as wide and taller than the button above
  * them (owner, 2026-11-28: "make it bigger everywhere"). Renders nothing until a store link is in.
  */
-export function StoreBadges({ links, className }: { links: StoreLinks; className?: string }) {
+export function StoreBadges({
+  links,
+  dark = false,
+  className,
+}: {
+  links: StoreLinks
+  /** On a dark background. */
+  dark?: boolean
+  className?: string
+}) {
   const t = useCopy(copy)
   const badge = playBadge(useLocale())
-  if (!links.googlePlay && !links.appStore) return null
+  const amazon = amazonBadge(dark)
+  if (!hasStoreLink(links)) return null
   return (
-    <ul className={cn('flex flex-wrap items-center gap-3', className)} aria-label={t.getApp}>
+    <ul className={cn('flex flex-wrap items-center gap-4', className)} aria-label={t.getApp}>
       {links.googlePlay && (
         <li>
           <a href={links.googlePlay} target='_blank' rel='noopener noreferrer' className='block'>
@@ -115,6 +125,18 @@ export function StoreBadges({ links, className }: { links: StoreLinks; className
               height={badge.height}
               className='h-16 w-auto'
             />
+          </a>
+        </li>
+      )}
+      {links.amazonAppstore && (
+        <li>
+          <a
+            href={links.amazonAppstore}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='block'
+          >
+            <img {...amazon} className='h-16 w-auto' />
           </a>
         </li>
       )}
@@ -132,6 +154,27 @@ export function StoreBadges({ links, className }: { links: StoreLinks; className
         </li>
       )}
     </ul>
+  )
+}
+
+/** Amazon's official badge as a link, the same height as GooglePlayBadge (48 px). */
+export function AmazonAppstoreBadge({
+  href,
+  dark = false,
+}: {
+  href: string | null
+  dark?: boolean
+}) {
+  if (!href) return null
+  return (
+    <a
+      href={href}
+      target='_blank'
+      rel='noopener noreferrer'
+      className='inline-block shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current'
+    >
+      <img {...amazonBadge(dark)} loading='lazy' className='h-12 w-auto' />
+    </a>
   )
 }
 

@@ -9,7 +9,7 @@ import { SiteHeader } from '@/components/site/site-header'
 import { LOCALES, defineCopy, useLocale } from '@/lib/i18n'
 import { PRODUCT_SLUGS, productKind } from '@/lib/products'
 import { projectsFor } from '@/lib/projects'
-import { appCategory, storeLinks } from '@/lib/app-stores'
+import { appCategory, hasStoreLink, storeLinks } from '@/lib/app-stores'
 import { clientProjectJsonLd, createPageSEO, mobileAppJsonLd, productJsonLd } from '@/lib/seo'
 import { ResponsiveImage } from '@/components/responsive-image'
 import { PlatformChips, StoreBadges } from '@/components/app-stores'
@@ -176,12 +176,12 @@ function ProjectDetailPage() {
                 </Sweep>
               </a>
             )}
-            {(stores.googlePlay || stores.appStore) && (
+            {hasStoreLink(stores) && (
               <div className='space-y-3'>
                 {/* Owner, 2026-11-28: "Get the app" above the badge, in the section's own text colour
                     (white on the dark hero, black on a light one) and big enough to read at a glance. */}
                 <p className='font-display text-lg font-semibold'>{t.getApp}</p>
-                <StoreBadges links={stores} />
+                <StoreBadges links={stores} dark />
               </div>
             )}
           </Container>
