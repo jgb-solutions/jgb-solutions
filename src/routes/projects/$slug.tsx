@@ -181,7 +181,7 @@ function ProjectDetailPage() {
                 {/* Owner, 2026-11-28: "Get the app" above the badge, in the section's own text colour
                     (white on the dark hero, black on a light one) and big enough to read at a glance. */}
                 <p className='font-display text-lg font-semibold'>{t.getApp}</p>
-                <StoreBadges links={stores} dark />
+                <StoreBadges links={stores} />
               </div>
             )}
           </Container>

@@ -9,7 +9,7 @@ import { useTilt } from '@/components/home/tilt'
 import { processCopy } from '@/components/site/process-section'
 import { PlayTrademark } from '@/components/app-stores'
 import { ResponsiveImage } from '@/components/responsive-image'
-import { PLAY_DEVELOPER_URL, amazonBadge, playApps, playBadge } from '@/lib/app-stores'
+import { AMAZON_BADGE, PLAY_DEVELOPER_URL, playApps, playBadge } from '@/lib/app-stores'
 import { defineCopy, useLocale } from '@/lib/i18n'
 import { clientProjectsFor, productsFor } from '@/lib/products'
 import { offeredServices } from '@/lib/services'
@@ -661,7 +661,7 @@ function AppCard({
             className='relative z-10 inline-block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current'
           >
             <img
-              {...amazonBadge(true)}
+              {...AMAZON_BADGE}
               loading='lazy'
               className='h-auto w-full max-w-36 sm:h-12 sm:w-auto sm:max-w-none'
             />

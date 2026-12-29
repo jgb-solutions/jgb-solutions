@@ -145,12 +145,13 @@ export function playBadge(locale: Locale): { src: string; width: number; height:
 }
 
 /**
- * Amazon's official US "Available at Amazon Appstore" badge, used as is: white on dark backgrounds,
- * black on light ones. English in every language, as it links to the US store.
+ * Amazon's official US "Available at Amazon Appstore" badge, used as is: the black version on every
+ * background (it has its own grey edge, and is no louder than Google's beside it). English in every
+ * language, as it links to the US store.
  */
-export const amazonBadge = (dark: boolean) => ({
-  src: `/assets/images/badges/amazon-appstore-${dark ? 'white' : 'black'}.png`,
+export const AMAZON_BADGE = {
+  src: '/assets/images/badges/amazon-appstore-black.png',
   width: 572,
   height: 168,
   alt: 'Available at Amazon Appstore',
-})
+}

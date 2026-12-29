@@ -52,16 +52,11 @@ describe('StoreBadges', () => {
     expect(screen.queryByRole('img', { name: 'Download on the App Store' })).toBeNull()
   })
 
-  it("shows Amazon's badge, black on light and white on dark, linked to the US store page", () => {
-    const links = { ...androidOnly, amazonAppstore: AMAZON }
-    const { unmount } = render(<StoreBadges links={links} />)
-    const light = screen.getByRole('img', { name: 'Available at Amazon Appstore' })
-    expect(light.getAttribute('src')).toBe('/assets/images/badges/amazon-appstore-black.png')
-    expect(light.closest('a')?.getAttribute('href')).toBe(AMAZON)
-    unmount()
-    render(<StoreBadges links={links} dark />)
-    const dark = screen.getByRole('img', { name: 'Available at Amazon Appstore' })
-    expect(dark.getAttribute('src')).toBe('/assets/images/badges/amazon-appstore-white.png')
+  it("shows Amazon's black badge, linked to the US store page", () => {
+    render(<StoreBadges links={{ ...androidOnly, amazonAppstore: AMAZON }} />)
+    const badge = screen.getByRole('img', { name: 'Available at Amazon Appstore' })
+    expect(badge.getAttribute('src')).toBe('/assets/images/badges/amazon-appstore-black.png')
+    expect(badge.closest('a')?.getAttribute('href')).toBe(AMAZON)
   })
 
   it('renders nothing without a store link', () => {
