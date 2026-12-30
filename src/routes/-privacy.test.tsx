@@ -9,14 +9,20 @@ describe('Privacy page', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Privacy Policy' })
     ).toBeInTheDocument()
-    expect(screen.getByText(/doesn't use cookies, analytics or any tracking/i)).toBeInTheDocument()
-    for (const title of ['What we collect', 'Services we rely on', 'Your rights']) {
+    expect(screen.getByText(/no cookies, analytics, trackers or ads/i)).toBeInTheDocument()
+    for (const title of [
+      'What we collect, and why',
+      'Who receives data',
+      'Your choices and rights',
+    ]) {
       expect(screen.getByRole('heading', { level: 2, name: title })).toBeInTheDocument()
     }
-    const rights = screen
-      .getByRole('heading', { name: 'Your rights' })
+    const contact = within(screen.getByRole('main'))
+      .getByRole('heading', { level: 2, name: 'Contact' })
       .closest('section') as HTMLElement
-    expect(within(rights).getByRole('link', { name: 'services@jgb.solutions' })).toBeInTheDocument()
+    expect(
+      within(contact).getByRole('link', { name: 'services@jgb.solutions' })
+    ).toBeInTheDocument()
   })
 
   it('is linked from the footer', async () => {

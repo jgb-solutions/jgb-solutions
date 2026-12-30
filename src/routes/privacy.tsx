@@ -9,7 +9,7 @@ import { defineCopy, frenchTypography as f, formatDate, useLocale } from '@/lib/
 import { createPageSEO } from '@/lib/seo'
 
 // Update this date (YYYY-MM-DD) whenever the policy text changes, in either language.
-const LAST_UPDATED = '2026-12-16'
+const LAST_UPDATED = '2026-12-29'
 
 const copy = defineCopy({
   en: {
@@ -92,105 +92,58 @@ function EnglishPolicy() {
   return (
     <>
       <p className='text-xl leading-relaxed'>
-        {ANALYTICS_ENABLED
-          ? "The short version: jgb.solutions doesn't use cookies or advertising trackers, and it has no forms. We count visits anonymously, and we only receive information about you when you contact us yourself."
-          : "The short version: jgb.solutions doesn't use cookies, analytics or any tracking, and it has no forms. We only receive information about you when you contact us yourself."}
+        JGB Solutions is a web and mobile studio in {SITE.location}. This policy covers
+        jgb.solutions; our products have their own.
       </p>
 
-      <PolicySection title='Who we are'>
+      <PolicySection title='What we collect, and why'>
         <p>
-          JGB Solutions is a web and mobile studio based in {SITE.location}. This policy covers this
-          website, jgb.solutions. Our products (such as Tools) have their own privacy policies on
-          their own sites.
-        </p>
-      </PolicySection>
-
-      <PolicySection title='What we collect'>
-        <p>
-          <strong className='text-ink'>When you browse the site:</strong> nothing that identifies
-          you. We don't set cookies and we don't use advertising tools.{' '}
           {ANALYTICS_ENABLED
-            ? 'We count page views and measure how fast pages load with Cloudflare Web Analytics, which works without cookies and without building a profile of you (see below).'
-            : "We don't use analytics and we don't load trackers from other companies."}{' '}
-          Our fonts and images are served from our own domains.
-        </p>
-        <p>
-          <strong className='text-ink'>When you contact us</strong> by email or text message, we
-          receive what you send: usually your name, your email address or phone number, and your
-          message. We use it only to reply, to prepare a quote and to work on your project. We keep
-          it for as long as we work together and for our business records, and we never sell it or
-          share it for marketing.
+            ? "Browsing: no cookies, advertising trackers or ads. We count visits with Cloudflare's cookieless page statistics."
+            : 'Browsing: no cookies, analytics, trackers or ads.'}{' '}
+          If you email or text us, we receive your name, contact details and message, to reply,
+          quote and do your project. We never sell them or share them for marketing.
         </p>
       </PolicySection>
 
-      <PolicySection title='Services we rely on'>
+      <PolicySection title='Cookies and your device'>
+        <p>No cookies. Your language choice may be stored in your browser.</p>
+      </PolicySection>
+
+      <PolicySection title='Who receives data'>
         <p>
-          <strong className='text-ink'>Hosting:</strong> the site runs on Vercel. Like any web
-          server, Vercel processes technical information such as your IP address and browser type to
-          deliver pages and protect the site from abuse. See{' '}
+          Vercel hosts the site and sees your IP address and browser (
           <a
             href='https://vercel.com/legal/privacy-policy'
             target='_blank'
             rel='noopener noreferrer'
             className={linkClass}
           >
-            Vercel's privacy policy
+            policy
           </a>
-          .
-        </p>
-        {ANALYTICS_ENABLED && (
-          <p>
-            <strong className='text-ink'>Analytics:</strong> Cloudflare Web Analytics counts page
-            views and page speed. It doesn't use cookies, local storage or fingerprinting, and it
-            doesn't track you across sites. See{' '}
-            <a
-              href='https://www.cloudflare.com/web-analytics/'
-              target='_blank'
-              rel='noopener noreferrer'
-              className={linkClass}
-            >
-              how Cloudflare Web Analytics works
-            </a>{' '}
-            and{' '}
-            <a
-              href='https://www.cloudflare.com/privacypolicy/'
-              target='_blank'
-              rel='noopener noreferrer'
-              className={linkClass}
-            >
-              Cloudflare's privacy policy
-            </a>
-            .
-          </p>
-        )}
-        <p>
-          <strong className='text-ink'>Email:</strong> messages to {SITE.email} are stored by our
-          email provider so we can read and answer them.
+          ).{ANALYTICS_ENABLED ? ' Cloudflare receives the page statistics.' : ''} Our email
+          provider stores your messages.
         </p>
       </PolicySection>
 
-      <PolicySection title='Advertising'>
-        <p>
-          We don't show ads on jgb.solutions. If that changes, we'll update this page before any ads
-          appear.
-        </p>
+      <PolicySection title='How long we keep it'>
+        <p>As long as we work together and for our business records.</p>
       </PolicySection>
 
-      <PolicySection title='Your rights'>
+      <PolicySection title='Your choices and rights'>
+        <p>Ask to see, correct or delete your information; we answer within 30 days.</p>
+      </PolicySection>
+
+      <PolicySection title='Changes'>
+        <p>We update this page and its date if our practices change, and before showing any ads.</p>
+      </PolicySection>
+
+      <PolicySection title='Contact'>
         <p>
-          You can ask us what information we have about you, ask us to correct it, or ask us to
-          delete it. Write to{' '}
+          The person in charge of protecting personal information:{' '}
           <a href={`mailto:${SITE.email}`} className={linkClass}>
             {SITE.email}
-          </a>{' '}
-          and we'll answer within 30 days. The same address reaches the person in charge of
-          protecting personal information at JGB Solutions.
-        </p>
-      </PolicySection>
-
-      <PolicySection title='Changes to this policy'>
-        <p>
-          If we change how we handle information, we'll update this page and the date at the top.
+          </a>
         </p>
       </PolicySection>
     </>
@@ -203,47 +156,32 @@ function FrenchPolicy() {
     <>
       <p className='text-xl leading-relaxed'>
         {f(
-          ANALYTICS_ENABLED
-            ? 'En bref : jgb.solutions n’utilise ni cookies ni traceurs publicitaires, et ne comporte aucun formulaire. Nous comptons les visites de façon anonyme, et nous ne recevons de renseignements sur vous que si vous nous contactez vous-même.'
-            : 'En bref : jgb.solutions n’utilise ni cookies, ni outil de mesure d’audience, ni aucun traceur, et ne comporte aucun formulaire. Nous ne recevons de renseignements sur vous que si vous nous contactez vous-même.'
+          'JGB Solutions est un studio web et mobile établi à Laval, au Québec. Cette politique s’applique à jgb.solutions; nos produits ont la leur.'
         )}
       </p>
 
-      <PolicySection title='Qui nous sommes'>
+      <PolicySection title='Ce que nous recueillons, et pourquoi'>
         <p>
-          {f(
-            `JGB Solutions est un studio web et mobile établi à Laval, au Québec. Cette politique s’applique à ce site, jgb.solutions. Nos produits (comme Tools) ont leur propre politique de confidentialité sur leur site.`
-          )}
-        </p>
-      </PolicySection>
-
-      <PolicySection title='Ce que nous recueillons'>
-        <p>
-          <strong className='text-ink'>{f('Quand vous naviguez sur le site :')}</strong>{' '}
-          {f(
-            'rien qui permette de vous identifier. Nous ne déposons aucun cookie et n’utilisons aucun outil publicitaire.'
-          )}{' '}
           {f(
             ANALYTICS_ENABLED
-              ? 'Nous comptons les pages vues et mesurons la vitesse de chargement avec Cloudflare Web Analytics, qui fonctionne sans cookies et sans établir de profil à votre sujet (voir plus bas).'
-              : 'Nous n’utilisons aucun outil de mesure d’audience et ne chargeons aucun traceur d’autres entreprises.'
+              ? 'Navigation : aucun cookie, traceur publicitaire ni publicité. Nous comptons les visites avec les statistiques de pages sans cookies de Cloudflare.'
+              : 'Navigation : aucun cookie, aucune mesure d’audience, aucun traceur ni aucune publicité.'
           )}{' '}
-          {f('Nos polices et nos images sont servies depuis nos propres domaines.')}
-        </p>
-        <p>
-          <strong className='text-ink'>{f('Quand vous nous contactez')}</strong>{' '}
           {f(
-            'par courriel ou par texto, nous recevons ce que vous nous envoyez : généralement votre nom, votre adresse courriel ou votre numéro de téléphone, et votre message. Nous nous en servons uniquement pour vous répondre, préparer un devis et travailler sur votre projet. Nous le conservons pendant notre collaboration et pour nos dossiers d’entreprise, et nous ne le vendons jamais ni ne le partageons à des fins de marketing.'
+            'Si vous nous écrivez par e-mail ou par texto, nous recevons votre nom, vos coordonnées et votre message, pour vous répondre, préparer un devis et réaliser votre projet. Nous ne les vendons jamais et ne les partageons pas à des fins de marketing.'
           )}
         </p>
       </PolicySection>
 
-      <PolicySection title='Les services sur lesquels nous nous appuyons'>
+      <PolicySection title='Cookies et appareil'>
         <p>
-          <strong className='text-ink'>{f('Hébergement :')}</strong>{' '}
-          {f(
-            'le site est hébergé par Vercel. Comme tout serveur web, Vercel traite des données techniques, comme votre adresse IP et le type de votre navigateur, pour afficher les pages et protéger le site contre les abus. Consultez'
-          )}{' '}
+          {f('Aucun cookie. Votre choix de langue peut être enregistré dans votre navigateur.')}
+        </p>
+      </PolicySection>
+
+      <PolicySection title='Qui reçoit des données'>
+        <p>
+          {f('Vercel héberge le site et voit votre adresse IP et votre navigateur')} (
           <a
             href='https://vercel.com/legal/privacy-policy'
             target='_blank'
@@ -251,72 +189,39 @@ function FrenchPolicy() {
             className={linkClass}
             hrefLang='en'
           >
-            {f('la politique de confidentialité de Vercel')}
+            {f('politique de confidentialité')}
           </a>
-          .
+          ).{ANALYTICS_ENABLED ? f(' Cloudflare reçoit les statistiques de pages.') : ''}{' '}
+          {f('Notre fournisseur de messagerie conserve vos messages.')}
         </p>
-        {ANALYTICS_ENABLED && (
-          <p>
-            <strong className='text-ink'>{f('Mesure d’audience :')}</strong>{' '}
-            {f(
-              'Cloudflare Web Analytics compte les pages vues et mesure leur vitesse. Il n’utilise ni cookies, ni stockage local, ni empreinte numérique, et ne vous suit pas d’un site à l’autre. Voir'
-            )}{' '}
-            <a
-              href='https://www.cloudflare.com/web-analytics/'
-              target='_blank'
-              rel='noopener noreferrer'
-              className={linkClass}
-            >
-              {f('le fonctionnement de Cloudflare Web Analytics')}
-            </a>{' '}
-            {f('et')}{' '}
-            <a
-              href='https://www.cloudflare.com/privacypolicy/'
-              target='_blank'
-              rel='noopener noreferrer'
-              className={linkClass}
-            >
-              {f('la politique de confidentialité de Cloudflare')}
-            </a>
-            .
-          </p>
-        )}
+      </PolicySection>
+
+      <PolicySection title='Durée de conservation'>
+        <p>{f('Pendant notre collaboration et pour nos dossiers d’entreprise.')}</p>
+      </PolicySection>
+
+      <PolicySection title='Vos choix et vos droits'>
         <p>
-          <strong className='text-ink'>{f('Courriel :')}</strong>{' '}
           {f(
-            `les messages envoyés à ${SITE.email} sont conservés par notre fournisseur de messagerie pour que nous puissions les lire et y répondre.`
+            'Vous pouvez demander à consulter, corriger ou supprimer vos renseignements; nous répondons dans un délai de 30 jours.'
           )}
         </p>
       </PolicySection>
 
-      <PolicySection title='Publicité'>
+      <PolicySection title='Modifications'>
         <p>
           {f(
-            'Nous n’affichons aucune publicité sur jgb.solutions. Si cela devait changer, nous mettrions cette page à jour avant l’apparition de toute publicité.'
+            'Nous mettons cette page et sa date à jour si nos pratiques changent, et avant d’afficher la moindre publicité.'
           )}
         </p>
       </PolicySection>
 
-      <PolicySection title='Vos droits'>
+      <PolicySection title='Nous joindre'>
         <p>
-          {f(
-            'Vous pouvez nous demander quels renseignements nous détenons à votre sujet, les faire corriger ou les faire supprimer. Écrivez à'
-          )}{' '}
+          {f('Personne responsable de la protection des renseignements personnels :')}{' '}
           <a href={`mailto:${SITE.email}`} className={linkClass}>
             {SITE.email}
           </a>
-          {'\u00A0'}
-          {f(
-            ': nous vous répondrons dans un délai de 30 jours. La même adresse permet de joindre la personne responsable de la protection des renseignements personnels chez JGB Solutions.'
-          )}
-        </p>
-      </PolicySection>
-
-      <PolicySection title='Modifications de cette politique'>
-        <p>
-          {f(
-            'Si nous changeons notre façon de traiter les renseignements, nous mettrons cette page à jour, ainsi que la date indiquée en haut.'
-          )}
         </p>
       </PolicySection>
     </>

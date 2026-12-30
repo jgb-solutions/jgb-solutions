@@ -9,7 +9,7 @@ export const PAGE_UPDATED = {
   '/products': '2026-11-11',
   '/projects': '2026-11-11',
   '/about': '2026-11-01',
-  '/privacy': '2026-11-04',
+  '/privacy': '2026-12-29',
   '/posts': '2026-10-19',
   /** When the French pages were last translated or changed (every French page but projects). */
   fr: '2026-12-15',
