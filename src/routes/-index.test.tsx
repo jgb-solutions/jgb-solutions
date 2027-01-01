@@ -102,7 +102,7 @@ describe('Home Route', () => {
     const apps = (
       await screen.findByRole('heading', { name: 'Our apps are on Google Play' })
     ).closest('section') as HTMLElement
-    for (const name of ['Top Facts', 'Musivo', 'Tools', 'OnAir', 'Cinetta']) {
+    for (const name of ['Top Facts', 'Musivo', 'Tools', 'OnAir TV', 'Cinetta']) {
       expect(
         within(apps).getByRole('link', { name: `Get the ${name} app on Google Play` })
       ).toHaveAttribute(
