@@ -26,23 +26,31 @@ jobs:
         shell: bash
         run: |
           fail=0
-          # A browser's user agent: Musivo's bot protection answers curl's own with a 403 challenge.
+          # A browser's user agent: Musivo's bot protection turns curl's own away with a 403. It can
+          # still turn GitHub's runners away, so a 403 means "can't tell": a warning, not a failure.
           UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
           bad() { echo "::error title=$1::$2"; fail=1; }
+          unsure() { echo "::warning title=$1::$2 answered 403 to GitHub's runner: can't tell"; }
           for site in $SITES; do
             echo "== $site"
             # Home page: up, fast enough, and still loading AdSense with our publisher ID.
             code=$(curl -sL -A "$UA" -o home.html -w '%{http_code} %{time_total}' --max-time 20 "https://$site/") || code="000 0"
             read -r status secs <<<"$code"
             echo "home: $status in ${secs}s"
-            [ "$status" = 200 ] || bad "$site" "home page returned $status"
-            awk -v s="$secs" 'BEGIN { exit !(s > 5) }' && bad "$site" "home page took ${secs}s"
-            grep -q "ca-$PUB" home.html || bad "$site" "home page no longer has the AdSense ID ca-$PUB"
+            if [ "$status" = 403 ]; then
+              unsure "$site" "home page"
+            else
+              [ "$status" = 200 ] || bad "$site" "home page returned $status"
+              awk -v s="$secs" 'BEGIN { exit !(s > 5) }' && bad "$site" "home page took ${secs}s"
+              grep -q "ca-$PUB" home.html || bad "$site" "home page no longer has the AdSense ID ca-$PUB"
+            fi
 
             # ads.txt: without it AdSense marks earnings at risk and limits ads.
             status=$(curl -sL -A "$UA" -o ads.txt -w '%{http_code}' --max-time 20 "https://$site/ads.txt") || status=000
             echo "ads.txt: $status"
-            if [ "$status" != 200 ] || ! grep -q "google.com, $PUB, DIRECT" ads.txt; then
+            if [ "$status" = 403 ]; then
+              unsure "$site" "ads.txt"
+            elif [ "$status" != 200 ] || ! grep -q "google.com, $PUB, DIRECT" ads.txt; then
               bad "$site" "ads.txt is missing or wrong (HTTP $status)"
             fi
 
@@ -50,7 +58,11 @@ jobs:
             for path in sitemap.xml robots.txt; do
               status=$(curl -sL -A "$UA" -o /dev/null -w '%{http_code}' --max-time 20 "https://$site/$path") || status=000
               echo "$path: $status"
-              [ "$status" = 200 ] || bad "$site" "/$path returned $status"
+              case $status in
+                200) ;;
+                403) unsure "$site" "/$path" ;;
+                *) bad "$site" "/$path returned $status" ;;
+              esac
             done
           done
           exit $fail
