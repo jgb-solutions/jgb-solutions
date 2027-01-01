@@ -97,8 +97,8 @@ We don't just build for clients. We build and run our own apps, games and media 
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://on-air.jgb.solutions"><img src="public/assets/images/projects/on-air/featured.jpg" alt="OnAir" /></a>
-      <h3><a href="https://on-air.jgb.solutions">OnAir</a></h3>
+      <a href="https://on-air.jgb.solutions"><img src="public/assets/images/projects/on-air/featured.jpg" alt="OnAir TV" /></a>
+      <h3><a href="https://on-air.jgb.solutions">OnAir TV</a></h3>
       Free live TV, radio and podcasts from around the world, on the web and <a href="https://play.google.com/store/apps/details?id=solutions.jgb.onair">on Google Play</a>.
       <br /><sub>Entertainment · Web + Android</sub>
     </td>
@@ -177,7 +177,7 @@ We don't just build for clients. We build and run our own apps, games and media 
 
 - 💧 **[SealedHub](https://sealedhub.jgb.solutions) is live.** One search for the apps of four systems, each downloaded from its official source, with its checksum drawn as a seal.
 - 🏎️ **[Race](https://race.jgb.solutions) is live.** A typing race with ghost cars, friend rooms over a link or QR code, and colourful themes for every taste.
-- 📱 **[OnAir is on Google Play](https://play.google.com/store/apps/details?id=solutions.jgb.onair).** Live TV, radio and podcasts, now as an Android app.
+- 📱 **[OnAir TV is on Google Play](https://play.google.com/store/apps/details?id=solutions.jgb.onair).** Live TV, radio and podcasts, now as an Android app.
 - 📦 **[kit](https://github.com/jgb-solutions/kit) is open source.** The plumbing shared by all our apps (accounts, i18n, UI patterns, testing) as a small, typed, MIT-licensed npm package.
 - 🧰 **JGB Tools is now just [Tools](https://tools.jgb.solutions)**, with a new wrench logo and the same free tools.
 

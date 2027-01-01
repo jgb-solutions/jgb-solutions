@@ -108,7 +108,7 @@
     },
     {
       "id": "on-air",
-      "name": "OnAir",
+      "name": "OnAir TV",
       "tagline": "Live TV, radio and podcasts",
       "taglines": { "fr": "TV, radio, podcasts en direct", "es": "TV, radio y pódcasts en vivo" },
       "url": "https://on-air.jgb.solutions/",
@@ -266,7 +266,7 @@
     {
       "id": "on-air",
       "product": "on-air",
-      "name": "OnAir",
+      "name": "OnAir TV",
       "tagline": "Live TV, radio and podcasts",
       "taglines": {
         "fr": "TV, radio, podcasts en direct",

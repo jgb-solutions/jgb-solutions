@@ -180,7 +180,7 @@ describe('Amazon Appstore links', () => {
     ).toBeNull()
   })
 
-  it('are live for OnAir only', () => {
+  it('are live for OnAir TV only', () => {
     expect(storeLinks('on-air').amazonAppstore).toBe('https://www.amazon.com/dp/B0HXT5TVJM')
     expect(storeLinks('musivo').amazonAppstore).toBeNull()
     expect(playApps('en').find(a => a.product === 'on-air')?.amazonAppstore).not.toBeNull()
